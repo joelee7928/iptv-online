@@ -1,0 +1,456 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+common.py — iptv-hunter 共享工具库
+
+被 scripts/ 下各模块共同引用：配置加载、日志、HTTP 会话、JSON 读写、
+M3U 解析、频道名/URL 归一化。
+
+设计原则：
+  - 任何单点失败以「记录日志 + 返回安全值」处理，不抛出中断整体流程；
+  - 工具函数均为纯函数，便于各模块独立测试。
+"""
+from __future__ import annotations
+
+import configparser
+import json
+import logging
+import os
+import re
+import sys
+import time
+import unicodedata
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+try:
+    import requests
+except ImportError:  # 允许无 requests 环境导入（仅丢失网络能力，离线单测不受影响）
+    requests = None
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+CONFIG_FILE = BASE_DIR / "config.ini"
+SOURCES_DIR = BASE_DIR / "sources"
+SEEDS_FILE = SOURCES_DIR / "seeds.json"
+REGISTRY_FILE = SOURCES_DIR / "registry.json"
+GRAVEYARD_FILE = SOURCES_DIR / "graveyard.json"
+LOCAL_M3U_DIR = SOURCES_DIR / "local"
+OUTPUT_DIR = BASE_DIR / "output"
+TMP_DIR = OUTPUT_DIR / "tmp"
+LOG_DIR = OUTPUT_DIR / "log"
+
+DEFAULT_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
+
+print_warning = lambda *a: print("[common][WARN]", *a, file=sys.stderr)
+
+
+# ----------------------------------------------------------------------------
+# 配置
+# ----------------------------------------------------------------------------
+class Config:
+    """config.ini 读取器：带类型转换，缺项时回退默认值。"""
+
+    def __init__(self, path: Path = CONFIG_FILE):
+        self.path = Path(path)
+        self._cp = configparser.ConfigParser()
+        self.loaded = bool(self._cp.read(self.path, encoding="utf-8"))
+        if not self.loaded:
+            print_warning(f"未找到配置文件 {self.path}，全部使用默认值")
+
+    def _raw(self, section: str, key: str):
+        try:
+            return self._cp.get(section, key)
+        except (configparser.NoSectionError, configparser.NoOptionError):
+            return None
+
+    def get(self, section, key, fallback=None):
+        v = self._raw(section, key)
+        return fallback if v is None else v
+
+    def getint(self, section, key, fallback=0):
+        try:
+            return int(self._raw(section, key) or fallback)
+        except (TypeError, ValueError):
+            return fallback
+
+    def getfloat(self, section, key, fallback=0.0):
+        try:
+            return float(self._raw(section, key) or fallback)
+        except (TypeError, ValueError):
+            return fallback
+
+    def getboolean(self, section, key, fallback=False):
+        v = (self._raw(section, key) or "").strip().lower()
+        if v in ("1", "true", "yes", "on"):
+            return True
+        if v in ("0", "false", "no", "off"):
+            return False
+        return fallback
+
+    @property
+    def user_agent(self) -> str:
+        return self.get("general", "user_agent", DEFAULT_USER_AGENT)
+
+    @property
+    def groups(self):
+        g = self.get("output", "groups", "央视,卫视,国际,体育,纪录,少儿,其他")
+        return [x.strip() for x in g.split(",") if x.strip()]
+
+
+def load_config() -> Config:
+    return Config()
+
+
+def tzinfo(cfg: Config):
+    """按配置返回时区对象；失败回退 UTC+8（Asia/Shanghai 等效）。"""
+    name = cfg.get("general", "timezone", "Asia/Shanghai") or "Asia/Shanghai"
+    try:
+        from zoneinfo import ZoneInfo
+
+        return ZoneInfo(name)
+    except Exception:
+        return timezone(timedelta(hours=8), "Asia/Shanghai")
+
+
+# ----------------------------------------------------------------------------
+# 时间 / 日志
+# ----------------------------------------------------------------------------
+def now_dt(cfg: Config) -> datetime:
+    return datetime.now(tzinfo(cfg))
+
+
+def now_iso(cfg: Config) -> str:
+    return now_dt(cfg).isoformat(timespec="seconds")
+
+
+def today_str(cfg: Config) -> str:
+    return now_dt(cfg).strftime("%Y%m%d")
+
+
+def setup_logger(name: str, logfile=None, level=logging.INFO) -> logging.Logger:
+    logger = logging.getLogger(name)
+    logger.setLevel(level)
+    logger.handlers.clear()
+    fmt = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s")
+    sh = logging.StreamHandler(sys.stdout)
+    sh.setFormatter(fmt)
+    logger.addHandler(sh)
+    if logfile:
+        try:
+            logfile = Path(logfile)
+            logfile.parent.mkdir(parents=True, exist_ok=True)
+            fh = logging.FileHandler(logfile, encoding="utf-8")
+            fh.setFormatter(fmt)
+            logger.addHandler(fh)
+        except OSError as e:
+            logger.warning("无法写入日志文件 %s: %s", logfile, e)
+    return logger
+
+
+def append_update_log(cfg: Config, message: str) -> None:
+    """向 output/log/update_YYYYMMDD.log 追加一行（各阶段共用流水账）。"""
+    try:
+        LOG_DIR.mkdir(parents=True, exist_ok=True)
+        path = LOG_DIR / f"update_{today_str(cfg)}.log"
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"{now_iso(cfg)} {message}\n")
+    except OSError as e:
+        print_warning(f"写入流水账失败: {e}")
+
+
+# ----------------------------------------------------------------------------
+# JSON 读写（原子写入，防止进程中断产生半文件）
+# ----------------------------------------------------------------------------
+def read_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+    except (OSError, json.JSONDecodeError) as e:
+        print_warning(f"读取 JSON 失败 {path}: {e}")
+        return default
+
+
+def write_json(path, data) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    tmp.replace(path)
+
+
+# ----------------------------------------------------------------------------
+# HTTP
+# ----------------------------------------------------------------------------
+def _make_retry(total: int):
+    try:
+        from urllib3.util.retry import Retry
+
+        kwargs = dict(total=total, backoff_factor=1.0,
+                      status_forcelist=(429, 500, 502, 503, 504))
+        try:
+            return Retry(allowed_methods=frozenset(["GET", "HEAD"]), **kwargs)
+        except TypeError:  # urllib3 < 1.26
+            return Retry(method_whitelist=frozenset(["GET", "HEAD"]), **kwargs)
+    except Exception:
+        return None
+
+
+def build_session(cfg: Config):
+    """构造带浏览器 UA 与重试策略的 requests.Session。"""
+    if requests is None:
+        raise RuntimeError("requests 未安装，请先 pip install -r requirements.txt")
+    s = requests.Session()
+    s.headers.update({
+        "User-Agent": cfg.user_agent,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+    })
+    try:
+        from requests.adapters import HTTPAdapter
+
+        retry = _make_retry(cfg.getint("general", "http_retries", 2))
+        adapter = HTTPAdapter(max_retries=retry) if retry is not None else HTTPAdapter()
+        s.mount("https://", adapter)
+        s.mount("http://", adapter)
+    except Exception as e:  # pragma: no cover - 防御
+        print_warning(f"构造 HTTPAdapter 失败，退化为无重试会话: {e}")
+    return s
+
+
+def http_get(cfg: Config, session, url: str, timeout=None, headers=None):
+    """带超时与重试的 GET；失败返回 None（不抛异常）。"""
+    if session is None:
+        return None
+    if timeout is None:
+        timeout = cfg.getfloat("discovery", "http_timeout", 15)
+    retries = cfg.getint("general", "http_retries", 2)
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            return session.get(url, timeout=timeout, headers=headers or {}, allow_redirects=True)
+        except Exception as e:
+            last_err = e
+            time.sleep(min(2 ** attempt, 8))
+    print_warning(f"GET 失败（重试 {retries} 次）: {url} -> {last_err}")
+    return None
+
+
+# ----------------------------------------------------------------------------
+# M3U 解析
+# ----------------------------------------------------------------------------
+_ATTR_RE = re.compile(r'([A-Za-z0-9_-]+)="([^"]*)"')
+
+
+def parse_m3u(text: str):
+    """解析 M3U 文本 -> [{name, url, attributes, group}]；跳过注释与未知指令。"""
+    items = []
+    cur = None
+    for raw in (text or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("#EXTINF"):
+            attrs = dict(_ATTR_RE.findall(line))
+            name = line.rsplit(",", 1)[-1].strip() if "," in line else ""
+            cur = {
+                "name": name,
+                "url": "",
+                "attributes": attrs,
+                "group": attrs.get("group-title", ""),
+            }
+        elif line.startswith("#"):
+            continue
+        elif cur is not None:
+            cur["url"] = line
+            items.append(cur)
+            cur = None
+        else:
+            # 无 #EXTINF 的裸 URL（txt 列表或省略头部文件）
+            if line.startswith(("http://", "https://", "rtmp://", "rtsp://", "udp://", "rtp://")):
+                items.append({"name": "", "url": line, "attributes": {}, "group": ""})
+    return items
+
+
+def decode_bytes(b: bytes) -> str:
+    """按 m3u 常见编码依次尝试解码。"""
+    for enc in ("utf-8-sig", "utf-8", "gb18030"):
+        try:
+            return b.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return b.decode("utf-8", "replace")
+
+
+# ----------------------------------------------------------------------------
+# 频道名 / URL 归一化
+# ----------------------------------------------------------------------------
+# 常见频道名繁→简映射（覆盖省级卫视/港澳台常见用字）
+TRAD2SIMP = {
+    "頻": "频", "視": "视", "體": "体", "鳳": "凤", "臺": "台", "灣": "湾",
+    "亞": "亚", "國": "国", "際": "际", "電": "电", "聞": "闻", "財": "财",
+    "經": "经", "華": "华", "紀": "纪", "錄": "录", "兒": "儿", "動": "动",
+    "畫": "画", "綜": "综", "藝": "艺", "樂": "乐", "戲": "戏", "劇": "剧",
+    "衛": "卫", "澳": "澳", "門": "门", "粵": "粤", "語": "语", "線": "线",
+    "無": "无", "雙": "双", "單": "单", "鳳凰": "凤凰", "鳳凰衛視": "凤凰卫视",
+}
+
+# 归一化时视为画质/噪声、直接丢弃的独立词元
+_DROP_TOKENS = {"hd", "sd", "fhd", "uhd", "高清", "超清", "蓝光", "标清", "频道"}
+
+# CCTV 各频道号 -> 官方呼号（用于生成规范 tvg-name / 展示名）
+CCTV_NAMES = {
+    1: "综合", 2: "财经", 3: "综艺", 4: "中文国际", 5: "体育", 6: "电影",
+    7: "国防军事", 8: "电视剧", 9: "纪录", 10: "科教", 11: "戏曲",
+    12: "社会与法", 13: "新闻", 14: "少儿", 15: "音乐", 16: "奥林匹克",
+    17: "农业农村",
+}
+
+_SPLIT_RE = re.compile(r"[^0-9a-z\u4e00-\u9fffplus]+")
+
+
+def to_simplified(s: str) -> str:
+    return "".join(TRAD2SIMP.get(ch, ch) for ch in s)
+
+
+def norm_name(name: str) -> str:
+    """频道名归一化：NFKC 全半角 -> 小写 -> 繁简 -> '+' 转 plus -> 去噪声词元 -> 去符号。
+
+    保留 plus 词元使 CCTV-5 与 CCTV-5+ 不会被误判为同一频道。
+    """
+    if not name:
+        return ""
+    s = unicodedata.normalize("NFKC", name)
+    s = s.lower()
+    s = to_simplified(s)
+    s = s.replace("+", "plus")
+    tokens = []
+    for t in _SPLIT_RE.split(s):
+        if not t:
+            continue
+        # 剥离紧贴词尾的画质后缀（如 湖南卫视HD -> 湖南卫视）
+        t = re.sub(r"(hd|sd|fhd|uhd)$", "", t)
+        if t and t not in _DROP_TOKENS:
+            tokens.append(t)
+    return "".join(tokens)
+
+
+def _gen_aliases():
+    """由 CCTV 频道表生成常见别名 -> 规范名映射（精确到频道级别）。"""
+    aliases = {}
+    for num, cname in CCTV_NAMES.items():
+        canon = f"CCTV-{num} {cname}".strip()
+        variants = [
+            f"cctv{num}", f"cctv-{num}", f"cctv {num}",
+            f"cctv{num}{cname}", f"cctv-{num}{cname}",
+            f"cctv{num}频道", f"cctv-{num}频道",
+            f"cctv{num}{cname}频道", f"cctv-{num}{cname}频道",
+            f"中央{num}", f"中央电视台{num}", f"中央电视台{num}频道",
+            f"央视{num}", f"央视{num}频道",
+        ]
+        if cname == "综合":
+            variants += [f"cctv{num}综合频道", f"cctv-{num}综合频道", "央视综合", "cctv1", "cctvone"]
+        for v in variants:
+            key = norm_name(v)
+            if key:
+                aliases.setdefault(key, canon)
+    # CCTV-5+ 及其变体（含体育赛事写法）
+    for v in ("cctv5plus", "cctv-5plus", "cctv5+", "cctv-5+",
+              "cctv5赛事", "cctv5体育赛事", "cctv-5赛事", "cctv-5体育赛事",
+              "央视体育赛事", "cctv5plus赛事"):
+        aliases[norm_name(v)] = "CCTV-5+"
+    # 4K / 8K 超高清频道
+    aliases[norm_name("cctv4k")] = "CCTV-4K"
+    aliases[norm_name("cctv4k超高清")] = "CCTV-4K"
+    aliases[norm_name("cctv8k")] = "CCTV-8K"
+    return aliases
+
+
+ALIASES = _gen_aliases()
+
+
+def canonical_channel(name: str) -> str:
+    """频道名 -> 规范频道键。未命中别名时回退归一化结果。"""
+    n = norm_name(name)
+    if not n:
+        return ""
+    if n in ALIASES:
+        return ALIASES[n]
+    # CCTV-N(+)（可选"体育赛事/赛事"尾巴）
+    m = re.match(r"^cctv(\d{1,2})(plus)?(?:体育赛事|赛事|体育)?$", n)
+    if m:
+        num = int(m.group(1))
+        tail = m.group(0).replace("cctv", "").replace(str(num), "", 1)
+        if m.group(2) or (num == 5 and (tail.startswith("体育赛事") or tail.startswith("赛事"))):
+            return f"CCTV-{num}+"
+        cname = CCTV_NAMES.get(num, "")
+        return f"CCTV-{num} {cname}".strip()
+    m = re.match(r"^(.{1,4}?)卫视$", n)
+    if m:
+        return f"{m.group(1)}卫视"
+    return n
+
+
+def classify_group(canonical: str, attrs=None) -> str:
+    """按频道名/源分组属性归入 央视/卫视/国际/体育/纪录/少儿/其他。"""
+    attrs = attrs or {}
+    src_group = attrs.get("group-title", "") or ""
+    name = (canonical or "").lower()
+    for g in ("央视", "卫视", "国际", "体育", "纪录", "少儿"):
+        if g in src_group:
+            return g
+    if re.search(r"cctv|央视|中央", name):
+        return "央视"
+    # 凤凰/港澳台/国际媒体优先于泛"卫视"规则
+    if re.search(r"凤凰|澳亚|香港|澳门|台湾|莲花|cnn|bbc|nhk|world|asia|国际|环球|世界", name):
+        return "国际"
+    if "卫视" in name:
+        return "卫视"
+    if re.search(r"体育|足球|篮球|赛事|高尔夫|网球|赛车|排球|搏击|sport|espn", name):
+        return "体育"
+    if re.search(r"纪录|探索|发现|discovery|national ?geographic|nat ?geo|历史|人文|自然", name):
+        return "纪录"
+    if re.search(r"少儿|卡通|动画|动漫|金鹰卡通|宝宝贝贝|children|kids|cartoon", name):
+        return "少儿"
+    return "其他"
+
+
+def tvg_id_for(canonical: str) -> str:
+    """由规范频道名生成 tvg-id：取小写字母数字，如 CCTV-1 综合 -> cctv1。"""
+    if not canonical:
+        return ""
+    cid = re.sub(r"[^a-z0-9]", "", canonical.lower())
+    return cid or re.sub(r"[^a-z0-9]", "", norm_name(canonical).lower())
+
+
+# ----------------------------------------------------------------------------
+# URL 归一化
+# ----------------------------------------------------------------------------
+# 去重时视为时间戳/签名类、可安全剥离的 query 参数
+_URL_DROP_PARAMS = re.compile(
+    r"^(t|ts|time|timestamp|expires|expiry|expired|expiresat|token|sign|sig|"
+    r"signature|auth|authtoken|checktoken|keytime|_)$",
+    re.IGNORECASE,
+)
+
+
+def url_key(url: str) -> str:
+    """URL 归一化去重键：去协议、统一小写、剥默认端口、去时间戳类参数、去末尾斜杠。"""
+    u = (url or "").strip()
+    u = re.sub(r"^[a-zA-Z][a-zA-Z0-9+.-]*://", "", u)
+    u = u.split("#", 1)[0].lower()
+    host, slash, rest = u.partition("/")
+    host = re.sub(r":(80|443)$", "", host)
+    path = ("/" if slash else "") + rest
+    if "?" in path:
+        path, _, query = path.partition("?")
+        params = [kv for kv in query.split("&") if kv and not _URL_DROP_PARAMS.match(kv.split("=", 1)[0])]
+        if params:
+            path = path + "?" + "&".join(sorted(params))
+    path = re.sub(r"/+$", "", path)
+    return host + (path or "/")

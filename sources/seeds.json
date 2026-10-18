@@ -1,0 +1,15 @@
+{
+  "_readme": "冷启动种子：仅允许 awesome-iptv 类「元列表/索引仓库」，用于首次运行引路。禁止在此存放任何具体 IPTV 源地址——所有具体源都由 discover_sources.py 在运行时动态发现、准入、验证。",
+  "meta_lists": [
+    {
+      "repo": "iptv-org/awesome-iptv",
+      "type": "meta_list",
+      "note": "awesome-iptv 元列表：收录 IPTV 生态各类工具/资源索引，仅作为发现入口"
+    },
+    {
+      "repo": "iptv-org/iptv",
+      "type": "meta_list",
+      "note": "iptv-org 官方集合仓库：按类别维护公开播放列表索引，仅作为发现入口"
+    }
+  ]
+}

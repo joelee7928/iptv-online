@@ -1,0 +1,37 @@
+version: '1.0'
+name: daily-iptv-hunt
+displayName: IPTV 源每日自动狩猎与更新
+# 每天 18:00 UTC = 北京时间次日 02:00 执行
+triggers:
+  trigger: auto
+  schedule:
+    - cron: '* 0 18 * * ? *'
+  push:
+    branches:
+      - master
+stages:
+  - name: hunt-and-update
+    displayName: 采集与更新
+    strategy: naturally
+    steps:
+      - step: build@python
+        name: run_update
+        displayName: 执行更新脚本
+        pythonVersion: '3.11'
+        commands:
+          # 流级验证依赖 ffmpeg/ffprobe/curl；镜像缺省时按需安装，失败不阻断（用镜像自带版本）
+          - 'apt-get update -qq && apt-get install -y -qq ffmpeg curl || echo "[warn] ffmpeg/curl 安装失败，使用镜像自带版本"'
+          - pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+          - python scripts/discover_sources.py
+          - python scripts/retire_sources.py
+          - python scripts/fetch_sources.py
+          - python scripts/deduplicate.py
+          - python scripts/validate_streams.py
+          - python scripts/generate_m3u.py
+          - chmod +x scripts/push_to_gitee.sh
+          - ./scripts/push_to_gitee.sh
+        env:
+          GITEE_PUSH_TOKEN: ${{ GITEE_PUSH_TOKEN }}
+          GITHUB_TOKEN: ${{ GITHUB_TOKEN }}
+          GITEE_REPO_SLUG: joelee7928/iptv-online
+          BRANCH: master

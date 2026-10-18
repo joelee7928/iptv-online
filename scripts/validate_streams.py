@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+validate_streams.py — 模块 D：流级有效性验证（严格三层）
+
+  L1 快速过滤：curl -I 检查 HTTP 状态码为 200/302，超时 5s；
+  L2 码流探测：ffprobe 必须返回 codec_name 等信息（排除 HTML 错误页伪流）；
+  L3 真实播放：ffmpeg -t 5 -f null - 无报错退出。
+
+并发 workers 可调（--workers，默认读 config.ini [validate] workers=20）。
+输出每条流的响应时间、分辨率、编解码格式、是否地理封锁。
+验证后按响应时间升序，每频道保留最快的前 keep_per_channel 条。
+
+用法：
+  python scripts/validate_streams.py [--workers 20] [--dry-run]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common
+
+GEO_PAT = re.compile(
+    r"403|forbidden|geo[\s_-]?(block|blocked|restrict\w*)|restricted|"
+    r"not available in your (region|country|location)|地区|区域限制|版权",
+    re.IGNORECASE,
+)
+
+
+def _run(cmd, timeout):
+    """执行子进程，返回 (returncode, 合并输出)。超时返回 (124, 'TIMEOUT')。"""
+    try:
+        p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           timeout=timeout, stdin=subprocess.DEVNULL)
+        return p.returncode, p.stdout.decode("utf-8", "replace")
+    except subprocess.TimeoutExpired:
+        return 124, "TIMEOUT"
+    except FileNotFoundError:
+        return 127, f"executable not found: {cmd[0]}"
+    except OSError as e:
+        return 126, f"OSError: {e}"
+
+
+def _curl_status(curl, url, timeout, head=True):
+    if head:
+        cmd = [curl, "-sS", "-I", "-o", "/dev/null", "-w", "%{http_code} %{time_total}",
+               "--max-time", str(int(timeout)), "-L", url]
+    else:
+        # HEAD 被拒时的兜底：Range GET 少量字节
+        cmd = [curl, "-sS", "-o", "/dev/null", "-r", "0-1023",
+               "-w", "%{http_code} %{time_total}",
+               "--max-time", str(int(timeout)), "-L", url]
+    code, out = _run(cmd, timeout + 5)
+    parts = (out or "").strip().split()
+    if code == 0 and len(parts) >= 2:
+        return parts[0], float(parts[1])
+    if code == 0 and parts:
+        return parts[0], 9999.0
+    return "000", 9999.0
+
+
+def layer1_http(cfg, url):
+    """第一层：HTTP 状态码必须为 200/302。"""
+    curl = cfg.get("validate", "curl_path", "curl")
+    t = cfg.getfloat("validate", "http_timeout", 5)
+    status, elapsed = _curl_status(curl, url, t, head=True)
+    if status == "000":
+        status, elapsed = _curl_status(curl, url, t, head=False)
+    if status in ("200", "302"):
+        return True, elapsed, status, ""
+    return False, elapsed, status, f"L1 未通过: HTTP {status}"
+
+
+def layer2_probe(cfg, url):
+    """第二层：ffprobe 必须返回 codec_name。"""
+    ffprobe = cfg.get("validate", "ffprobe_path", "ffprobe")
+    timeout = int(cfg.getfloat("validate", "http_timeout", 5)
+                  + cfg.getfloat("validate", "probe_seconds", 5) + 15)
+    cmd = [ffprobe, "-v", "error", "-user_agent", cfg.user_agent,
+           "-show_entries", "stream=codec_name,width,height", "-of", "json", url]
+    code, out = _run(cmd, timeout)
+    if code != 0:
+        return False, None, None, None, f"L2 未通过: ffprobe rc={code} {out[:200]}"
+    try:
+        data = json.loads(out)
+    except json.JSONDecodeError:
+        return False, None, None, None, "L2 未通过: ffprobe 输出非 JSON（疑为 HTML 伪流）"
+    streams = data.get("streams") or []
+    video = next((s for s in streams if s.get("codec_name")), None)
+    if not video:
+        return False, None, None, None, "L2 未通过: 无 codec 信息"
+    return True, video.get("codec_name"), video.get("width"), video.get("height"), ""
+
+
+def layer3_play(cfg, url):
+    """第三层：ffmpeg 实际拉流无报错退出。"""
+    ffmpeg = cfg.get("validate", "ffmpeg_path", "ffmpeg")
+    secs = int(cfg.getfloat("validate", "probe_seconds", 5))
+    cmd = [ffmpeg, "-hide_banner", "-nostdin", "-loglevel", "error",
+           "-user_agent", cfg.user_agent, "-i", url,
+           "-t", str(secs), "-f", "null", "-"]
+    code, out = _run(cmd, secs + 20)
+    if code != 0:
+        return False, f"L3 未通过: ffmpeg rc={code} {(out or '')[:200]}"
+    return True, ""
+
+
+def validate_one(cfg, url):
+    """三层串联验证，返回结果 dict。"""
+    ok1, elapsed, status, err1 = layer1_http(cfg, url)
+    if not ok1:
+        geo = bool(GEO_PAT.search(err1)) or status == "403"
+        return {"url": url, "ok": False, "reason": err1, "response_ms": round(elapsed * 1000, 1),
+                "http_status": status, "codec": None, "width": None, "height": None,
+                "geo_blocked": geo}
+    ok2, codec, width, height, err2 = layer2_probe(cfg, url)
+    if not ok2:
+        return {"url": url, "ok": False, "reason": err2, "response_ms": round(elapsed * 1000, 1),
+                "http_status": status, "codec": None, "width": None, "height": None,
+                "geo_blocked": bool(GEO_PAT.search(err2))}
+    ok3, err3 = layer3_play(cfg, url)
+    if not ok3:
+        return {"url": url, "ok": False, "reason": err3, "response_ms": round(elapsed * 1000, 1),
+                "http_status": status, "codec": codec, "width": width, "height": height,
+                "geo_blocked": bool(GEO_PAT.search(err3))}
+    return {"url": url, "ok": True, "reason": "", "response_ms": round(elapsed * 1000, 1),
+            "http_status": status, "codec": codec, "width": width, "height": height,
+            "geo_blocked": False}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="IPTV 流级验证（模块 D）")
+    ap.add_argument("--workers", type=int, default=None, help="并发线程数（默认 config.ini）")
+    ap.add_argument("--dry-run", action="store_true", help="只输出验证统计，不写最终 validated 产物")
+    args = ap.parse_args()
+
+    cfg = common.load_config()
+    workers = args.workers or cfg.getint("validate", "workers", 20)
+    log = common.setup_logger("validate", common.LOG_DIR / f"verify_{common.today_str(cfg)}.log")
+    log.info("==== 流级验证启动（workers=%d） ====", workers)
+
+    dedup = common.read_json(common.TMP_DIR / "dedup_streams.json", {})
+    channels = dedup.get("channels", {}) if isinstance(dedup, dict) else {}
+    if not channels:
+        log.warning("去重产物为空，无候选可验证")
+
+    # 展平候选，附带所属频道键
+    tasks = []  # (canonical, channel, candidate)
+    for canon, ch in channels.items():
+        for cand in ch.get("candidates", []):
+            tasks.append((canon, ch, cand))
+    log.info("待验证候选 %d 条（%d 个频道）", len(tasks), len(channels))
+
+    results = {}
+    if tasks:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {pool.submit(validate_one, cfg, c.get("url", "")): (canon, ch, c)
+                       for canon, ch, c in tasks}
+            done = 0
+            for fut in as_completed(futures):
+                canon, ch, cand = futures[fut]
+                try:
+                    res = fut.result()
+                except Exception as e:  # 单条验证异常不得中断整体
+                    res = {"url": cand.get("url", ""), "ok": False, "reason": f"验证异常: {e}",
+                           "response_ms": 9999.0, "http_status": None, "codec": None,
+                           "width": None, "height": None, "geo_blocked": False}
+                results[res["url"]] = res
+                done += 1
+                if done % 50 == 0:
+                    log.info("验证进度 %d/%d", done, len(tasks))
+
+    # ---- 按频道整理：通过的按响应时间升序，保留最快前 N 条 ----
+    keep = cfg.getint("dedup", "keep_per_channel", 3)
+    groups_out = {}
+    passed = failed = 0
+    for canon, ch in channels.items():
+        passed_list = []
+        for cand in ch.get("candidates", []):
+            res = results.get(cand.get("url", ""))
+            if res and res.get("ok"):
+                passed_list.append({
+                    "canonical": canon,
+                    "display": cand.get("names", [canon])[0] if cand.get("names") else canon,
+                    "url": cand["url"],
+                    "tvg_id": ch.get("tvg_id", ""),
+                    "group": ch.get("group", "其他"),
+                    "response_ms": res.get("response_ms"),
+                    "codec": res.get("codec"),
+                    "width": res.get("width"),
+                    "height": res.get("height"),
+                    "geo_blocked": res.get("geo_blocked"),
+                    "source_repo": cand.get("source_repo", ""),
+                    "source_playlist": cand.get("source_playlist", ""),
+                })
+        passed += len(passed_list)
+        failed += len(ch.get("candidates", [])) - len(passed_list)
+        passed_list.sort(key=lambda x: x.get("response_ms") or 9999.0)
+        trimmed = passed_list[:keep]
+        if trimmed:
+            groups_out.setdefault(trimmed[0]["group"], []).extend(trimmed)
+
+    validated = {
+        "generated_at": common.now_iso(cfg),
+        "stats": {"validated": passed, "failed": failed,
+                  "kept_channels": sum(len(v) for v in groups_out.values()),
+                  "workers": workers, "keep_per_channel": keep},
+        "groups": groups_out,
+    }
+
+    # 源健康度（供淘汰层使用）
+    source_health = {}
+    fetch_status = common.read_json(common.TMP_DIR / "fetch_status.json", {})
+    for canon, ch in channels.items():
+        for cand in ch.get("candidates", []):
+            repo = cand.get("source_repo", "") or "?"
+            h = source_health.setdefault(repo, {"streams": 0, "valid": 0, "invalid": 0})
+            h["streams"] += 1
+            res = results.get(cand.get("url", ""))
+            if res and res.get("ok"):
+                h["valid"] += 1
+            else:
+                h["invalid"] += 1
+    for url, st in fetch_status.items():
+        repo = f"url::{url}"
+        h = source_health.setdefault(repo, {"streams": 0, "valid": 0, "invalid": 0})
+        h["fetch_ok"] = st.get("ok", False)
+
+    if args.dry_run:
+        log.info("dry-run：验证完成 通过 %d / 失败 %d，保留频道条目 %d（不写 validated 产物）",
+                 passed, failed, validated["stats"]["kept_channels"])
+    else:
+        common.write_json(common.TMP_DIR / "validation_results.json", results)
+        common.write_json(common.TMP_DIR / "validated_streams.json", validated)
+        common.write_json(common.TMP_DIR / "source_health.json", source_health)
+        log.info("验证完成：通过 %d / 失败 %d；保留频道条目 %d；写入 validated_streams.json",
+                 passed, failed, validated["stats"]["kept_channels"])
+    common.append_update_log(cfg, f"[validate] passed={passed} failed={failed} kept={validated['stats']['kept_channels']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
