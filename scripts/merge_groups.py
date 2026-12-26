@@ -34,9 +34,9 @@ def _find(input_dir: Path, name: str):
     return hits[0] if hits else None
 
 
-def _fallback_entries(cfg, group):
-    """组产物缺失/为空时，解析现有 output/<group>.m3u 兜底。"""
-    path = common.OUTPUT_DIR / cfg.group_file(group)
+def _fallback_entries(cfg, group, path=None):
+    """组产物缺失/为空时，解析组 m3u 文件兜底（默认现有 output/<group>.m3u）。"""
+    path = Path(path) if path else common.OUTPUT_DIR / cfg.group_file(group)
     if not path.exists():
         return []
     entries = []
@@ -82,6 +82,11 @@ def main() -> int:
             validated = common.read_json(path, {})
             entries = (validated.get("groups") or {}).get(group) or []
             origin = "artifact" if entries else "empty-artifact"
+        if not entries:
+            art_m3u = _find(input_dir, cfg.group_file(group))
+            if art_m3u:
+                entries = _fallback_entries(cfg, group, art_m3u)
+                origin = "fallback-artifact-m3u" if entries else origin
         if not entries:
             entries = _fallback_entries(cfg, group)
             origin = "fallback-existing" if entries else origin

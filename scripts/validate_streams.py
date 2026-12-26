@@ -336,10 +336,10 @@ def main() -> int:
             groups_out.setdefault(trimmed[0]["group"], []).extend(trimmed)
     # 组内再聚合排序一次，确保同频道条目相邻（防御上游顺序变化）
     seen_url_keys = set()
-    for group in cfg.groups:
-        if group in groups_out:
-            groups_out[group] = common.aggregate_entries(
-                groups_out[group], keep, seen_url_keys)
+    for gname in cfg.groups:  # 勿用 group 作循环变量，会覆盖 --group 参数
+        if gname in groups_out:
+            groups_out[gname] = common.aggregate_entries(
+                groups_out[gname], keep, seen_url_keys)
 
     # 每组频道数上限（按最佳响应时间/源数量排序截取）
     for g in list(groups_out):

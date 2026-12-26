@@ -130,6 +130,9 @@ def main() -> int:
              total, channel_count,
              total / channel_count if channel_count else 0, group_dist)
 
+    if group and not groups.get(group):
+        log.error("分组[%s]无有效条目，不生成空文件", group)
+        return 1
     if args.dry_run:
         log.info("dry-run：不写 output 文件")
     elif group:
