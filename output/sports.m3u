@@ -1,46 +1,46 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-26T18:42:28+08:00
-# 频道条目：478 条（427 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-26T19:05:37+08:00
+# 频道条目：500 条（439 个频道，每频道保留最快前 3 条）
 
-# ---- 体育（27 条）----
-#EXTINF:-1 tvg-id="astrosportsplus" tvg-name="astrosportsplus" group-title="体育",Astro SPORTS PLUS
-http://tv.cloudcdn.me/live.ts?channelId=133122&uid=10223&deviceSn=84F4AB37DF6E6&deviceMac=00:1A:79:07:07:43
+# ---- 体育（26 条）----
+#EXTINF:-1 tvg-id="automotorsport" tvg-name="automotorsport" group-title="体育",Auto Motor Sport
+https://jmp2.uk/plu-5f760c3d41aa2d0007bfde19.m3u8
 #EXTINF:-1 tvg-id="automotorundsport" tvg-name="automotorundsport" group-title="体育",auto motor und sport
 https://jmp2.uk/stvp-ATAJ0500458A
+#EXTINF:-1 tvg-id="aymsports3" tvg-name="aymsports3" group-title="体育",AYM Sports 3
+https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv/stitch/hls/channel/63f7e3f9dff38e00082a57af/master.m3u8?deviceModel=web&deviceType=web&deviceDNT=0&deviceVersion=120.0.0&deviceMake=chrome&appName=web&appVersion=5.0.0
 #EXTINF:-1 tvg-id="beinsportsxtra" tvg-name="beinsportsxtra" group-title="体育",beIN Sports XTRA
 https://bein-xtra-bein.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="beinsportsxtraenespaol" tvg-name="beinsportsxtraenespaol" group-title="体育",beIN Sports Xtra en Español
 https://bein-esp-xumo.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="cbssportshq" tvg-name="cbssportshq" group-title="体育",CBS Sports HQ
 https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv/v2/stitch/hls/channel/5e9f2c05172a0f0007db4786/master.m3u8?advertisingId=&appName=androidtv&appVersion=9.22.0-ba99318afe50de3c8a02021f4c92fd52f2c47a00&app_name=androidtv&clientDeviceType=1&clientID=6ea0b312-a058-4b5f-9ef4-10bfb6ab97c3&clientModelNumber=1.0.0&country=US&deviceDNT=false&deviceId=806fffa8-22c3-4091-8086-4af1f7c39e65&deviceLat=47.3000&deviceLon=-122.3700&deviceMake=googletv&deviceModel=smarttv&deviceType=androidtv&deviceVersion=143.0.0&marketingRegion=US&serverSideAds=true&sessionID=500f6ae6-3032-402c-b1cb-fca465afc29e&sid=500f6ae6-3032-402c-b1cb-fca465afc29e&userId=&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6ImQxMjQwZTlkLTIzZTAtNDgyOC04OGE3LTA1YjU5NWU4ZjY2MSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI3M2ZiMjkwMi0wMTAyLTExZjItYmFjNS0wNjI0NTkxNTgzOGEiLCJjbGllbnRJUCI6IjEzMi4xOTYuODIuNyIsImNpdHkiOiJEZXMgTW9pbmVzIiwicG9zdGFsQ29kZSI6IjUwMzE3IiwiY291bnRyeSI6IlVTIiwiZG1hIjo2NzksImFjdGl2ZVJlZ2lvbiI6IlVTIiwiZGV2aWNlTGF0Ijo0MS41OTk5OTg0NzQxMjEwOTQsImRldmljZUxvbiI6LTkzLjU0MDAwMDkxNTUyNzM0LCJwcmVmZXJyZWRMYW5ndWFnZSI6ImVuIiwiZGV2aWNlVHlwZSI6ImFuZHJvaWR0diIsImRldmljZVZlcnNpb24iOiIxNDMuMC4wIiwiZGV2aWNlTWFrZSI6Imdvb2dsZXR2IiwiZGV2aWNlTW9kZWwiOiJzbWFydHR2IiwiYXBwTmFtZSI6ImFuZHJvaWR0diIsImFwcFZlcnNpb24iOiI5LjIyLjAtYmE5OTMxOGFmZTUwZGUzYzhhMDIwMjFmNGM5MmZkNTJmMmM0N2EwMCIsImNsaWVudElEIjoiNmVhMGIzMTItYTA1OC00YjVmLTllZjQtMTBiZmI2YWI5N2MzIiwiY21BdWRpZW5jZUlEIjoiIiwiaXNDbGllbnRETlQiOmZhbHNlLCJ1c2VySUQiOiIiLCJsb2dMZXZlbCI6IkRFRkFVTFQiLCJ0aW1lWm9uZSI6IkFtZXJpY2EvQ2hpY2FnbyIsInNlcnZlclNpZGVBZHMiOnRydWUsImUyZUJlYWNvbnMiOmZhbHNlLCJmZWF0dXJlcyI6eyJhZExvYWQiOnsiY29ob3J0IjoiIn0sImVuYWJsZTEwODBwIjp0cnVlLCJtdWx0aUF1ZGlvIjp7ImVuYWJsZWQiOnRydWV9LCJtdWx0aVBvZEFkcyI6eyJjb2hvcnQiOiIiLCJlbmFibGVkIjp0cnVlfSwic2VhcmNoQVBJIjp7InF1ZXJ5VmVyc2lvbiI6Imh5YnJpZCJ9LCJzdGl0Y2hlckRhc2hOZyI6eyJqaXRQYWNrIjoicmVwYWNrSml0LGRlY3J5cHQifSwic3RpdGNoZXJIbHNOZyI6eyJkZW11eGVkQXVkaW8iOiJqaXQifSwic3RpdGNoZXJIbHNOZ1ZsbCI6eyJlbmFibGVkIjp0cnVlfSwic3RpdGNoZXJIbHNOZ1ZvZCI6eyJlbmFibGVkIjp0cnVlfX0sImZtc1BhcmFtcyI6eyJmd1ZjSUQyIjoiNmVhMGIzMTItYTA1OC00YjVmLTllZjQtMTBiZmI2YWI5N2MzIiwiZndWY0lEMkNvcHBhIjoiNmVhMGIzMTItYTA1OC00YjVmLTllZjQtMTBiZmI2YWI5N2MzIiwiY3VzdG9tUGFyYW1zIjp7ImZtc19saXZlcmFtcF9pZGwiOiIiLCJmbXNfZW1haWxoYXNoIjoiIiwiZm1zX3N1YnNjcmliZXJpZCI6IiIsImZtc19pZmEiOiIiLCJmbXNfaWRmdiI6IiIsImZtc191c2VyaWQiOiI2ZWEwYjMxMi1hMDU4LTRiNWYtOWVmNC0xMGJmYjZhYjk3YzMiLCJmbXNfdmNpZDJ0eXBlIjoidXNlcmlkIiwiZm1zX3JhbXBfaWQiOiIiLCJmbXNfaGhfcmFtcF9pZCI6IiIsImZtc19iaWRpZHR5cGUiOiIiLCJfZndfM1BfVUlEIjoiIiwiZm1zX3J1bGVpZCI6IjEwMDA5LDEwMDAwIn19LCJzZXNzaW9uU3RhcnRUaW1lIjoxNzk4MjcyMDQ0OTMwLCJpc3MiOiJib290LnBsdXRvLnR2Iiwic3ViIjoicHJpOnYxOnBsdXRvOmRldmljZXM6VVM6Tm1WaE1HSXpNVEl0WVRBMU9DMDBZalZtTFRsbFpqUXRNVEJpWm1JMllXSTVOMk16IiwiYXVkIjoiKi5wbHV0by50diIsImV4cCI6MTc5ODM1ODQ0NSwiaWF0IjoxNzk4MjcyMDQ1LCJqdGkiOiI2MWIzZDEzZC1mYWU0LTQ1OWEtOTYzOS00Njc2MWFkN2IxNjYifQ.nyF8ZWNAIIdr7lt37uGmFzWCQBsO0eh2w4rUHMxUrNU&masterJWTPassthrough=true&includeExtendedEvents=true
+#EXTINF:-1 tvg-id="clarosportsfast" tvg-name="clarosportsfast" group-title="体育",Claro Sports FAST
+https://jmp2.uk/plu-6320d2755e54db000783fd87.m3u8
 #EXTINF:-1 tvg-id="espn2" tvg-name="espn2" group-title="体育",ESPN2
 http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8
-#EXTINF:-1 tvg-id="espnu" tvg-name="espnu" group-title="体育",ESPNU
-http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8
+#EXTINF:-1 tvg-id="espn3" tvg-name="espn3" group-title="体育",ESPN 3
+http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:48:10:11&stream=237595&extension=ts&play_token=A91bKZVqTm
+#EXTINF:-1 tvg-id="espn4" tvg-name="espn4" group-title="体育",ESPN 4
+http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:48:10:11&stream=237596&extension=ts&play_token=QaFG4hdRXq
 #EXTINF:-1 tvg-id="foxsports1" tvg-name="foxsports1" group-title="体育",Fox Sports 1
 http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8
+#EXTINF:-1 tvg-id="ftfsports" tvg-name="ftfsports" group-title="体育",FTF Sports
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-605a309dc5acdc002c7a20aa.m3u8
 #EXTINF:-1 tvg-id="fubosportsnetwork" tvg-name="fubosportsnetwork" group-title="体育",Fubo Sports Network
 https://live-manifest.production-public.tubi.io/live/cfadd98c-b8e5-4150-af1a-aad9487a82ee/playlist.m3u8
 #EXTINF:-1 tvg-id="morethansportstv" tvg-name="morethansportstv" group-title="体育",More than Sports TV
 https://jmp2.uk/stvp-ATBD2600009FE
 #EXTINF:-1 tvg-id="nbcsportsnow" tvg-name="nbcsportsnow" group-title="体育",NBC Sports NOW
 https://d4whmvwm0rdvi.cloudfront.net/10007/99993008/hls/master.m3u8?ads.xumo_channelId=99993008
-#EXTINF:-1 tvg-id="ryzsportsnetwork" tvg-name="ryzsportsnetwork" group-title="体育",Ryz Sports Network
-https://dbrb49pjoymg4.cloudfront.net/10001/99951373/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951373&ads.xumo_streamId=99951373&ads.channelId=99951373&ads.channelName=GameOnTotalSportsNetworkRYZSportsNetwork&ads.caid=GameOnTotalSportsNetworkRYZSportsNetwork&ads.csid=xumo_web_GameOnTotalSportsNetworkRYZSportsNetwork_ssai&ads.genre=Sport,Sports,SA,SC,SE,SN&ads._fw_content_genre=Sport,Sports,SA,SC,SE,SN&ads._fw_coppa=0&ads.xumo_contentId=4169&ads.xumo_contentName=GameOnTotalSportsNetworkRYZSportsNetwork&ads.xumo_providerId=4169&ads.xumo_providerName=GameOnTotalSportsNetworkRYZSportsNetwork&ads.asnw=&ads.xumo_channelName=GameOnTotalSportsNetworkRYZSportsNetwork&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=52f56040-3a9e-4ea7-b94d-850244bb0327&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo
-#EXTINF:-1 tvg-id="scrippssportsnetwork" tvg-name="scrippssportsnetwork" group-title="体育",Scripps Sports Network
-https://ab7f5e86.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U3BvcnRzVHJpYmFsX1NjcmlwcHNTcG9ydHNOZXR3b3JrX0hMUw/playlist.m3u8?ads.wurl_channel=2208&ads.wurl_name=ScrippsSportsNetwork&ads.channel_name=Scripps%20Sports%20Network&ads.content_genre=Sport&ads.ic=IAB17&ads.rating=PG&ads.language=en&ads.coppa=0&ads.content_livestream=1&ads.us_privacy=1NYN&ads.gdpr=0&ads.consent=&ads.app_name=Free_Live_Sports&ads.app_bundle=freelivesports.tv&ads.app_store_url=&ads.ifa_type=dpid&ads.device_id=5d01d64ac5b0026957052f0330129fc6&ads.did=5d01d64ac5b0026957052f0330129fc6&ads.dnt=1&ads.lmt=1&ads.device_make=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F152.0.0.0%20Safari%2F537.36&ads.device_model=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F152.0.0.0%20Safari%2F537.36
 #EXTINF:-1 tvg-id="skysports" tvg-name="skysports" group-title="体育",SKY SPORTS
 https://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/581307.ts
 #EXTINF:-1 tvg-id="sport2" tvg-name="sport2" group-title="体育",Sport2
 http://88.212.15.50/live/test_sport_2/playlist.m3u8
 #EXTINF:-1 tvg-id="sportdigitalfree" tvg-name="sportdigitalfree" group-title="体育",Sportdigital Free
 https://jmp2.uk/stvp-CHAJ0500433A
-#EXTINF:-1 tvg-id="sportitalia" tvg-name="sportitalia" group-title="体育",Sportitalia [SD]
-https://sportsitalia-samsungitaly.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="sportoutdoortv" tvg-name="sportoutdoortv" group-title="体育",Sportoutdoor.tv
 https://gto2000-sportoutdoortv-1-it.samsung.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="sportsconnect" tvg-name="sportsconnect" group-title="体育",Sports Connect
-https://d1jl8oqlli7412.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/SportsStudio-Passthrough-SportsConnect/index.m3u8?ads.channel_name=Sports%20Connect&ads.content_genre=American%20Football,College%20Sports,Basketball,Baseball,Ice%20Hockey,Horse%20Racing,Sport&ads.ic=IAB17,IAB17-7,IAB17-11,IAB17-3,IAB17-1,IAB17-5,IAB17-9&ads.rating=PG&ads.language=US&ads.coppa=0&ads.content_livestream=1&ads.us_privacy=1NYN&ads.gdpr=0&ads.gdpr_consent=0&ads.user_consent=0&ads.app_name=Free%20Live%20Sports&ads.app_bundle=freelivesports.tv&ads.app_store_url=&ads.ifa_type=dpid&ads.did=5d01d64ac5b0026957052f0330129fc6&ads.lmt=1
 #EXTINF:-1 tvg-id="tracesportstars" tvg-name="tracesportstars" group-title="体育",Trace Sport Stars SD
 https://channels.trace.plus/Traceprod/TRACE_SPORT_STARS_sd/index.m3u8
 #EXTINF:-1 tvg-id="tsports" tvg-name="tsports" group-title="体育",T Sports HD
@@ -51,8 +51,6 @@ http://88.212.7.14/live/wsport_atk/index.m3u8
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8
 #EXTINF:-1 tvg-name="杭州青少体育" group-title="体育",杭州青少体育
 http://8.138.7.223/so/tool/live/20261205082241_00028.m3u8
-#EXTINF:-1 tvg-id="2" tvg-name="爱尔达体育2台" group-title="体育",爱尔达体育2台
-https://hami.gxdx.org/hami/1743.m3u8?key=e3HEEaNDvK7fpC81ISTwd9cA78iwLYp
 #EXTINF:-1 tvg-name="电影赛车" group-title="体育",电影 赛车
 https://lbds.us.ci/11279247
 #EXTINF:-1 tvg-name="精品体育" group-title="体育",精品体育
