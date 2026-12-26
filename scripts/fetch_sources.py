@@ -30,7 +30,8 @@ def fetch_one_playlist(cfg, session, log, url: str, timeout=None, retries=None, 
     """下载并解析单个 m3u；返回 (items, 状态) 或 (None, 状态)。
 
     状态: downloaded（实际下载新内容）/ not_modified（304 复用缓存）/
-    unchanged（已下载但内容 hash 未变，复用缓存解析结果）/ failed / dropped。
+    unchanged（已下载但内容 hash 未变）/ stale_cache（下载失败复用旧缓存）/
+    failed / dropped。
     默认不重试（source_retries=0）：失败一次就跳过下一条。
     非公网地址直接丢弃，不发起下载。带缓存时发 ETag/Last-Modified
     条件请求，未更新（304）不重新下载正文。
@@ -62,11 +63,15 @@ def fetch_one_playlist(cfg, session, log, url: str, timeout=None, retries=None, 
                         return common.parse_m3u(common.decode_bytes(resp.content)), "unchanged"
                 return common.parse_m3u(common.decode_bytes(resp.content)), "downloaded"
             log.warning("源下载 HTTP %s: %s", resp.status_code, url)
-            return None, "failed"  # 明确状态码，失败即跳过
+            break  # 明确状态码，失败即跳过（有缓存则复用旧缓存）
         except Exception as e:
             log.warning("源下载异常（第 %d 次）: %s -> %s", attempt + 1, url, e)
             if attempt < retries:
                 time.sleep(1 + attempt)
+    if cache is not None:
+        body = cache.cached_body(url)
+        if body:
+            return common.parse_m3u(common.decode_bytes(body)), "stale_cache"
     return None, "failed"
 
 
@@ -111,7 +116,7 @@ def main() -> int:
     # 并发抓取（顺序抓取数百个源必然超时）；每线程独立 session 避免共享连接池竞争
     workers = max(1, cfg.getint("fetch", "workers", 10))
     cache = common.PlaylistCache(cfg)
-    cache_stats = {"downloaded": 0, "not_modified": 0, "unchanged": 0, "failed": 0}
+    cache_stats = {"downloaded": 0, "not_modified": 0, "unchanged": 0, "stale_cache": 0, "failed": 0}
     fetched = {}
     if sources:
         with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -131,9 +136,10 @@ def main() -> int:
                 if state in cache_stats:
                     cache_stats[state] += 1
     cache.save()
-    log.info("下载缓存：实际下载 %d，未更新304复用 %d，内容未变 %d，失败 %d（缓存索引 %d 条）",
+    log.info("下载缓存：实际下载 %d，未更新304复用 %d，内容未变 %d，失败复用旧缓存 %d，失败 %d（缓存索引 %d 条）",
              cache_stats["downloaded"], cache_stats["not_modified"],
-             cache_stats["unchanged"], cache_stats["failed"], len(cache.index))
+             cache_stats["unchanged"], cache_stats["stale_cache"],
+             cache_stats["failed"], len(cache.index))
     for entry in sources:
         url = entry["playlist_url"]
         items = fetched.get(url)
