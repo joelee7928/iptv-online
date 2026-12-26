@@ -1,0 +1,50 @@
+name: daily-iptv-hunt
+# 每天 18:00 UTC = 北京时间次日 02:00 执行；也可手动触发。
+# 此前只有 Gitee Go 流水线，GitHub 仓库无任何自动更新机制，
+# README 宣称的 GitHub raw 订阅地址一直 404。
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-iptv-hunt
+  cancel-in-progress: false
+
+jobs:
+  hunt-and-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg/curl and Python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg curl
+          pip install -r requirements.txt
+      - name: Run pipeline
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/discover_sources.py
+          python scripts/fetch_sources.py
+          python scripts/deduplicate.py
+          python scripts/validate_streams.py
+          python scripts/retire_sources.py
+          python scripts/generate_m3u.py
+      - name: Commit and push results
+        run: |
+          git config user.name "iptv-bot"
+          git config user.email "bot@local"
+          git add output/iptv.m3u output/iptv.txt sources/registry.json sources/graveyard.json
+          if git diff --cached --quiet; then
+            echo "无变更，跳过"
+            exit 0
+          fi
+          git commit -m "auto: update iptv sources $(date '+%Y-%m-%d %H:%M')"
+          git push

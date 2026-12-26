@@ -13,7 +13,7 @@ GitHub 镜像   M3U : https://raw.githubusercontent.com/joelee7928/iptv-online/m
 GitHub 镜像   TXT : https://raw.githubusercontent.com/joelee7928/iptv-online/main/output/iptv.txt
 ```
 
-> GitHub 仓库为镜像，内容由本仓库推送同步；Gitee 为流水线（每日北京 02:00）自动更新的主战场。默认分支：Gitee `master` / GitHub `main`。
+> GitHub 仓库由 GitHub Actions 流水线（每日北京 02:00，`.github/workflows/daily-update.yml`）自动更新；Gitee 侧另有 Gitee Go 流水线。默认分支：Gitee `master` / GitHub `main`。
 
 播放器直接添加上述地址为订阅源即可。**延迟越低排名越靠前**——每频道只保留验证通过且响应最快的前 3 条，同频道多源互为容灾备份。
 
@@ -70,7 +70,7 @@ GitHub 镜像   TXT : https://raw.githubusercontent.com/joelee7928/iptv-online/m
 
 ## 部署指引（Gitee Go 流水线）
 
-> 注：GitHub 仓库目前没有自动更新流水线（Actions workflow 文件尚未加入），每日自动更新靠下面的 Gitee Go；GitHub 侧订阅文件为最近一次运行结果。
+> 注：GitHub 仓库已启用 Actions 每日流水线（`.github/workflows/daily-update.yml`，每日北京 02:00 自动运行并提交回 `main`，无需额外密钥）；下面的 Gitee Go 为 Gitee 侧的部署方式。
 
 1. **确认代码已推送**到 `gitee.com/joelee7928/iptv-online` 的 `master` 分支（本目录全部文件）。
 2. **添加密钥变量**：Gitee 仓库 → 管理 → **流水线 → 设置 → 环境变量/密钥**，新增：
