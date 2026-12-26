@@ -1,14 +1,8 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-27T02:00:35+08:00
-# 频道条目：534 条（465 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-27T05:50:43+08:00
+# 频道条目：622 条（519 个频道，每频道保留最快前 3 条）
 
-# ---- 卫视（41 条）----
-#EXTINF:-1 tvg-id="bd" tvg-name="bd东方卫视" group-title="卫视",[BD]东方卫视
-https://epg.pw/stream/636d16f50c8d96b05c6c11994cc91e361e669419cee31b183d4568b76f288d08.ctv
-#EXTINF:-1 tvg-id="bd" tvg-name="bd河北卫视" group-title="卫视",[BD]河北卫视
-https://epg.pw/stream/3d72ae947c8d574411b9d26bc49ef1b6e8c2c5bf3a55c97df0b37f0af5080a99.m3u8
-#EXTINF:-1 tvg-id="bd" tvg-name="bd湖北卫视" group-title="卫视",[BD]湖北卫视
-https://epg.pw/stream/a168d5ee9a5535ed5d363fe5b921fc96b8e59faeb98d0a1780505ad1384b0a00.m3u8
+# ---- 卫视（37 条）----
 #EXTINF:-1 tvg-name="东南卫视" group-title="卫视",东南卫视
 http://38.75.136.137:98/gslb/dsdqpub/dnwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="东方卫视" group-title="卫视",东方卫视
@@ -22,23 +16,23 @@ http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_BINGTUAN/G_BINGTUAN.m3u8
 #EXTINF:-1 tvg-name="北京卫视" group-title="卫视",北京卫视
 http://38.75.136.137:98/gslb/dsdqpub/bjwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="4k" tvg-name="北京卫视4k超高清" group-title="卫视",北京卫视4K超高清
+http://120.211.62.180:8000/hls/35/index.m3u8
+#EXTINF:-1 tvg-id="4k" tvg-name="北京卫视4k超高清" group-title="卫视",北京卫视4K超高清
 http://110.40.170.5:8890/diai/live_iptv.php?id=23&token=sfjfd78tfk$订阅源
 #EXTINF:-1 tvg-name="华藏卫视" group-title="卫视",华藏卫视
 http://61.216.67.119:1935/HZTV/HZTV/chunklist.m3u8
 #EXTINF:-1 tvg-name="华藏卫视" group-title="卫视",华藏卫视
 https://vod.amtb.de/liveedge/_definst_/livetv/playlist.m3u8
-#EXTINF:-1 tvg-name="南方卫视" group-title="卫视",南方卫视
-http://116.77.33.98:44330/tsfile/live/1007_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-name="吉林卫视" group-title="卫视",吉林卫视
 http://38.75.136.137:98/gslb/dsdqpub/jlwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="四川卫视" group-title="卫视",四川卫视
 http://38.75.136.137:98/gslb/dsdqpub/scwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="四川卫视" group-title="卫视",四川卫视
 https://piccpndks.v.kcdnvip.com/audio/sichuan_2/index.m3u8
-#EXTINF:-1 tvg-name="大湾区卫视" group-title="卫视",大湾区卫视
-http://mg.hmysapp.cn:177/gdtv.php?id=51
 #EXTINF:-1 tvg-name="天津卫视" group-title="卫视",天津卫视
 http://38.75.136.137:98/gslb/dsdqpub/tjwshd.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="ipv6" tvg-name="安多卫视ipv6" group-title="卫视",[SD]安多卫视[ipv6]
+https://epg.pw/stream/8e4f0385cec55d0651e098bc548a52dd8948995d4c052205c8667df425adb6c9.m3u8
 #EXTINF:-1 tvg-name="山东卫视" group-title="卫视",山东卫视
 http://38.75.136.137:98/gslb/dsdqpub/sdwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="山东教育卫视" group-title="卫视",山东教育卫视
@@ -57,20 +51,18 @@ http://38.75.136.137:98/gslb/dsdqbv/jswshd.m3u8?auth=test20251009
 http://8.138.7.223/tv/jsws4k.php
 #EXTINF:-1 tvg-name="江西卫视" group-title="卫视",江西卫视
 http://38.75.136.137:98/gslb/dsdqpub/jxwshd.m3u8?auth=testpub
+#EXTINF:-1 tvg-name="江西卫视" group-title="卫视",江西卫视
+http://112.27.5.218:9901/tsfile/live/faacts/0138_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-name="河北三农" group-title="卫视",河北三农
 http://8.138.7.223/so/tool/live/20261205081545_00007.m3u8
 #EXTINF:-1 tvg-name="河南卫视" group-title="卫视",河南卫视
 http://38.75.136.137:98/gslb/dsdqpub/hawshd.m3u8?auth=testpub
-#EXTINF:-1 tvg-name="河南卫视" group-title="卫视",河南卫视
-http://113.96.132.26/tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=230537449801111936db00e322948913&wsTime=1798318686&wsSession=b426b3b83725a1a2e94ac75a-179830428690043&wsIPSercert=f1ed5e80c31ab65580d88c6bbb451005&wsBindIP=2&wsserid=1168295647829026346
 #EXTINF:-1 tvg-name="浙江卫视" group-title="卫视",浙江卫视
 http://38.75.136.137:98/gslb/dsdqpub/zjwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="4k" tvg-name="浙江卫视4k" group-title="卫视",浙江卫视4K
 http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
 #EXTINF:-1 tvg-name="深圳卫视" group-title="卫视",深圳卫视
 http://38.75.136.137:98/gslb/dsdqpub/szwshd.m3u8?auth=testpub
-#EXTINF:-1 tvg-id="4k" tvg-name="深圳卫视4k" group-title="卫视",深圳卫视4K
-http://8.138.7.223/tv/gd.php?id=0201
 #EXTINF:-1 tvg-name="湖北卫视" group-title="卫视",湖北卫视
 http://38.75.136.137:98/gslb/dsdqpub/hbwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="湖南卫视" group-title="卫视",湖南卫视

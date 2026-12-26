@@ -1,12 +1,14 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-27T02:00:35+08:00
-# 频道条目：534 条（465 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-27T05:50:43+08:00
+# 频道条目：622 条（519 个频道，每频道保留最快前 3 条）
 
-# ---- 央视（69 条）----
-#EXTINF:-1 tvg-id="cctv4" tvg-name="cctv4欧洲" group-title="央视",CCTV4欧洲
-http://gslbmgsplive.miguvideo.com/migu/kailu/20200324/cctv4ouhd/51/index.m3u8?msisdn=30ad18d0f09133db34ba7a58bb1cfc31&mdspid=&spid=699004&netType=0&sid=2200179315&pid=2028597139&timestamp=20261226225101&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=608807419&ParentNodeID=-99&assertID=2200179315&client_ip=8.142.213.0&SecurityKey=20261226225101&promotionId=&mvid=2200179315&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=5c06c7bdbbbeb0cef5182a894bf9dd28&ddCalcu=852cvd0ad6y9caf7bb4d9b8bab2e8b105cfe&sv=10004&ct=android
-#EXTINF:-1 tvg-id="cctv4" tvg-name="cctv4美洲" group-title="央视",CCTV4美洲
-http://gslbmgsplive.miguvideo.com/migu/kailu/20200324/cctv4meihd/51/index.m3u8?msisdn=adce355cf299d31f40c2d573f4a7cd8f&mdspid=&spid=699004&netType=0&sid=2200179344&pid=2028597139&timestamp=20261226225112&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=608807416&ParentNodeID=-99&assertID=2200179344&client_ip=8.142.213.0&SecurityKey=20261226225112&promotionId=&mvid=2200179344&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=b31749d4c721178dd151dfb81ced60c2&ddCalcu=2bc3v01a67yd4ae9cd148cb7f2d1115718dd&sv=10004&ct=android
+# ---- 央视（57 条）----
+#EXTINF:-1 tvg-id="cctv4" tvg-name="cctv4欧洲咪咕" group-title="央视",CCTV4欧洲咪咕
+http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv4o$IPV4•线路1
+#EXTINF:-1 tvg-id="cctv4" tvg-name="cctv4欧洲咪咕" group-title="央视",CCTV4欧洲咪咕
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cctv_4/live.livx/playlist.m3u8$IPV4•线路2
+#EXTINF:-1 tvg-id="cctv4" tvg-name="cctv4美洲咪咕" group-title="央视",CCTV4美洲咪咕
+http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv4m$IPV4•线路1
 #EXTINF:-1 tvg-id="cctv164k" tvg-name="cctv164k" group-title="央视",CCTV-16 4K
 https://piccpndks.v.kcdnvip.com/audio/cctv16_2/index.m3u8
 #EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1 综合" group-title="央视",CCTV1
@@ -15,6 +17,12 @@ http://38.75.136.137:98/gslb/dsdqbv/cctv1hd.m3u8?auth=test20251009
 http://38.75.136.137:98/gslb/dsdqbv/cctv2hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2 财经" group-title="央视",CCTV-2
 http://121.57.88.206:898/hls/2/index.m3u8
+#EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3 综艺" group-title="央视",CCTV3
+http://38.75.136.137:98/gslb/dsdqbv/cctv3hd.m3u8?auth=test20251009
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4 中文国际" group-title="央视",CCTV4
+http://38.75.136.137:98/gslb/dsdqbv/cctv4hd.m3u8?auth=test20251009
+#EXTINF:-1 tvg-id="cctv4k" tvg-name="CCTV-4K" group-title="央视",CCTV-4K
+http://38.75.136.137:98/gslb/dsdqbv/cctv4k.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv4k" tvg-name="CCTV-4K" group-title="央视",CCTV4K
 http://107.150.60.122/live/cctv4k.m3u8
 #EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5 体育" group-title="央视",CCTV5
@@ -55,38 +63,28 @@ http://38.75.136.137:98/gslb/dsdqbv/cctv16hd.m3u8?auth=test20251009
 http://219.147.245.238:25480/newlive/live/hls/107/live.m3u8
 #EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17 农业农村" group-title="央视",CCTV17
 http://38.75.136.137:98/gslb/dsdqbv/cctv17hd.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="cctv" tvg-name="cctv中学生" group-title="央视",CCTV中学生
-http://8.138.7.223/tv/migu666.php?id=zxs
-#EXTINF:-1 tvg-id="cctv" tvg-name="cctv俄语" group-title="央视",CCTV俄语
-http://8.138.7.223/tv/migu666.php?id=cgtnr
+#EXTINF:-1 tvg-id="cctv" tvg-name="cctv世界地理" group-title="央视",CCTV-世界地理
+http://111.61.236.247:9081/hls/62/index.m3u8
+#EXTINF:-1 tvg-id="cctv" tvg-name="cctv卫生健康" group-title="央视",CCTV-卫生健康
+http://192.151.150.154/live/wsjk.m3u8
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv发现之旅" group-title="央视",CCTV发现之旅
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fxzl
+#EXTINF:-1 tvg-id="cctv" tvg-name="cctv央视文化精品" group-title="央视",CCTV-央视文化精品
+http://192.151.150.154/live/ysjp.m3u8
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv怀旧剧场" group-title="央视",CCTV怀旧剧场
 https://mursor.ottiptv.cc/mcp/hjjc.m3u8?userid=625559087&sign=6761fadc478aaad97adebcc9bc57c85358c8c7f74ac3719a1ee493c7d9cbafe7f8cbe5988e7ec26598f880754c32d3e37a37fb52d15c8b7c32f18873e763c14bbc8fe448840560fe1ce062&auth_token=b53cabde7cf057c80eee65d5c77f0978
-#EXTINF:-1 tvg-id="cctv" tvg-name="cctv法语" group-title="央视",CCTV法语
-http://8.138.7.223/tv/migu666.php?id=cgtnf
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv电视指南" group-title="央视",CCTV电视指南
 http://38.75.136.137:98/gslb/dsdqpub/dszn.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv第一剧场" group-title="央视",CCTV第一剧场
 https://mursor.ottiptv.cc/mcp/dyjc.m3u8?userid=625559087&sign=b907aef75d37a3980a357a521c002ef38367d743788c3764872b57640249dc4c3ffabba9ff4a428b664bcaf7899d82e742aad9a906cbc630b8892505c49e8001ef905beac76b85cb0869c9&auth_token=b53cabde7cf057c80eee65d5c77f0978
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv老故事" group-title="央视",CCTV老故事
 http://204.12.221.218:8181/3m1080p/lgs.m3u8
-#EXTINF:-1 tvg-id="cctv" tvg-name="cctv西班牙语" group-title="央视",CCTV西班牙语
-http://8.138.7.223/tv/migu666.php?id=cgtne
-#EXTINF:-1 tvg-id="cctv" tvg-name="cctv阿拉伯语" group-title="央视",CCTV阿拉伯语
-http://8.138.7.223/tv/migu666.php?id=cgtna
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv风云剧场" group-title="央视",CCTV风云剧场
 https://mursor.ottiptv.cc/mcp/fyjc.m3u8?userid=625559087&sign=ec1c89ce5601a4dab9f65f7310d93a07e5cb2693357dfc281c031653ed0cc15abe1f5350616f89ba902aabcb515fdab09a8dd327c60243218e3dc0e97d08e1b1c8f22313b6b890bd44147f&auth_token=b53cabde7cf057c80eee65d5c77f0978
-#EXTINF:-1 tvg-id="cctv" tvg-name="cctv风云足球" group-title="央视",CCTV-风云足球
-http://111.61.236.247:9081/hls/58/index.m3u8
-#EXTINF:-1 tvg-id="cetv1" tvg-name="cetv1" group-title="央视",CETV1
-http://gslbmgsplive.miguvideo.com/migu/kailu/cetv1/51/20240709/index.m3u8?msisdn=96da575dce5ec58a17e0a01f640ea0c0&mdspid=&spid=699004&netType=0&sid=5910022150&pid=2028597139&timestamp=20261226225325&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=923287154&ParentNodeID=-99&assertID=5910022150&client_ip=8.142.213.0&SecurityKey=20261226225325&promotionId=&mvid=5900006636&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=5a419b1dd1f3850ae8c715d009925492&ddCalcu=259av44a51d29a9b910d0dd15f1378c580ea&sv=10004&ct=android
 #EXTINF:-1 tvg-id="cetv1" tvg-name="cetv1" group-title="央视",CETV1
 https://mursor.ottiptv.cc/mcp/cetv1.m3u8?userid=625559087&sign=840536be991cc04304aec476a968808f2346dedc7f36acf9ee8eeb8940e97d5eff59091f58e279d9442eedde4c95a67c3b8ed5e46fa8093da9644bd50b04ffb140d715fc8547fea17c336a34&auth_token=b53cabde7cf057c80eee65d5c77f0978
-#EXTINF:-1 tvg-id="cetv2" tvg-name="cetv2" group-title="央视",CETV2
-http://gslbmgsplive.miguvideo.com/migu/kailu/cetv2/51/20240709/index.m3u8?msisdn=f8c958f0aed3151dfb1c1dd7043fe3d0&mdspid=&spid=699004&netType=0&sid=5910022152&pid=2028597139&timestamp=20261226225315&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=923287211&ParentNodeID=-99&assertID=5910022152&client_ip=8.142.213.0&SecurityKey=20261226225315&promotionId=&mvid=5900006638&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=ca96a63b8aac06f88525f1d614ba3545&ddCalcu=5c4av59a36aaaab6431b68da1afc50265f88&sv=10004&ct=android
-#EXTINF:-1 tvg-id="cetv4" tvg-name="cetv4" group-title="央视",CETV4
-http://gslbmgsplive.miguvideo.com/migu/kailu/cetv4/51/20240709/index.m3u8?msisdn=f8c958f0aed3151dfb1c1dd7043fe3d0&mdspid=&spid=699004&netType=0&sid=5910022154&pid=2028597139&timestamp=20261226225315&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=923287339&ParentNodeID=-99&assertID=5910022154&client_ip=8.142.213.0&SecurityKey=20261226225315&promotionId=&mvid=5900006640&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=b3218f00961e159e5b24d7ec8003f286&ddCalcu=6b83v22af1b38a0f0080c9e671de4125b95e&sv=10004&ct=android
+#EXTINF:-1 tvg-id="cetv1" tvg-name="cetv1" group-title="央视",CETV-1
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CETV-1-HQ/G_CETV-1-HQ.m3u8
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn" group-title="央视",CGTN
 https://0472.org/hls/cgtn.m3u8
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn" group-title="央视",CGTN
@@ -94,50 +92,28 @@ https://english-livebkali.cgtn.com/live/encgtn.m3u8
 #EXTINF:-1 tvg-id="cgtnarabic" tvg-name="cgtnarabic" group-title="央视",CGTN Arabic [HD]
 https://dash3.antik.sk/live/test_cgtn_arb_tizen/playlist.m3u8
 #EXTINF:-1 tvg-id="cgtndocumentary" tvg-name="cgtndocumentary" group-title="央视",CGTN Documentary
-https://op-flashcon-digdayahd-1.dens.tv/h/h04/index.m3u8?app_type=web&userid=lite&chname=CGTN_Documentary
-#EXTINF:-1 tvg-id="cgtndocumentary" tvg-name="cgtndocumentary" group-title="央视",CGTN Documentary
 https://op-flashcon-digdayahd-1.dens.tv/h/h04/index.m3u8
-#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn外语纪录" group-title="央视",CGTN外语纪录
-http://gslbmgsplive.miguvideo.com/envivo_v/2018/SD/cctv/doc/1000/index.m3u8?msisdn=92c911787c9838f4ba052b378cae5c44&mdspid=&spid=699004&netType=0&sid=2200179356&pid=2028597139&timestamp=20261226225328&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=609006487&ParentNodeID=-99&assertID=2200179356&client_ip=8.142.213.0&SecurityKey=20261226225328&promotionId=&mvid=2200179356&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=23ec3b84a6d54fcc61b3d3eab2e3b8ab&ddCalcu=b2a3v8eabcy33aeb28b4aae63dd534bf1c6c&sv=10004&ct=android
-#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn法语" group-title="央视",CGTN法语
-http://gslbmgsplive.miguvideo.com/envivo_v/2018/SD/cctv/fayu/1000/index.m3u8?msisdn=b392342367b3d058bbe51f5e1f67c863&mdspid=&spid=699004&netType=0&sid=2200179324&pid=2028597139&timestamp=20261226225107&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=609006476&ParentNodeID=-99&assertID=2200179324&client_ip=8.142.213.0&SecurityKey=20261226225107&promotionId=&mvid=2200179324&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=6a4311166b31bd0c34ba58c51c7633d4&ddCalcu=46dav34a33y61a71c11656cb8351abbd403c&sv=10004&ct=android
+#EXTINF:-1 tvg-id="cgtndocumentary" tvg-name="cgtndocumentary" group-title="央视",CGTN Documentary
+https://op-flashcon-digdayahd-1.dens.tv/h/h04/index.m3u8?app_type=web&userid=lite&chname=CGTN_Documentary
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn纪录" group-title="央视",CGTN纪录
 https://0472.org/hls/cgtnd.m3u8
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn英语" group-title="央视",CGTN 英语
 https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8
-#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn西班牙语" group-title="央视",CGTN西班牙语
-http://gslbmgsplive.miguvideo.com/envivo_v/2018/SD/cctv/xibanya/1000/index.m3u8?msisdn=09ed2c6882a53e227d9b5379613c5772&mdspid=&spid=699004&netType=0&sid=2200179337&pid=2028597139&timestamp=20261226225106&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=609006450&ParentNodeID=-99&assertID=2200179337&client_ip=8.142.213.0&SecurityKey=20261226225106&promotionId=&mvid=2200179337&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=a478cbde3e186eff342af75c5e06eb64&ddCalcu=4a64vb7ae8y6ca0bed5ec35e71f8a62e4f3f&sv=10004&ct=android
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn西语" group-title="央视",CGTN西语
 https://0472.org/hls/cgtnx.m3u8
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn西语" group-title="央视",CGTN西语
 http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn记录" group-title="央视",CGTN记录
+http://8.138.7.223/so/tool/live/20261104221027_00002.m3u8
+#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn记录" group-title="央视",CGTN记录
 https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8
-#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn阿拉伯语" group-title="央视",CGTN阿拉伯语
-http://gslbmgsplive.miguvideo.com/envivo_v/SD/cctv/alabo/1000/index.m3u8?msisdn=f52923c97b2ecd4e0044a4bec40f740d&mdspid=&spid=699004&netType=0&sid=2200179303&pid=2028597139&timestamp=20261226225309&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=609154345&ParentNodeID=-99&assertID=2200179303&client_ip=8.142.213.0&SecurityKey=20261226225309&promotionId=&mvid=2200179303&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=c4b45a7db1a950930a47ad5d800a057e&ddCalcu=ec74v5ba04ba5a0a078ddb51daa97540a903&sv=10004&ct=android
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn阿语" group-title="央视",CGTN阿语
 https://0472.org/hls/cgtna.m3u8
-#EXTINF:-1 tvg-name="中国教育台一套" group-title="央视",中国教育台·一套
-http://47.100.80.251:50001/923287154
-#EXTINF:-1 tvg-name="中国教育台二套" group-title="央视",中国教育台·二套
-http://47.100.80.251:50001/923287211
-#EXTINF:-1 tvg-name="中国教育台二套" group-title="央视",中国教育台·二套
-http://47.103.64.145:8014/923287211
-#EXTINF:-1 tvg-name="中国教育台四套" group-title="央视",中国教育台·四套
-http://47.103.64.145:8014/923287339
-#EXTINF:-1 tvg-name="中国教育台四套" group-title="央视",中国教育台·四套
-http://47.100.80.251:50001/923287339
 #EXTINF:-1 tvg-name="中央新影老故事" group-title="央视",中央新影-老故事
 http://192.151.150.154/live/lgs.m3u8
-#EXTINF:-1 tvg-name="发现之旅" group-title="央视",发现之旅
-http://8.138.7.223/tv/migu3.php?id=fxzl
-#EXTINF:-1 tvg-name="发现之旅" group-title="央视",发现之旅
-http://gslbmgsplive.miguvideo.com/wd_r3/cnr/faxianzhilv/2000/index.m3u8?msisdn=88d56cd7664027514ae0f7a2a96a11d3&mdspid=&spid=699004&netType=0&sid=5500212893&pid=2028597139&timestamp=20261226225118&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=624878970&ParentNodeID=-99&assertID=5500212893&client_ip=8.142.213.0&SecurityKey=20261226225118&promotionId=&mvid=5100001701&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=736779baa5dafd0a44d8446a2260a5bf&ddCalcu=f7b3v56aa7l07a692b2aaa654d4a8fdd404a&sv=10004&ct=android
 #EXTINF:-1 tvg-name="怀旧剧场" group-title="央视",怀旧剧场
 http://173.208.212.130:8181/720p/hjjc.m3u8
 #EXTINF:-1 tvg-name="求索纪录" group-title="央视",求索纪录
 http://192.187.124.34:81/live/qsjl.m3u8
-#EXTINF:-1 tvg-name="重温经典" group-title="央视",重温经典
-http://8.138.7.223/tv/cwjd.php
 #EXTINF:-1 tvg-name="风云音乐" group-title="央视",风云音乐
 http://173.208.212.130:8181/1080p/fyyy.m3u8
