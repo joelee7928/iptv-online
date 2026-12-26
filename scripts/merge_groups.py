@@ -7,7 +7,7 @@
   fetch_status-<slug>.json / source_health-<slug>.json
 输出：
   output/iptv.m3u、output/iptv.txt 总表（按分组顺序、频道聚合去重，
-  每组频道数 <= max_channels_per_group）
+  每组频道数不设上限）
   output/<group>.m3u 每组文件
   sources/registry.json 合并各组新准入源
   output/tmp/fetch_status.json、source_health.json 合并供淘汰层使用
@@ -126,7 +126,7 @@ def main() -> int:
     common.write_json(common.TMP_DIR / "fetch_status.json", fetch_status)
     common.write_json(common.TMP_DIR / "source_health.json", source_health)
 
-    # 生成总表 + 每组文件（聚合去重与每组频道上限在 generate 内统一处理）
+    # 生成总表 + 每组文件（聚合去重在 generate 内统一处理）
     generate_m3u._write(
         common.OUTPUT_DIR / cfg.get("output", "m3u_filename", "iptv.m3u"),
         generate_m3u.build_m3u(cfg, validated), log)
@@ -153,6 +153,8 @@ def main() -> int:
         common.write_json(common.REGISTRY_FILE, registry + added)
     log.info("registry 合并：新增 %d 条，总源数 %d", len(added), len(registry) + len(added))
 
+    log.info("固定源保留 %d 条",
+             sum(1 for v in aggregated.values() for e in v if e.get("fixed")))
     total = sum(len(v) for v in aggregated.values())
     channels = len({e.get("canonical") for v in aggregated.values() for e in v})
     log.info("==== 汇总完成：总表 %d 条 / %d 个频道 ====", total, channels)

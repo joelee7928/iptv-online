@@ -64,9 +64,13 @@ def main() -> int:
     # ---- 第一重：按归一化 URL 去重（同名 URL 取第一条非空频道名） ----
     by_url = {}
     dropped_nonpublic = 0
+    dropped_multicast = 0
     for item in raw:
         url = (item.get("url") or "").strip()
         if not url:
+            continue
+        if common.is_multicast_url(url):
+            dropped_multicast += 1
             continue
         if not common.is_public_url(url):
             dropped_nonpublic += 1
@@ -74,14 +78,18 @@ def main() -> int:
         key = common.url_key(url)
         rec = by_url.setdefault(key, {"url": url, "names": [], "attrs": [],
                                       "source_repo": item.get("source_repo", ""),
-                                      "source_playlist": item.get("source_playlist", "")})
+                                      "source_playlist": item.get("source_playlist", ""),
+                                      "fixed": bool(item.get("fixed"))})
+        if item.get("fixed"):
+            rec["fixed"] = True
         if item.get("name"):
             rec["names"].append(item["name"])
         if item.get("attributes"):
             rec["attrs"].append(item["attributes"])
     url_unique = len(by_url)
-    log.info("URL 归一化去重：%d -> %d（非公网地址丢弃 %d 条）",
-             len(raw), url_unique, dropped_nonpublic)
+    log.info("URL 归一化去重：%d -> %d（非公网地址丢弃 %d 条，组播丢弃 %d 条，固定源候选 %d 条）",
+             len(raw), url_unique, dropped_nonpublic, dropped_multicast,
+             sum(1 for r in by_url.values() if r.get("fixed")))
 
     # ---- 第二重：按规范频道名聚合（CCTV 等别名精确到频道级别） ----
     channels = {}

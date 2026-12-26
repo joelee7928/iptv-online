@@ -267,8 +267,8 @@ def main() -> int:
     # 优先分组频道少时自动多验备份源；某组配额用不完时，剩余名额按
     # 分组优先级顺序再分配给其余分组（优先组先补备份，最后才轮到国际/其他）
     if group:
-        # 按组：候选上限用该组配额（其他组配额为 0 时给 150），
-        # 最终频道数再按质量截取 <= max_channels_per_group
+        # 按组：候选上限用该组配额（其他组配额为 0 时给 150）；
+        # 每组频道数不设上限（max_channels_per_group=0），验证通过多少保留多少
         max_candidates = _group_quotas(cfg).get(group, 0) or 150
     else:
         max_candidates = cfg.getint("validate", "max_candidates", 3000)
@@ -329,6 +329,7 @@ def main() -> int:
                     "geo_blocked": res.get("geo_blocked"),
                     "source_repo": cand.get("source_repo", ""),
                     "source_playlist": cand.get("source_playlist", ""),
+                    "fixed": bool(cand.get("fixed")),
                 })
         passed += len(passed_list)
         trimmed = common.aggregate_entries(passed_list, keep, seen_url_keys)
@@ -361,6 +362,8 @@ def main() -> int:
                   "workers": workers, "keep_per_channel": keep},
         "groups": groups_out,
     }
+    fixed_kept = sum(1 for v in groups_out.values() for e in v if e.get("fixed"))
+    log.info("固定源保留 %d 条", fixed_kept)
     log.info("聚合去重：保留 %d 条 / %d 个频道（平均 %.2f 源/频道，每频道上限 %d）",
              kept_entries, kept_channel_count,
              kept_entries / kept_channel_count if kept_channel_count else 0, keep)

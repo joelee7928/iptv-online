@@ -139,7 +139,7 @@ def main() -> int:
         _write(common.OUTPUT_DIR / cfg.group_file(group),
                build_m3u(cfg, validated, only_group=group), log)
     else:
-        # 总表 + 每组一个 m3u 文件（每组频道数 <= 上限）
+        # 总表 + 每组一个 m3u 文件（每组频道数不设上限）
         _write(common.OUTPUT_DIR / cfg.get("output", "m3u_filename", "iptv.m3u"),
                build_m3u(cfg, validated), log)
         _write(common.OUTPUT_DIR / cfg.get("output", "txt_filename", "iptv.txt"),

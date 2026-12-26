@@ -111,7 +111,13 @@ class Config:
 
     @property
     def max_channels_per_group(self):
-        return self.getint("output", "max_channels_per_group", 100)
+        # 0 = 不限制每组频道数
+        return self.getint("output", "max_channels_per_group", 0)
+
+    @property
+    def fixed_sources(self):
+        raw = self.get("fetch", "fixed_sources", "") or ""
+        return [x.strip() for x in raw.split(",") if x.strip()]
 
 
 # 分组英文 slug（文件名/缓存键/产物名，避免中文路径）
@@ -675,10 +681,34 @@ def _parse_ip_literal(host: str):
     return None
 
 
+def is_multicast_url(url: str) -> bool:
+    """组播地址判定：rtp/udp 协议，或 IP 字面量为组播地址（224.0.0.0/4 等）。
+    组播源一律丢弃不保留。"""
+    u = (url or "").strip()
+    try:
+        parsed = urlparse(u)
+    except ValueError:
+        return False
+    if parsed.scheme.lower() in ("rtp", "udp"):
+        return True
+    host = parsed.hostname
+    if not host:
+        return False
+    ip = _parse_ip_literal(unquote(host).strip().rstrip(".").lower())
+    if ip is not None:
+        mapped = getattr(ip, "ipv4_mapped", None)
+        if mapped is not None:
+            ip = mapped
+        return bool(ip.is_multicast)
+    return False
+
+
 def is_public_url(url: str) -> bool:
     """URL 是否为公网地址。非公网（示例域名/localhost/内网域名后缀、
-    私有/回环/链路本地/保留/未指定 IP 字面量）返回 False 直接丢弃；
-    域名只按字面判断不做 DNS 解析；组播地址（运营商组播源）保留。"""
+    私有/回环/链路本地/保留/未指定 IP 字面量）与组播地址返回 False
+    直接丢弃；域名只按字面判断不做 DNS 解析。"""
+    if is_multicast_url(url):
+        return False
     u = (url or "").strip()
     if not u:
         return False
@@ -698,8 +728,6 @@ def is_public_url(url: str) -> bool:
         mapped = getattr(ip, "ipv4_mapped", None)
         if mapped is not None:
             ip = mapped
-        if ip.is_multicast:
-            return True
         return bool(ip.is_global) and not (
             ip.is_private or ip.is_loopback or ip.is_link_local
             or ip.is_reserved or ip.is_unspecified)

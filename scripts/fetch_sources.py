@@ -103,6 +103,17 @@ def main() -> int:
             registry = registry + [e for e in frag if e.get("playlist_url") not in known]
             log.info("合并本组新准入源 %d 条", len(frag))
     all_sources = [e for e in registry if e.get("status") in STATUS_ACTIVE and e.get("playlist_url")]
+    # 固定源：每天必获取参与合并，不依赖 registry 状态、不被淘汰；
+    # registry 中同地址条目去重，避免重复抓取。固定源排最前，
+    # 同 URL 去重时优先归属固定源（便于统计入选）。
+    fixed_urls = [u for u in cfg.fixed_sources if common.is_public_url(u)]
+    fixed_set = set(fixed_urls)
+    fixed_entries = [{"playlist_url": u, "source_repo": "fixed", "status": "fixed"}
+                     for u in fixed_urls]
+    all_sources = fixed_entries + [e for e in all_sources
+                                   if e["playlist_url"] not in fixed_set]
+    if fixed_entries:
+        log.info("固定源 %d 个参与本次抓取", len(fixed_entries))
     sources = [e for e in all_sources if common.is_public_url(e["playlist_url"])]
     dropped_playlists = len(all_sources) - len(sources)
     if dropped_playlists:
@@ -113,6 +124,8 @@ def main() -> int:
     fetch_status = {}
     ok = fail = 0
     dropped_streams = 0
+    dropped_multicast = 0
+    fixed_items = 0
     # 并发抓取（顺序抓取数百个源必然超时）；每线程独立 session 避免共享连接池竞争
     workers = max(1, cfg.getint("fetch", "workers", 10))
     cache = common.PlaylistCache(cfg)
@@ -146,8 +159,12 @@ def main() -> int:
         if items:
             ok += 1
             fetch_status[url] = {"ok": True, "fetched_at": now, "entries": len(items)}
+            is_fixed = url in fixed_set
             for it in items:
                 if not it.get("url"):
+                    continue
+                if common.is_multicast_url(it["url"]):
+                    dropped_multicast += 1
                     continue
                 if not common.is_public_url(it["url"]):
                     dropped_streams += 1
@@ -155,6 +172,8 @@ def main() -> int:
                 attrs = dict(it.get("attributes", {}) or {})
                 if it.get("group") and not attrs.get("group-title"):
                     attrs["group-title"] = it["group"]
+                if is_fixed:
+                    fixed_items += 1
                 streams.append({
                     "name": it.get("name", ""),
                     "url": it["url"],
@@ -162,6 +181,7 @@ def main() -> int:
                     "group": it.get("group", ""),
                     "source_repo": entry.get("source_repo", ""),
                     "source_playlist": url,
+                    "fixed": is_fixed,
                 })
             log.info("抓取成功: %s -> %d 条", url, len(items))
         else:
@@ -178,6 +198,9 @@ def main() -> int:
             items = common.parse_m3u(text)
             for it in items:
                 if not it.get("url"):
+                    continue
+                if common.is_multicast_url(it["url"]):
+                    dropped_multicast += 1
                     continue
                 if not common.is_public_url(it["url"]):
                     dropped_streams += 1
@@ -196,9 +219,10 @@ def main() -> int:
 
     common.write_json(common.tmp_path("raw_streams.json", group), streams)
     common.write_json(common.tmp_path("fetch_status.json", group), fetch_status)
-    log.info("==== 抓取层完成：源成功 %d / 失败 %d，原始流 %d 条，"
-             "非公网丢弃播放列表 %d 个/频道地址 %d 条 ====",
-             ok, fail, len(streams), dropped_playlists, dropped_streams)
+    log.info("==== 抓取层完成：源成功 %d / 失败 %d，原始流 %d 条（固定源 %d 条），"
+             "非公网丢弃播放列表 %d 个/频道地址 %d 条，组播丢弃 %d 条 ====",
+             ok, fail, len(streams), fixed_items, dropped_playlists,
+             dropped_streams, dropped_multicast)
     common.append_update_log(
         cfg, f"[fetch] sources_ok={ok} sources_fail={fail} raw_streams={len(streams)} "
              f"dropped_nonpublic_playlists={dropped_playlists} dropped_nonpublic_streams={dropped_streams}")
