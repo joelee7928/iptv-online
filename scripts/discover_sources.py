@@ -55,12 +55,14 @@ SEARCH_QUERIES = [
 ]
 
 
-def keyword_score(meta: dict):
-    """按中文优先关键词给仓库打分，返回 (score, hits)。
+def keyword_score(meta: dict, keywords=None):
+    """按关键词给仓库打分，返回 (score, hits)。
 
     仓库名命中权重 3、描述/topics 权重 2（每关键词每字段只计一次）；
     含中文但无关键词命中记 1 分，纯英文/国际仓库 0 分靠后。
+    keywords 缺省用中文优先关键词；按组运行时传该组中英文关键词。
     """
+    keywords = tuple(keywords) if keywords else PRIORITY_KEYWORDS
     meta = meta or {}
     fields = (
         (f"{meta.get('full_name', '')} {meta.get('name', '')}", 3),
@@ -68,10 +70,10 @@ def keyword_score(meta: dict):
         (" ".join(meta.get("topics") or []), 2),
     )
     score, hits = 0, []
-    for kw in PRIORITY_KEYWORDS:
+    for kw in keywords:
         hit = False
         for text, weight in fields:
-            if kw in text:
+            if kw.lower() in text.lower():
                 score += weight
                 hit = True
         if hit:
@@ -81,12 +83,34 @@ def keyword_score(meta: dict):
     return score, hits
 
 
-def sort_repos_by_priority(repos):
+def sort_repos_by_priority(repos, keywords=None):
     """候选仓库按关键词分降序、同分按 stars 降序（稳定排序保留搜索的更新时间序）。"""
     return sorted(
         repos,
-        key=lambda r: (-keyword_score(r)[0], -(r.get("stargazers_count") or 0)),
+        key=lambda r: (-keyword_score(r, keywords)[0], -(r.get("stargazers_count") or 0)),
     )
+
+
+def group_search_queries(cfg, group):
+    """按组中英文关键词拼搜索查询：中文组、 英文组各一条，每条最多 1 页。
+
+    9 组并行时每组 2 次 Search 请求、配合 workflow max-parallel 控制，
+    总量在 Search API 配额（认证 30 次/分钟）内。
+    """
+    keywords = cfg.group_keywords(group)
+    zh = [k for k in keywords if re.search(r"[\u4e00-\u9fff]", k)]
+    en = [k for k in keywords if not re.search(r"[\u4e00-\u9fff]", k)]
+    queries = []
+    # 查询只用每组最强中/英文词（多词 AND 会把结果收得过窄），
+    # 其余关键词用于候选打分排序
+    if zh:
+        queries.append(zh[0] + "+直播源+in:name,description,readme"
+                       "&sort=updated&order=desc&per_page=100")
+    if en:
+        queries.append(en[0].replace(" ", "+")
+                       + "+iptv+in:name,description,readme"
+                       "&sort=updated&order=desc&per_page=100")
+    return queries or ["iptv+in:name,description&sort=updated&order=desc&per_page=100"]
 
 # README 中的 m3u 直链（与规范一致）
 M3U_URL_RE = re.compile(r"https?://[^\s\"'<>\)\]]+\.m3u8?", re.IGNORECASE)
@@ -100,7 +124,9 @@ RAW_URL_RE = re.compile(r"https?://raw\.githubusercontent\.com/[^\s\"'<>\)\]]+",
 
 
 class Discoverer:
-    def __init__(self, cfg, log, dry_run: bool):
+    def __init__(self, cfg, log, dry_run: bool, group=None):
+        self.group = group
+        self.keywords = cfg.group_keywords(group) if group else None
         self.cfg = cfg
         self.log = log
         self.dry_run = dry_run
@@ -123,6 +149,8 @@ class Discoverer:
     # ---------------------------------------------------------------- 基础
     @property
     def max_new_repos(self) -> int:
+        if self.group:
+            return self.cfg.getint("discovery", "max_new_repos_per_group", 8)
         return self.cfg.getint("discovery", "max_new_repos_per_day", 50)
 
     def _capped(self) -> bool:
@@ -237,7 +265,7 @@ class Discoverer:
             p = path.lower()
             base = p.rsplit("/", 1)[-1]
             # 路径/文件名含中文优先关键词（央视/卫视/地方台/港澳台/体育/咪咕）的列表优先保留
-            keyword = 0 if any(k in path for k in PRIORITY_KEYWORDS) else 1
+            keyword = 0 if any(k.lower() in path.lower() for k in (self.keywords or PRIORITY_KEYWORDS)) else 1
             aggregate = 0 if any(k in base for k in
                                  ("index", "all", "iptv", "live", "playlist", "tv")) else 1
             ext_rank = 0 if p.endswith((".m3u", ".m3u8")) else 1
@@ -315,7 +343,7 @@ class Discoverer:
                 added = True
         if added:
             self.new_repo_count += 1
-            score, hits = keyword_score(meta)
+            score, hits = keyword_score(meta, self.keywords)
             self.log.info("准入新仓库 [%s] %s（stars=%s，%d 个播放列表，中文关键词分=%d 命中=%s）",
                           via, full_name, meta.get("stargazers_count"), len(links),
                           score, ",".join(hits) or "无")
@@ -351,6 +379,35 @@ class Discoverer:
 
     def channel_github_search(self) -> None:
         if self.rate_limited:
+            return
+        if self.group:
+            # 按组：只跑该组中英文关键词查询（各 1 页），按组关键词打分准入
+            candidates, seen = [], set()
+            for query in group_search_queries(self.cfg, self.group):
+                if self.rate_limited:
+                    break
+                self.log.info("渠道1[%s]查询: %s", self.group, query[:60])
+                for repo in self.github_search(query, 1):
+                    full = (repo.get("full_name") or "").strip()
+                    if (not full or full in seen or full in self.visited_repos
+                            or full in self.registry_repos):
+                        continue
+                    seen.add(full)
+                    candidates.append(repo)
+                time.sleep(random.uniform(1.0, 2.0))
+            candidates = sort_repos_by_priority(candidates, self.keywords)
+            hit_count = sum(1 for r in candidates if keyword_score(r, self.keywords)[1])
+            self.log.info("渠道1[%s]候选 %d 个（关键词命中 %d 个），按关键词分排序准入",
+                          self.group, len(candidates), hit_count)
+            for repo in candidates:
+                if self.rate_limited or self._capped():
+                    break
+                full = (repo.get("full_name") or "").strip()
+                try:
+                    self.admit_repo(full, "github_search")
+                except Exception as e:
+                    self.log.warning("渠道1处理仓库 %s 异常: %s", full, e)
+                time.sleep(random.uniform(0.3, 1.0))
             return
         # 中文关键词查询优先执行，英文/通用查询靠后；组内按日轮换顺序避免结果趋同。
         # 中文查询每查询最多 2 页（4 查询共 ≤8 次 Search 请求），英文 ≤ max_pages 页，
@@ -535,6 +592,20 @@ class Discoverer:
 
     # ---------------------------------------------------------------- 主流程
     def run(self) -> None:
+        if self.group:
+            # 按组运行：只做该组关键词搜索（控 Search 配额与时长），
+            # 新准入源写 registry 片段供抓取层/合并层使用，不直接改 registry.json
+            try:
+                self.channel_github_search()
+            except Exception as e:
+                self.log.exception("渠道1[%s] 执行异常: %s", self.group, e)
+            self.log.info("==== 发现层[%s]完成：新增待验证源 %d 条（新准入仓库 %d 个），"
+                          "非公网地址丢弃 %d 条 ====",
+                          self.group, len(self.new_entries), self.new_repo_count,
+                          self.dropped_nonpublic)
+            if not self.dry_run:
+                write_json(common.tmp_path("registry.json", self.group), self.new_entries)
+            return
         for name, fn in (
             ("渠道1 GitHub Search", self.channel_github_search),
             ("渠道2 递归发现", self.channel_recursive),
@@ -569,14 +640,21 @@ class Discoverer:
 def main() -> int:
     ap = argparse.ArgumentParser(description="IPTV 源发现层（模块 A）")
     ap.add_argument("--dry-run", action="store_true", help="只观察发现结果，不写入 registry.json")
+    ap.add_argument("--group", default=None, help="按组运行（分组名或 slug，如 央视/cctv）")
     args = ap.parse_args()
 
     cfg = common.load_config()
+    group = None
+    if args.group:
+        group = args.group if args.group in cfg.groups else common.group_from_slug(cfg, args.group)
+        if not group:
+            print(f"未知分组: {args.group}（可选 {cfg.groups}）")
+            return 2
     log = common.setup_logger("discover", common.LOG_DIR / f"discover_{common.today_str(cfg)}.log")
-    log.info("==== 发现层启动 (dry_run=%s, token=%s) ====",
-             args.dry_run, "有" if os.environ.get("GITHUB_TOKEN") else "无")
+    log.info("==== 发现层启动 (dry_run=%s, group=%s, token=%s) ====",
+             args.dry_run, group or "-", "有" if os.environ.get("GITHUB_TOKEN") else "无")
     try:
-        Discoverer(cfg, log, args.dry_run).run()
+        Discoverer(cfg, log, args.dry_run, group=group).run()
         return 0
     except Exception as e:
         log.exception("发现层主流程异常: %s", e)

@@ -15,6 +15,22 @@ GitHub TXT : https://raw.githubusercontent.com/joelee7928/iptv-online/main/outpu
 
 > GitHub 仓库由 GitHub Actions 流水线（每日北京 02:00，`.github/workflows/daily-update.yml`）自动更新；Gitee 侧另有 Gitee Go 流水线。默认分支：Gitee `master` / GitHub `main`。
 
+## 分组订阅文件
+
+每组一个文件（每组最多 100 个频道），也可只订阅需要的分组：
+
+```text
+央视   : https://raw.githubusercontent.com/joelee7928/iptv-online/main/output/cctv.m3u
+卫视   : https://raw.githubusercontent.com/joelee7928/iptv-online/main/output/satellite.m3u
+地方台 : https://raw.githubusercontent.com/joelee7928/iptv-online/main/output/local.m3u
+港澳台 : https://raw.githubusercontent.com/joelee7928/iptv-online/main/output/hmt.m3u
+体育   : https://raw.githubusercontent.com/joelee7928/iptv-online/main/output/sports.m3u
+纪录   : https://raw.githubusercontent.com/joelee7928/iptv-online/main/output/documentary.m3u
+少儿   : https://raw.githubusercontent.com/joelee7928/iptv-online/main/output/kids.m3u
+国际   : https://raw.githubusercontent.com/joelee7928/iptv-online/main/output/international.m3u
+其他   : https://raw.githubusercontent.com/joelee7928/iptv-online/main/output/other.m3u
+```
+
 ## 使用方法
 
 播放器直接添加上述地址为订阅源即可。

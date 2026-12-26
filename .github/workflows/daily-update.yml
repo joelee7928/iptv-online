@@ -1,7 +1,6 @@
 name: daily-iptv-hunt
 # 每天 18:00 UTC = 北京时间次日 02:00 执行；也可手动触发。
-# 此前只有 Gitee Go 流水线，GitHub 仓库无任何自动更新机制，
-# README 宣称的 GitHub raw 订阅地址一直 404。
+# 按分组 matrix 并行执行，merge 汇总生成总表与每组文件。
 on:
   schedule:
     - cron: '0 18 * * *'
@@ -15,9 +14,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  hunt-and-update:
+  group:
+    name: group-${{ matrix.slug }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - { slug: cctv, group: 央视 }
+          - { slug: satellite, group: 卫视 }
+          - { slug: local, group: 地方台 }
+          - { slug: hmt, group: 港澳台 }
+          - { slug: sports, group: 体育 }
+          - { slug: documentary, group: 纪录 }
+          - { slug: kids, group: 少儿 }
+          - { slug: international, group: 国际 }
+          - { slug: other, group: 其他 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,21 +41,70 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg curl
           pip install -r requirements.txt
-      - name: Run pipeline
+      - name: Restore playlist download cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/playlists
+          key: playlist-${{ matrix.slug }}-${{ github.run_id }}
+          restore-keys: |
+            playlist-${{ matrix.slug }}-
+      - name: Run group pipeline
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python scripts/discover_sources.py
-          python scripts/fetch_sources.py
-          python scripts/deduplicate.py
-          python scripts/validate_streams.py
+          python scripts/discover_sources.py --group ${{ matrix.slug }}
+          python scripts/fetch_sources.py --group ${{ matrix.slug }}
+          python scripts/deduplicate.py --group ${{ matrix.slug }}
+          python scripts/validate_streams.py --group ${{ matrix.slug }}
+          python scripts/generate_m3u.py --group ${{ matrix.slug }}
+      - name: Save playlist download cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/playlists
+          key: playlist-${{ matrix.slug }}-${{ github.run_id }}
+      - name: Upload group outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: group-output-${{ matrix.slug }}
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            output/${{ matrix.slug }}.m3u
+            output/tmp/validated-${{ matrix.slug }}.json
+            output/tmp/registry-${{ matrix.slug }}.json
+            output/tmp/fetch_status-${{ matrix.slug }}.json
+            output/tmp/source_health-${{ matrix.slug }}.json
+
+  merge:
+    name: merge-and-commit
+    needs: group
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+      - name: Download group outputs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: group-output-*
+          path: artifacts
+          merge-multiple: true
+      - name: Merge groups and retire
+        run: |
+          python scripts/merge_groups.py --input-dir artifacts
           python scripts/retire_sources.py
-          python scripts/generate_m3u.py
       - name: Commit and push results
         run: |
           git config user.name "iptv-bot"
           git config user.email "bot@local"
-          git add output/iptv.m3u output/iptv.txt sources/registry.json sources/graveyard.json
+          git add output/*.m3u output/iptv.txt sources/registry.json sources/graveyard.json
           if git diff --cached --quiet; then
             echo "无变更，跳过"
             exit 0

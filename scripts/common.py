@@ -13,6 +13,7 @@ M3U 解析、频道名/URL 归一化。
 from __future__ import annotations
 
 import configparser
+import hashlib
 import ipaddress
 import json
 import logging
@@ -100,6 +101,132 @@ class Config:
     def groups(self):
         g = self.get("output", "groups", "央视,卫视,地方台,港澳台,体育,纪录,少儿,国际,其他")
         return [x.strip() for x in g.split(",") if x.strip()]
+
+    def group_keywords(self, group):
+        raw = self.get("group_keywords", group, "") or ""
+        return [x.strip() for x in raw.split(",") if x.strip()]
+
+    def group_file(self, group):
+        return (self.get("group_files", group, "") or "").strip() or f"{group}.m3u"
+
+    @property
+    def max_channels_per_group(self):
+        return self.getint("output", "max_channels_per_group", 100)
+
+
+# 分组英文 slug（文件名/缓存键/产物名，避免中文路径）
+GROUP_SLUGS = {
+    "央视": "cctv", "卫视": "satellite", "地方台": "local", "港澳台": "hmt",
+    "体育": "sports", "纪录": "documentary", "少儿": "kids",
+    "国际": "international", "其他": "other",
+}
+
+
+def group_slug(group):
+    return GROUP_SLUGS.get(group, re.sub(r"[^a-z0-9]+", "-", (group or "").lower()).strip("-") or "group")
+
+
+def group_from_slug(cfg, slug):
+    for g in cfg.groups:
+        if group_slug(g) == slug:
+            return g
+    return None
+
+
+def tmp_path(name, group=None):
+    """中间产物路径；按组运行时加 -<slug> 后缀避免并行/本地互相覆盖。"""
+    if not group:
+        return TMP_DIR / name
+    stem, dot, ext = name.partition(".")
+    stem = stem.replace("_streams", "")  # validated_streams -> validated-<slug>
+    return TMP_DIR / f"{stem}-{group_slug(group)}{dot}{ext}"
+
+
+def limit_group_channels(entries, max_channels):
+    """每组频道数截取：按频道最佳响应时间、源数量排序保留前 max_channels 个频道，
+    返回条目仍按频道自然序聚合相邻（同频道多源保留）。"""
+    if not max_channels or max_channels <= 0:
+        return list(entries or [])
+    by_channel = {}
+    for e in entries or []:
+        by_channel.setdefault(e.get("canonical") or e.get("display") or "", []).append(e)
+    if len(by_channel) <= max_channels:
+        return list(entries or [])
+    ranked = sorted(
+        by_channel.items(),
+        key=lambda kv: (min(x.get("response_ms") or 9999.0 for x in kv[1]),
+                        -len(kv[1]), natural_key(kv[0])))
+    keep = {canon for canon, _ in ranked[:max_channels]}
+    return [e for e in entries if (e.get("canonical") or e.get("display") or "") in keep]
+
+
+class PlaylistCache:
+    """播放列表下载缓存：ETag/Last-Modified 条件请求 + 内容 hash。
+
+    索引 index.json: url -> {etag,last_modified,sha256,file}
+    正文按 url 的 sha256 命名存文件。304 或内容未变时复用缓存正文，
+    不重新下载/解析新内容。线程安全：workers 只读索引快照、写各自正文文件，
+    索引由主线程统一落盘。
+    """
+
+    def __init__(self, cfg):
+        raw = cfg.get("fetch", "cache_dir", ".cache/playlists") or ".cache/playlists"
+        self.dir = Path(raw)
+        if not self.dir.is_absolute():
+            self.dir = BASE_DIR / self.dir
+        self.index_path = self.dir / "index.json"
+        idx = read_json(self.index_path, {})
+        self.index = idx if isinstance(idx, dict) else {}
+        self.updates = {}
+
+    def _body_path(self, url):
+        return self.dir / (hashlib.sha256(url.encode("utf-8")).hexdigest() + ".body")
+
+    def conditional_headers(self, url):
+        ent = self.index.get(url) or {}
+        headers = {}
+        if ent.get("etag"):
+            headers["If-None-Match"] = ent["etag"]
+        if ent.get("last_modified"):
+            headers["If-Modified-Since"] = ent["last_modified"]
+        return headers if headers and self._body_path(url).exists() else {}
+
+    def cached_body(self, url):
+        path = self._body_path(url)
+        try:
+            return path.read_bytes() if path.exists() else None
+        except OSError:
+            return None
+
+    def store(self, url, body, etag="", last_modified=""):
+        """存正文并记录索引更新；返回内容是否与缓存相同（hash 未变）。"""
+        sha = hashlib.sha256(body or b"").hexdigest()
+        old = self.index.get(url) or {}
+        unchanged = bool(old.get("sha256") == sha and self._body_path(url).exists())
+        try:
+            self.dir.mkdir(parents=True, exist_ok=True)
+            if not unchanged:
+                tmp = self._body_path(url).with_suffix(".tmp")
+                tmp.write_bytes(body or b"")
+                tmp.replace(self._body_path(url))
+        except OSError as e:
+            print_warning(f"写下载缓存失败 {url}: {e}")
+        self.updates[url] = {
+            "etag": etag or old.get("etag", ""),
+            "last_modified": last_modified or old.get("last_modified", ""),
+            "sha256": sha,
+        }
+        return unchanged
+
+    def save(self):
+        if not self.updates:
+            return
+        self.index.update(self.updates)
+        try:
+            self.dir.mkdir(parents=True, exist_ok=True)
+            write_json(self.index_path, self.index)
+        except OSError as e:
+            print_warning(f"写下载缓存索引失败: {e}")
 
 
 def load_config() -> Config:

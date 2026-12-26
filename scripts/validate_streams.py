@@ -232,14 +232,21 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="IPTV 流级验证（模块 D）")
     ap.add_argument("--workers", type=int, default=None, help="并发线程数（默认 config.ini）")
     ap.add_argument("--dry-run", action="store_true", help="只输出验证统计，不写最终 validated 产物")
+    ap.add_argument("--group", default=None, help="按组运行，只验证该组候选")
     args = ap.parse_args()
 
     cfg = common.load_config()
+    group = None
+    if args.group:
+        group = args.group if args.group in cfg.groups else common.group_from_slug(cfg, args.group)
+        if not group:
+            print(f"未知分组: {args.group}（可选 {cfg.groups}）")
+            return 2
     workers = args.workers or cfg.getint("validate", "workers", 20)
     log = common.setup_logger("validate", common.LOG_DIR / f"verify_{common.today_str(cfg)}.log")
     log.info("==== 流级验证启动（workers=%d） ====", workers)
 
-    dedup = common.read_json(common.TMP_DIR / "dedup_streams.json", {})
+    dedup = common.read_json(common.tmp_path("dedup_streams.json", group), {})
     channels = dedup.get("channels", {}) if isinstance(dedup, dict) else {}
     if not channels:
         log.warning("去重产物为空，无候选可验证")
@@ -259,7 +266,12 @@ def main() -> int:
     # 国际组设上限避免占满名额），组内逐轮取每频道第 1/2/… 条候选，
     # 优先分组频道少时自动多验备份源；某组配额用不完时，剩余名额按
     # 分组优先级顺序再分配给其余分组（优先组先补备份，最后才轮到国际/其他）
-    max_candidates = cfg.getint("validate", "max_candidates", 3000)
+    if group:
+        # 按组：候选上限用该组配额（其他组配额为 0 时给 150），
+        # 最终频道数再按质量截取 <= max_channels_per_group
+        max_candidates = _group_quotas(cfg).get(group, 0) or 150
+    else:
+        max_candidates = cfg.getint("validate", "max_candidates", 3000)
     if max_candidates > 0 and len(tasks) > max_candidates:
         picked, dist = select_candidates(
             channels, cfg.groups, _group_quotas(cfg), max_candidates)
@@ -329,6 +341,15 @@ def main() -> int:
             groups_out[group] = common.aggregate_entries(
                 groups_out[group], keep, seen_url_keys)
 
+    # 每组频道数上限（按最佳响应时间/源数量排序截取）
+    for g in list(groups_out):
+        before = len({e["canonical"] for e in groups_out[g]})
+        groups_out[g] = common.limit_group_channels(
+            groups_out[g], cfg.max_channels_per_group)
+        after = len({e["canonical"] for e in groups_out[g]})
+        if before != after:
+            log.info("分组[%s]频道数 %d -> %d（上限 %d）", g, before, after,
+                     cfg.max_channels_per_group)
     kept_entries = sum(len(v) for v in groups_out.values())
     kept_channel_count = len({e["canonical"] for v in groups_out.values() for e in v})
     failed = len(results) - passed  # 只统计本批实际验证过的（截取未验证的不算失败）
@@ -346,7 +367,7 @@ def main() -> int:
 
     # 源健康度（供淘汰层使用）
     source_health = {}
-    fetch_status = common.read_json(common.TMP_DIR / "fetch_status.json", {})
+    fetch_status = common.read_json(common.tmp_path("fetch_status.json", group), {})
     for canon, ch in channels.items():
         for cand in ch.get("candidates", []):
             repo = cand.get("source_repo", "") or "?"
@@ -366,9 +387,9 @@ def main() -> int:
         log.info("dry-run：验证完成 通过 %d / 失败 %d，保留频道条目 %d（不写 validated 产物）",
                  passed, failed, validated["stats"]["kept_channels"])
     else:
-        common.write_json(common.TMP_DIR / "validation_results.json", results)
-        common.write_json(common.TMP_DIR / "validated_streams.json", validated)
-        common.write_json(common.TMP_DIR / "source_health.json", source_health)
+        common.write_json(common.tmp_path("validation_results.json", group), results)
+        common.write_json(common.tmp_path("validated_streams.json", group), validated)
+        common.write_json(common.tmp_path("source_health.json", group), source_health)
         log.info("验证完成：通过 %d / 失败 %d；保留频道条目 %d；写入 validated_streams.json",
                  passed, failed, validated["stats"]["kept_channels"])
     common.append_update_log(cfg, f"[validate] passed={passed} failed={failed} kept={validated['stats']['kept_channels']}")

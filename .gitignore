@@ -7,3 +7,4 @@ __pycache__/
 
 # 本地记忆/工作数据，不入库
 .workbuddy-ai/
+.cache/

@@ -44,13 +44,20 @@ def round_robin_by_source(candidates, limit: int):
 def main() -> int:
     ap = argparse.ArgumentParser(description="IPTV 去重引擎（模块 C）")
     ap.add_argument("--dry-run", action="store_true", help="只输出去重统计，不写中间产物")
+    ap.add_argument("--group", default=None, help="按组运行，只保留该组频道")
     args = ap.parse_args()
 
     cfg = common.load_config()
+    group = None
+    if args.group:
+        group = args.group if args.group in cfg.groups else common.group_from_slug(cfg, args.group)
+        if not group:
+            print(f"未知分组: {args.group}（可选 {cfg.groups}）")
+            return 2
     log = common.setup_logger("dedup", common.LOG_DIR / f"dedup_{common.today_str(cfg)}.log")
     log.info("==== 去重引擎启动 ====")
 
-    raw = common.read_json(common.TMP_DIR / "raw_streams.json", [])
+    raw = common.read_json(common.tmp_path("raw_streams.json", group), [])
     if not raw:
         log.warning("原始流为空（抓取层无产物），输出空去重结果")
 
@@ -97,6 +104,10 @@ def main() -> int:
             ch["group"] = common.classify_group(canon, attrs) or common.classify_group(canon)
         ch["candidates"].append(rec)
 
+    if group:
+        channels = {k: v for k, v in channels.items() if v.get("group") == group}
+        log.info("按组过滤[%s]：保留 %d 个频道", group, len(channels))
+
     # ---- 候选规模控制（来源打散） ----
     max_cand = cfg.getint("dedup", "max_candidates_per_channel", 8)
     total_candidates = 0
@@ -121,8 +132,8 @@ def main() -> int:
         log.info("dry-run：不写中间产物；如需查看明细可去掉 --dry-run 后查看 %s",
                  common.TMP_DIR / "dedup_streams.json")
     else:
-        common.write_json(common.TMP_DIR / "dedup_streams.json", result)
-        log.info("去重结果已写入 %s", common.TMP_DIR / "dedup_streams.json")
+        common.write_json(common.tmp_path("dedup_streams.json", group), result)
+        log.info("去重结果已写入 %s", common.tmp_path("dedup_streams.json", group))
     common.append_update_log(cfg, f"[dedup] raw={len(raw)} channels={len(channels)} candidates={total_candidates}")
     return 0
 
