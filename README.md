@@ -22,7 +22,8 @@ GitHub 镜像   TXT : https://raw.githubusercontent.com/joelee7928/iptv-online/m
 ## 工作原理
 
 ```text
-发现层(discover_sources.py)   渠道1 GitHub Search API（主渠道，仓库级准入门槛）
+发现层(discover_sources.py)   渠道1 GitHub Search API（主渠道，中文关键词查询优先：
+                              央视/卫视/地方台/港澳台/体育/咪咕，候选按关键词命中打分排序准入）
        │                     渠道2 递归裂变（README 互链/m3u 直链，深度≤2）
        │                     渠道3 Awesome 元列表挖掘（seeds.json，深挖一层）
        │                     渠道4 DuckDuckGo 搜索引擎兜底（失败静默跳过）

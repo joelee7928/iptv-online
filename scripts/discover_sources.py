@@ -35,13 +35,58 @@ from common import http_get, read_json, write_json
 
 GITHUB_API = "https://api.github.com"
 
-# 每天轮换顺序执行的查询词（{pushed30} 运行时替换为 30 天前日期）
+# 中文优先关键词：仓库名/描述/topics/播放列表路径含这些词的优先准入
+PRIORITY_KEYWORDS = ("央视", "卫视", "地方台", "港澳台", "体育", "咪咕")
+
+# 中文关键词查询（主渠道优先执行，组内按日轮换顺序；每查询最多 2 页，
+# 控制 Search API 配额：认证 30 次/分钟）
+CHINESE_SEARCH_QUERIES = [
+    "央视+卫视+直播源+in:name,description,readme&sort=updated&order=desc&per_page=100",
+    "地方台+港澳台+直播源+in:name,description,readme&sort=updated&order=desc&per_page=100",
+    "咪咕+体育+直播源+in:name,description,readme&sort=updated&order=desc&per_page=100",
+    "直播源+in:name,description&sort=updated&order=desc&per_page=100",
+]
+
+# 英文/通用查询（中文查询之后执行，{pushed30} 运行时替换为 30 天前日期）
 SEARCH_QUERIES = [
     "iptv+in:name,description&sort=updated&order=desc&per_page=100",
     "iptv+m3u+stars:>50+pushed:>{pushed30}&sort=stars&per_page=100",
-    "%E7%9B%B4%E6%92%AD%E6%BA%90+in:readme&sort=updated&per_page=100",
     "iptv+playlist+language:python&sort=updated&per_page=100",
 ]
+
+
+def keyword_score(meta: dict):
+    """按中文优先关键词给仓库打分，返回 (score, hits)。
+
+    仓库名命中权重 3、描述/topics 权重 2（每关键词每字段只计一次）；
+    含中文但无关键词命中记 1 分，纯英文/国际仓库 0 分靠后。
+    """
+    meta = meta or {}
+    fields = (
+        (f"{meta.get('full_name', '')} {meta.get('name', '')}", 3),
+        (meta.get("description") or "", 2),
+        (" ".join(meta.get("topics") or []), 2),
+    )
+    score, hits = 0, []
+    for kw in PRIORITY_KEYWORDS:
+        hit = False
+        for text, weight in fields:
+            if kw in text:
+                score += weight
+                hit = True
+        if hit:
+            hits.append(kw)
+    if not hits and re.search(r"[\u4e00-\u9fff]", fields[0][0] + fields[1][0]):
+        score = 1
+    return score, hits
+
+
+def sort_repos_by_priority(repos):
+    """候选仓库按关键词分降序、同分按 stars 降序（稳定排序保留搜索的更新时间序）。"""
+    return sorted(
+        repos,
+        key=lambda r: (-keyword_score(r)[0], -(r.get("stargazers_count") or 0)),
+    )
 
 # README 中的 m3u 直链（与规范一致）
 M3U_URL_RE = re.compile(r"https?://[^\s\"'<>\)\]]+\.m3u8?", re.IGNORECASE)
@@ -190,10 +235,12 @@ class Discoverer:
         def _rank(path: str):
             p = path.lower()
             base = p.rsplit("/", 1)[-1]
+            # 路径/文件名含中文优先关键词（央视/卫视/地方台/港澳台/体育/咪咕）的列表优先保留
+            keyword = 0 if any(k in path for k in PRIORITY_KEYWORDS) else 1
             aggregate = 0 if any(k in base for k in
                                  ("index", "all", "iptv", "live", "playlist", "tv")) else 1
             ext_rank = 0 if p.endswith((".m3u", ".m3u8")) else 1
-            return (aggregate, p.count("/"), ext_rank, p)
+            return (keyword, aggregate, p.count("/"), ext_rank, p)
 
         paths.sort(key=_rank)
         cap = self.cfg.getint("discovery", "max_playlists_per_repo", 10)
@@ -264,8 +311,10 @@ class Discoverer:
                 added = True
         if added:
             self.new_repo_count += 1
-            self.log.info("准入新仓库 [%s] %s（stars=%s，%d 个播放列表）",
-                          via, full_name, meta.get("stargazers_count"), len(links))
+            score, hits = keyword_score(meta)
+            self.log.info("准入新仓库 [%s] %s（stars=%s，%d 个播放列表，中文关键词分=%d 命中=%s）",
+                          via, full_name, meta.get("stargazers_count"), len(links),
+                          score, ",".join(hits) or "无")
         self.admitted_meta[full_name] = meta
         return links, meta
 
@@ -299,23 +348,45 @@ class Discoverer:
     def channel_github_search(self) -> None:
         if self.rate_limited:
             return
-        # 每日轮换查询词顺序（按年内第几天偏移），避免单日结果趋同
-        offset = datetime.now(self.tz).timetuple().tm_yday % len(SEARCH_QUERIES)
-        rotated = SEARCH_QUERIES[offset:] + SEARCH_QUERIES[:offset]
+        # 中文关键词查询优先执行，英文/通用查询靠后；组内按日轮换顺序避免结果趋同。
+        # 中文查询每查询最多 2 页（4 查询共 ≤8 次 Search 请求），英文 ≤ max_pages 页，
+        # 总量控制在 Search API 配额内（认证 30 次/分钟，配额处理见 _handle_rate_limit）。
+        yday = datetime.now(self.tz).timetuple().tm_yday
+        zh_off = yday % len(CHINESE_SEARCH_QUERIES)
+        en_off = yday % len(SEARCH_QUERIES)
+        groups = (
+            ("中文关键词", CHINESE_SEARCH_QUERIES[zh_off:] + CHINESE_SEARCH_QUERIES[:zh_off], 2),
+            ("英文通用", SEARCH_QUERIES[en_off:] + SEARCH_QUERIES[:en_off],
+             self.cfg.getint("discovery", "max_pages_per_query", 5)),
+        )
         pushed30 = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
-        max_pages = self.cfg.getint("discovery", "max_pages_per_query", 5)
-        for query in rotated:
+        for label, queries, page_cap in groups:
             if self.rate_limited or self._capped():
                 break
-            q = query.replace("{pushed30}", pushed30)
-            self.log.info("渠道1查询: %s", q[:60])
-            repos = self.github_search(q, max_pages)
-            for repo in repos:
+            # 先收集本组全部候选再统一按中文关键词分排序准入，
+            # 含央视/卫视/地方台/港澳台/体育/咪咕的仓库先占每日 50 个名额
+            candidates, seen = [], set()
+            for query in queries:
+                if self.rate_limited:
+                    break
+                q = query.replace("{pushed30}", pushed30)
+                self.log.info("渠道1%s查询: %s", label, q[:60])
+                for repo in self.github_search(q, page_cap):
+                    full = (repo.get("full_name") or "").strip()
+                    if (not full or full in seen or full in self.visited_repos
+                            or full in self.registry_repos):
+                        continue
+                    seen.add(full)
+                    candidates.append(repo)
+                time.sleep(random.uniform(1.0, 2.0))
+            candidates = sort_repos_by_priority(candidates)
+            hit_count = sum(1 for r in candidates if keyword_score(r)[1])
+            self.log.info("渠道1%s候选 %d 个（中文关键词命中 %d 个），按关键词分排序准入",
+                          label, len(candidates), hit_count)
+            for repo in candidates:
                 if self.rate_limited or self._capped():
                     break
                 full = (repo.get("full_name") or "").strip()
-                if not full or full in self.visited_repos or full in self.registry_repos:
-                    continue
                 try:
                     self.admit_repo(full, "github_search")
                 except Exception as e:
