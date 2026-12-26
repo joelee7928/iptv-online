@@ -186,9 +186,13 @@ def select_candidates(channels, groups, quotas, max_candidates):
         else:
             primary, rest_members = members, []
         queue = []
-        for pool in (primary, rest_members):
-            depth = 0
-            while True:
+        # 优先组主池先验每频道前 3 条，其余频道次之，主池第 4 条以后排最后
+        # （配额再分配时才轮到，避免单频道独占名额）
+        pools = ((primary, 0, 3), (rest_members, 0, None), (primary, 3, None)) \
+            if rest_members else ((primary, 0, None),)
+        for pool, depth_start, depth_end in pools:
+            depth = depth_start
+            while depth_end is None or depth < depth_end:
                 progressed = False
                 for canon, ch in pool:
                     cands = ch.get("candidates", [])
