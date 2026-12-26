@@ -147,5 +147,9 @@ python -c "import json;g=json.load(open('sources/graveyard.json'));[print(e['pla
 
 ## 重要声明（诚实边界）
 
-- 本项目的源码由 AI 生成，但**AI 无法实时验证任何流的播放状态**。所有可用性保障来自代码中的 `curl → ffprobe → ffmpeg` 三层验证链与淘汰回访机制，运行结果以每日 `output/log/verify_YYYYMMDD.log` 为准。
+- 流的可用性以流水线运行时的验证结果为准：`curl → ffprobe → ffmpeg` 三层验证链与淘汰回访机制，运行结果以每日 `output/log/verify_YYYYMMDD.log` 为准；源站状态随时变化，不保证任一频道长期可播。
 - 本项目只做公开播放列表的聚合与格式转换，不内置、不破解、不存储任何内容；请遵守所在地区法律法规使用。
+
+## 开源协议
+
+本项目采用 [MIT 协议](LICENSE) 开源。
