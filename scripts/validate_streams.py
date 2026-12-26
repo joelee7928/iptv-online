@@ -264,11 +264,19 @@ def main() -> int:
                 if done % 50 == 0:
                     log.info("验证进度 %d/%d", done, len(tasks))
 
-    # ---- 按频道整理：通过的按响应时间升序，保留最快前 N 条 ----
+    # ---- 按频道聚合整理：同 URL 去重（全局只留一条）、同频道多源相邻、
+    # 频道内按响应时间升序、每频道保留最快前 keep 条（容灾）；
+    # 频道按分组优先级 + 名称自然排序，输出顺序稳定不散落 ----
     keep = cfg.getint("dedup", "keep_per_channel", 3)
+    group_rank = {g: i for i, g in enumerate(cfg.groups)}
+    ordered_channels = sorted(
+        channels.items(),
+        key=lambda kv: (group_rank.get(kv[1].get("group", "其他"), 99),
+                        common.natural_key(kv[0])))
     groups_out = {}
     passed = failed = 0
-    for canon, ch in channels.items():
+    seen_url_keys = set()
+    for canon, ch in ordered_channels:
         passed_list = []
         for cand in ch.get("candidates", []):
             res = results.get(cand.get("url", ""))
@@ -288,19 +296,30 @@ def main() -> int:
                     "source_playlist": cand.get("source_playlist", ""),
                 })
         passed += len(passed_list)
-        passed_list.sort(key=lambda x: x.get("response_ms") or 9999.0)
-        trimmed = passed_list[:keep]
+        trimmed = common.aggregate_entries(passed_list, keep, seen_url_keys)
         if trimmed:
             groups_out.setdefault(trimmed[0]["group"], []).extend(trimmed)
+    # 组内再聚合排序一次，确保同频道条目相邻（防御上游顺序变化）
+    seen_url_keys = set()
+    for group in cfg.groups:
+        if group in groups_out:
+            groups_out[group] = common.aggregate_entries(
+                groups_out[group], keep, seen_url_keys)
 
+    kept_entries = sum(len(v) for v in groups_out.values())
+    kept_channel_count = len({e["canonical"] for v in groups_out.values() for e in v})
     failed = len(results) - passed  # 只统计本批实际验证过的（截取未验证的不算失败）
     validated = {
         "generated_at": common.now_iso(cfg),
         "stats": {"validated": passed, "failed": failed,
-                  "kept_channels": sum(len(v) for v in groups_out.values()),
+                  "kept_channels": kept_entries,
+                  "channels": kept_channel_count,
                   "workers": workers, "keep_per_channel": keep},
         "groups": groups_out,
     }
+    log.info("聚合去重：保留 %d 条 / %d 个频道（平均 %.2f 源/频道，每频道上限 %d）",
+             kept_entries, kept_channel_count,
+             kept_entries / kept_channel_count if kept_channel_count else 0, keep)
 
     # 源健康度（供淘汰层使用）
     source_health = {}

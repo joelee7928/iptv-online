@@ -505,6 +505,41 @@ def classify_group(canonical: str, attrs=None) -> str:
     return "其他"
 
 
+def natural_key(s: str):
+    """自然排序键：数字段按数值比较（CCTV-2 排在 CCTV-10 前）。"""
+    parts = re.split(r"(\d+)", (s or "").lower())
+    return tuple((0, int(p)) if p.isdigit() else (1, p) for p in parts if p != "")
+
+
+def aggregate_entries(entries, keep_per_channel: int = 0, seen_url_keys=None):
+    """输出聚合去重：同 URL 只留一条，同频道多源相邻排列。
+
+    - 按归一化 URL（url_key）去重，重复时保留响应最快的一条；
+      seen_url_keys 可跨分组共享，保证全文件同一 URL 只出现一次；
+    - 按规范频道名（canonical，HD/繁简/CCTV 别名已在去重层归一）聚合，
+      频道间自然排序，频道内按响应时间升序；
+    - keep_per_channel > 0 时每频道最多保留该条数（多源容灾上限）。
+    """
+    seen = seen_url_keys if seen_url_keys is not None else set()
+    by_channel = {}
+    for e in sorted(entries or [], key=lambda x: x.get("response_ms") or 9999.0):
+        url = (e.get("url") or "").strip()
+        if not url:
+            continue
+        key = url_key(url)
+        if key in seen:
+            continue
+        seen.add(key)
+        by_channel.setdefault(e.get("canonical") or e.get("display") or "", []).append(e)
+    out = []
+    for canon in sorted(by_channel, key=natural_key):
+        lst = sorted(by_channel[canon], key=lambda x: x.get("response_ms") or 9999.0)
+        if keep_per_channel > 0:
+            lst = lst[:keep_per_channel]
+        out.extend(lst)
+    return out
+
+
 def tvg_id_for(canonical: str) -> str:
     """由规范频道名生成 tvg-id：取小写字母数字，如 CCTV-1 综合 -> cctv1。"""
     if not canonical:

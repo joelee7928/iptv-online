@@ -21,19 +21,36 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 
 
+def _aggregated_groups(cfg, validated):
+    """按配置分组顺序聚合去重：同 URL 全文件只留一条，同频道多源相邻、
+    频道内按延迟升序，每频道上限 keep_per_channel。"""
+    stats = validated.get("stats", {})
+    keep = stats.get("keep_per_channel", 3)
+    groups = validated.get("groups", {})
+    seen = set()
+    out = {}
+    for group in cfg.groups:
+        entries = common.aggregate_entries(groups.get(group) or [], keep, seen)
+        if entries:
+            out[group] = entries
+    return out
+
+
 def build_m3u(cfg, validated) -> str:
     epg_url = cfg.get("output", "epg_url", "")
     logo_base = cfg.get("output", "logo_base_url", "").strip()
     groups_cfg = cfg.groups
     gen_at = validated.get("generated_at", "")
     stats = validated.get("stats", {})
-    groups = validated.get("groups", {})
+    groups = _aggregated_groups(cfg, validated)
+    total = sum(len(v) for v in groups.values())
+    channel_count = len({e.get("canonical") for v in groups.values() for e in v})
 
     lines = []
     header = '#EXTM3U x-tvg-url="%s" url-tvg="%s"' % (epg_url, epg_url) if epg_url else "#EXTM3U"
     lines.append(header)
     lines.append(f"# 更新时间：{gen_at}")
-    lines.append(f"# 频道条目：{stats.get('kept_channels', 0)} 条（每频道保留最快前 {stats.get('keep_per_channel', 3)} 条）")
+    lines.append(f"# 频道条目：{total} 条（{channel_count} 个频道，每频道保留最快前 {stats.get('keep_per_channel', 3)} 条）")
     if not groups:
         lines.append("# 本批次无有效源")
         lines.append("")
@@ -64,7 +81,7 @@ def build_m3u(cfg, validated) -> str:
 
 def build_txt(cfg, validated) -> str:
     groups_cfg = cfg.groups
-    groups = validated.get("groups", {})
+    groups = _aggregated_groups(cfg, validated)
     lines = []
     for group in groups_cfg:
         entries = groups.get(group)
@@ -88,10 +105,13 @@ def main() -> int:
     log.info("==== M3U 生成启动 ====")
 
     validated = common.read_json(common.TMP_DIR / "validated_streams.json", {})
-    groups = validated.get("groups", {})
+    groups = _aggregated_groups(cfg, validated)
     total = sum(len(v) for v in groups.values())
+    channel_count = len({e.get("canonical") for v in groups.values() for e in v})
     group_dist = {g: len(v) for g, v in groups.items()}
-    log.info("输入：%d 个频道条目，分组分布 %s", total, group_dist)
+    log.info("输出：%d 条 / %d 个频道（平均 %.2f 源/频道），分组分布 %s",
+             total, channel_count,
+             total / channel_count if channel_count else 0, group_dist)
 
     m3u = build_m3u(cfg, validated)
     txt = build_txt(cfg, validated)
