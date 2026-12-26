@@ -13,6 +13,7 @@ M3U 解析、频道名/URL 归一化。
 from __future__ import annotations
 
 import configparser
+import ipaddress
 import json
 import logging
 import os
@@ -22,6 +23,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 try:
     import requests
@@ -214,7 +216,7 @@ def build_session(cfg: Config):
     try:
         from requests.adapters import HTTPAdapter
 
-        retry = _make_retry(cfg.getint("general", "http_retries", 2))
+        retry = _make_retry(cfg.getint("general", "http_retries", 0))
         adapter = HTTPAdapter(max_retries=retry) if retry is not None else HTTPAdapter()
         s.mount("https://", adapter)
         s.mount("http://", adapter)
@@ -224,19 +226,20 @@ def build_session(cfg: Config):
 
 
 def http_get(cfg: Config, session, url: str, timeout=None, headers=None):
-    """带超时与重试的 GET；失败返回 None（不抛异常）。"""
+    """带超时的 GET（默认不重试，失败一次返回 None）。"""
     if session is None:
         return None
     if timeout is None:
         timeout = cfg.getfloat("discovery", "http_timeout", 15)
-    retries = cfg.getint("general", "http_retries", 2)
+    retries = cfg.getint("general", "http_retries", 0)
     last_err = None
     for attempt in range(retries + 1):
         try:
             return session.get(url, timeout=timeout, headers=headers or {}, allow_redirects=True)
         except Exception as e:
             last_err = e
-            time.sleep(min(2 ** attempt, 8))
+            if attempt < retries:
+                time.sleep(min(2 ** attempt, 8))
     print_warning(f"GET 失败（重试 {retries} 次）: {url} -> {last_err}")
     return None
 
@@ -505,6 +508,77 @@ def classify_group(canonical: str, attrs=None) -> str:
     return "其他"
 
 
+# 示例/内网字面域名后缀（只按字面判断，不做 DNS 解析，避免拖慢/误杀）
+_NON_PUBLIC_DOMAIN_SUFFIXES = (
+    ".example", ".localhost", ".local", ".lan", ".home", ".internal",
+    ".intranet", ".corp",
+)
+_NON_PUBLIC_DOMAINS = {
+    "example.com", "example.org", "example.net", "example.edu",
+    "localhost", "localdomain",
+}
+
+
+def _parse_ip_literal(host: str):
+    """解析 IP 字面量（含整数/十六进制/八进制等绕过写法），非 IP 返回 None。"""
+    h = host.strip().strip("[]").split("%", 1)[0]
+    try:
+        return ipaddress.ip_address(h)
+    except ValueError:
+        pass
+    # 单整数形式：2130706433 / 0x7f000001
+    try:
+        if re.fullmatch(r"0[xX][0-9a-fA-F]+", h):
+            return ipaddress.IPv4Address(int(h, 16))
+        if re.fullmatch(r"\d+", h) and int(h) > 255:
+            return ipaddress.IPv4Address(int(h))
+    except (ValueError, ipaddress.AddressValueError):
+        return None
+    # 点分各段八进制/十六进制：0177.0.0.1 / 0x7f.0.0.1
+    parts = h.split(".")
+    if len(parts) == 4 and all(re.fullmatch(r"0[xX][0-9a-fA-F]+|\d+", p) for p in parts):
+        try:
+            nums = [int(p, 16) if p.lower().startswith("0x")
+                    else int(p, 8) if len(p) > 1 and p.startswith("0")
+                    else int(p) for p in parts]
+            if all(0 <= n <= 255 for n in nums):
+                return ipaddress.IPv4Address(".".join(str(n) for n in nums))
+        except ValueError:
+            return None
+    return None
+
+
+def is_public_url(url: str) -> bool:
+    """URL 是否为公网地址。非公网（示例域名/localhost/内网域名后缀、
+    私有/回环/链路本地/保留/未指定 IP 字面量）返回 False 直接丢弃；
+    域名只按字面判断不做 DNS 解析；组播地址（运营商组播源）保留。"""
+    u = (url or "").strip()
+    if not u:
+        return False
+    try:
+        host = urlparse(u).hostname
+    except ValueError:
+        return False
+    if not host:
+        return False
+    host = unquote(host).strip().rstrip(".").lower()
+    if host in _NON_PUBLIC_DOMAINS or host.endswith(_NON_PUBLIC_DOMAIN_SUFFIXES):
+        return False
+    if host.startswith("example.") or ".example." in host:
+        return False
+    ip = _parse_ip_literal(host)
+    if ip is not None:
+        mapped = getattr(ip, "ipv4_mapped", None)
+        if mapped is not None:
+            ip = mapped
+        if ip.is_multicast:
+            return True
+        return bool(ip.is_global) and not (
+            ip.is_private or ip.is_loopback or ip.is_link_local
+            or ip.is_reserved or ip.is_unspecified)
+    return True
+
+
 def natural_key(s: str):
     """自然排序键：数字段按数值比较（CCTV-2 排在 CCTV-10 前）。"""
     parts = re.split(r"(\d+)", (s or "").lower())
@@ -524,7 +598,7 @@ def aggregate_entries(entries, keep_per_channel: int = 0, seen_url_keys=None):
     by_channel = {}
     for e in sorted(entries or [], key=lambda x: x.get("response_ms") or 9999.0):
         url = (e.get("url") or "").strip()
-        if not url:
+        if not url or not is_public_url(url):
             continue
         key = url_key(url)
         if key in seen:

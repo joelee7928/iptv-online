@@ -27,19 +27,27 @@ STATUS_ACTIVE = ("discovered", "verified", "revisit")  # 未淘汰源状态
 
 
 def fetch_one_playlist(cfg, session, log, url: str, timeout=None, retries=None):
-    """下载并解析单个 m3u；成功返回 items 列表，失败返回 None。"""
+    """下载并解析单个 m3u；成功返回 items 列表，失败返回 None。
+
+    默认不重试（source_retries=0）：失败一次就跳过下一条。
+    非公网地址直接丢弃，不发起下载。
+    """
+    if not common.is_public_url(url):
+        log.warning("非公网地址丢弃（不下载）: %s", url)
+        return None
     timeout = timeout if timeout is not None else cfg.getfloat("fetch", "source_timeout", 10)
-    retries = retries if retries is not None else cfg.getint("fetch", "source_retries", 2)
+    retries = retries if retries is not None else cfg.getint("fetch", "source_retries", 0)
     for attempt in range(retries + 1):
         try:
             resp = session.get(url, timeout=timeout, headers={"Accept": "*/*"}, allow_redirects=True)
             if resp.status_code == 200 and resp.content:
                 return common.parse_m3u(common.decode_bytes(resp.content))
             log.warning("源下载 HTTP %s: %s", resp.status_code, url)
-            return None  # 404/403 等明确状态码，不必重试
+            return None  # 明确状态码，失败即跳过
         except Exception as e:
             log.warning("源下载异常（第 %d 次）: %s -> %s", attempt + 1, url, e)
-            time.sleep(1 + attempt)
+            if attempt < retries:
+                time.sleep(1 + attempt)
     return None
 
 
@@ -57,12 +65,17 @@ def main() -> int:
     registry = common.read_json(common.REGISTRY_FILE, [])
     if not isinstance(registry, list):
         registry = []
-    sources = [e for e in registry if e.get("status") in STATUS_ACTIVE and e.get("playlist_url")]
+    all_sources = [e for e in registry if e.get("status") in STATUS_ACTIVE and e.get("playlist_url")]
+    sources = [e for e in all_sources if common.is_public_url(e["playlist_url"])]
+    dropped_playlists = len(all_sources) - len(sources)
+    if dropped_playlists:
+        log.info("非公网播放列表地址丢弃 %d 个", dropped_playlists)
     log.info("==== 抓取层启动：注册表中待抓取源 %d 个 ====", len(sources))
 
     streams = []
     fetch_status = {}
     ok = fail = 0
+    dropped_streams = 0
     # 并发抓取（顺序抓取数百个源必然超时）；每线程独立 session 避免共享连接池竞争
     workers = max(1, cfg.getint("fetch", "workers", 10))
     fetched = {}
@@ -88,6 +101,9 @@ def main() -> int:
             fetch_status[url] = {"ok": True, "fetched_at": now, "entries": len(items)}
             for it in items:
                 if not it.get("url"):
+                    continue
+                if not common.is_public_url(it["url"]):
+                    dropped_streams += 1
                     continue
                 attrs = dict(it.get("attributes", {}) or {})
                 if it.get("group") and not attrs.get("group-title"):
@@ -116,6 +132,9 @@ def main() -> int:
             for it in items:
                 if not it.get("url"):
                     continue
+                if not common.is_public_url(it["url"]):
+                    dropped_streams += 1
+                    continue
                 streams.append({
                     "name": it.get("name", ""),
                     "url": it["url"],
@@ -130,8 +149,12 @@ def main() -> int:
 
     common.write_json(common.TMP_DIR / "raw_streams.json", streams)
     common.write_json(common.TMP_DIR / "fetch_status.json", fetch_status)
-    log.info("==== 抓取层完成：源成功 %d / 失败 %d，原始流 %d 条 ====", ok, fail, len(streams))
-    common.append_update_log(cfg, f"[fetch] sources_ok={ok} sources_fail={fail} raw_streams={len(streams)}")
+    log.info("==== 抓取层完成：源成功 %d / 失败 %d，原始流 %d 条，"
+             "非公网丢弃播放列表 %d 个/频道地址 %d 条 ====",
+             ok, fail, len(streams), dropped_playlists, dropped_streams)
+    common.append_update_log(
+        cfg, f"[fetch] sources_ok={ok} sources_fail={fail} raw_streams={len(streams)} "
+             f"dropped_nonpublic_playlists={dropped_playlists} dropped_nonpublic_streams={dropped_streams}")
     if args.dry_run:
         log.info("dry-run：候选池明细见 %s", common.TMP_DIR / "raw_streams.json")
     return 0

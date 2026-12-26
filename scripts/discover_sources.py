@@ -117,6 +117,7 @@ class Discoverer:
         self.expanded_repos = set()  # README 已展开过的仓库（防重复/循环）
         self.new_entries = []
         self.new_repo_count = 0
+        self.dropped_nonpublic = 0
         self.rate_limited = False
 
     # ---------------------------------------------------------------- 基础
@@ -273,6 +274,9 @@ class Discoverer:
                   stars=None, last_push=None) -> bool:
         playlist_url = (playlist_url or "").strip()
         if not playlist_url or playlist_url in self.registry_urls:
+            return False
+        if not common.is_public_url(playlist_url):
+            self.dropped_nonpublic += 1
             return False
         if any(e.get("playlist_url") == playlist_url for e in self.new_entries):
             return False
@@ -545,9 +549,11 @@ class Discoverer:
         via_count = {}
         for e in self.new_entries:
             via_count[e["discovered_via"]] = via_count.get(e["discovered_via"], 0) + 1
-        self.log.info("==== 发现层完成：新增待验证源 %d 条（新准入仓库 %d 个），渠道分布 %s ====",
-                      len(self.new_entries), self.new_repo_count, via_count)
-        common.append_update_log(self.cfg, f"[discover] new={len(self.new_entries)} repos={self.new_repo_count} via={via_count}")
+        self.log.info("==== 发现层完成：新增待验证源 %d 条（新准入仓库 %d 个），渠道分布 %s，"
+                      "非公网地址丢弃 %d 条 ====",
+                      len(self.new_entries), self.new_repo_count, via_count,
+                      self.dropped_nonpublic)
+        common.append_update_log(self.cfg, f"[discover] new={len(self.new_entries)} repos={self.new_repo_count} via={via_count} dropped_nonpublic={self.dropped_nonpublic}")
 
         if self.dry_run:
             out = common.TMP_DIR / "discover_preview.json"

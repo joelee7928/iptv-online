@@ -244,11 +244,17 @@ def main() -> int:
     if not channels:
         log.warning("去重产物为空，无候选可验证")
 
-    # 展平候选，附带所属频道键
+    # 展平候选，附带所属频道键（非公网地址直接丢弃，不进入验证）
     tasks = []  # (canonical, channel, candidate)
+    dropped_nonpublic = 0
     for canon, ch in channels.items():
         for cand in ch.get("candidates", []):
+            if not common.is_public_url(cand.get("url", "")):
+                dropped_nonpublic += 1
+                continue
             tasks.append((canon, ch, cand))
+    if dropped_nonpublic:
+        log.info("非公网候选地址丢弃 %d 条", dropped_nonpublic)
     # 候选总量上限：按分组配额截取（央视/卫视/地方台/港澳台优先多留，
     # 国际组设上限避免占满名额），组内逐轮取每频道第 1/2/… 条候选，
     # 优先分组频道少时自动多验备份源；某组配额用不完时，剩余名额按
