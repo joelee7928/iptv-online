@@ -1,44 +1,38 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-26T19:05:37+08:00
-# 频道条目：500 条（439 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-27T02:00:35+08:00
+# 频道条目：534 条（465 个频道，每频道保留最快前 3 条）
 
-# ---- 地方台（82 条）----
+# ---- 地方台（77 条）----
 #EXTINF:-1 tvg-name="七台河新闻综合" group-title="地方台",七台河新闻综合
 http://live.qthnews.org.cn:1935/live/live1/800k/tzwj_video.m3u8
 #EXTINF:-1 tvg-name="三明新闻综合" group-title="地方台",三明新闻综合
+http://ls.qingting.fm/live/4885.m3u8
+#EXTINF:-1 tvg-name="三明新闻综合" group-title="地方台",三明新闻综合
 http://206.187.210.30/sf/yt.php?l=1&type=play&id=fjsmtv1
 #EXTINF:-1 tvg-name="三明新闻综合" group-title="地方台",三明新闻综合
-http://ls.qingting.fm/live/4885.m3u8
+https://ls.qingting.fm/live/5022100/64k.m3u8
+#EXTINF:-1 tvg-name="上海教育" group-title="地方台",上海教育
+http://tencent-live.setv.sh.cn/live/programme_setvweb.m3u8?txSecret=fd19aacaed289e44e3f6d8baa5485a41&txTime=82DF98A7
 #EXTINF:-1 tvg-name="上海法治天地" group-title="地方台",上海法治天地
 http://120.76.248.139/live/bfgd/4200000162.m3u8
 #EXTINF:-1 tvg-name="东丰综合" group-title="地方台",东丰综合
-http://stream5.jlntv.cn/df/sd/live.m3u8
-#EXTINF:-1 tvg-name="东丰综合" group-title="地方台",东丰综合
 http://stream3.jlntv.cn:80/aac_dfgb/playlist.m3u8
+#EXTINF:-1 tvg-name="东丰综合" group-title="地方台",东丰综合
+http://stream5.jlntv.cn/df/sd/live.m3u8
 #EXTINF:-1 tvg-name="东方购物" group-title="地方台",东方购物
 http://8.138.7.223/so/tool/live/20261103221535_00001.m3u8
 #EXTINF:-1 tvg-name="丹东新闻综合" group-title="地方台",丹东新闻综合
 http://120.76.248.139/live/bfgd/4200000276.m3u8
 #EXTINF:-1 tvg-name="云南少儿" group-title="地方台",云南少儿
-http://119.62.24.75:50085/tsfile/live/1000_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 tvg-name="云南少儿" group-title="地方台",云南少儿
 http://119.62.24.75:50085/tsfile/live/1000_1.m3u8?key=txiptv&playlive=0&authid=0$订阅源
-#EXTINF:-1 tvg-name="云南影视" group-title="地方台",云南影视
-https://iptv-search.com/live/fav/wncZ4SY83awFZusIA9uxYNbVEnyD7F3q/ff0c31f2
-#EXTINF:-1 tvg-name="云浮综合" group-title="地方台",云浮综合
-http://206.187.210.30/sf/yt.php?l=1&type=play&id=gdyftv1
-#EXTINF:-1 tvg-name="佛山公共" group-title="地方台",佛山公共
-http://206.187.210.30/sf/yt.php?l=1&type=play&id=gdfstv2
+#EXTINF:-1 tvg-name="云南少儿" group-title="地方台",云南少儿
+http://119.62.24.75:50085/tsfile/live/1000_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="优漫卡通频道" group-title="地方台",优漫卡通频道
+http://gslbmgsplive.miguvideo.com/wd_r2/jstv/ymkt/600/index.m3u8?msisdn=c9ffa8323e8000651fe3414c22be475f&mdspid=&spid=699067&netType=0&sid=5500260553&pid=2028597139&timestamp=20261226225214&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=626064703&ParentNodeID=-99&assertID=5500260553&client_ip=8.142.213.0&SecurityKey=20261226225214&promotionId=&mvid=5100186455&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=d6f9b0065659c395182faef67c6f3fed&ddCalcu=dde6vffa39xfba60c07665f6e5a9fc238915&sv=10004&ct=android
 #EXTINF:-1 tvg-name="佛山综合" group-title="地方台",佛山综合
 http://206.187.210.30/sf/yt.php?l=1&type=play&id=gdfstv1
-#EXTINF:-1 tvg-name="内江科教生活" group-title="地方台",内江科教生活
-https://iptv-search.com/live/fav/t4jQ2hBNM75U6LIaUZwSldnELDJ5NnPM/58231509
-#EXTINF:-1 tvg-name="凉山新闻综合" group-title="地方台",凉山新闻综合
-http://8.138.7.223/so/tool/live/20261205081956_00006.m3u8
 #EXTINF:-1 tvg-name="北京体育休闲" group-title="地方台",北京体育休闲
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=btv6
-#EXTINF:-1 tvg-name="北京卡酷少儿" group-title="地方台",北京卡酷少儿
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_KAKU/G_KAKU.m3u8
 #EXTINF:-1 tvg-name="北京新闻" group-title="地方台",北京新闻
 http://ls.qingting.fm/live/339/64k.m3u8
 #EXTINF:-1 tvg-name="北京生活" group-title="地方台",北京生活
@@ -46,9 +40,11 @@ http://38.75.136.137:98/gslb/dsdqbv/btv7.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="南京新闻综合" group-title="地方台",南京新闻综合
 http://nklive.nbs.cn/hls/d511bc9d-a694-4453-b3a2-4fc842cc97a1/index.m3u8
 #EXTINF:-1 tvg-name="南京新闻综合频道" group-title="地方台",南京新闻综合频道
-http://gslbmgsplive.miguvideo.com/migu/kailu/nanjingxwzh/50/20230719/index.m3u8?msisdn=25f01b1b61ba76f2bb5f5ef076225d78&mdspid=&spid=699067&netType=0&sid=5910021863&pid=2028597139&timestamp=20261226165150&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=838109047&ParentNodeID=-99&assertID=5910021863&client_ip=8.142.213.0&SecurityKey=20261226165150&promotionId=&mvid=5900006203&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=c327110e044b123781a35103b96bac06&ddCalcu=6c03vc2aa7cb1a6190be3004145b31a21387&sv=10004&ct=android
+http://gslbmgsplive.miguvideo.com/migu/kailu/nanjingxwzh/50/20230719/index.m3u8?msisdn=ad9543209dec7a4ccc2db1b63b4db22b&mdspid=&spid=699067&netType=0&sid=5910021863&pid=2028597139&timestamp=20261226225149&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=838109047&ParentNodeID=-99&assertID=5910021863&client_ip=8.142.213.0&SecurityKey=20261226225149&promotionId=&mvid=5900006203&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=64f6c86d4b549da2c8c54011d6931ca0&ddCalcu=06a4vcfa16c3ca9866dd141b054459cd8ac2&sv=10004&ct=android
 #EXTINF:-1 tvg-name="南通新闻综合" group-title="地方台",南通新闻综合
-http://gslbmgsplive.miguvideo.com/migu/kailu/ntxwzh/51/20250604/index.m3u8?msisdn=39078753371253e7f9bc4f2abe24213f&mdspid=&spid=699067&netType=0&sid=5910022178&pid=2028597139&timestamp=20261226165207&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=955227985&ParentNodeID=-99&assertID=5910022178&client_ip=8.142.213.0&SecurityKey=20261226165207&promotionId=&mvid=5900006706&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=c0d3ee88e41a616ee0a7c0ff15b8702c&ddCalcu=cc20v0da73l8eabe5818fef401ca76a106ee&sv=10004&ct=android
+http://gslbmgsplive.miguvideo.com/migu/kailu/ntxwzh/51/20250604/index.m3u8?msisdn=edb2fe5eb1e5be94ea62a92d8292a7b4&mdspid=&spid=699067&netType=0&sid=5910022178&pid=2028597139&timestamp=20261226225203&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=955227985&ParentNodeID=-99&assertID=5910022178&client_ip=8.142.213.0&SecurityKey=20261226225203&promotionId=&mvid=5900006706&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=d2e3d7f3820323909adbc73ff2b80f46&ddCalcu=6d42vfea03l8dab72ff3f83270c3b2d3a990&sv=10004&ct=android
+#EXTINF:-1 tvg-name="卡酷少儿" group-title="地方台",卡酷少儿
+http://38.75.136.137:98/gslb/dsdqpub/btvkk.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="吉林乡村" group-title="地方台",吉林乡村
 http://8.138.7.223/so/tool/live/20261205081826_00019.m3u8
 #EXTINF:-1 tvg-name="吉林影视" group-title="地方台",吉林影视
@@ -57,6 +53,10 @@ http://8.138.7.223/so/tool/live/20261205081826_00018.m3u8
 http://8.138.7.223/so/tool/live/20261205081826_00017.m3u8
 #EXTINF:-1 tvg-name="吉林都市" group-title="地方台",吉林都市
 http://8.138.7.223/so/tool/live/20261205081826_00016.m3u8
+#EXTINF:-1 tvg-name="呼伦贝尔新闻综合" group-title="地方台",呼伦贝尔新闻综合
+https://iptv-search.com/live/fav/wncZ4SY83awFZusIA9uxYNbVEnyD7F3q/7bf88f30
+#EXTINF:-1 tvg-name="哈哈炫动" group-title="地方台",哈哈炫动
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=xdkthd
 #EXTINF:-1 tvg-name="嘉兴新闻综合" group-title="地方台",嘉兴新闻综合
 https://ali-xwl.cztv.com/live/jiaxingds.m3u8
 #EXTINF:-1 tvg-name="嘉峪关综合" group-title="地方台",嘉峪关综合
@@ -72,98 +72,88 @@ http://38.75.136.137:98/gslb/dsdqpub/tjtv2.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="天津文艺" group-title="地方台",天津文艺
 http://8.138.7.223/so/tool/live/20261205082325_00009.m3u8
 #EXTINF:-1 tvg-name="天津新闻" group-title="地方台",天津新闻
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjtv1
+http://38.75.136.137:98/gslb/dsdqpub/tjtv1.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="天津新闻" group-title="地方台",天津新闻
 http://8.138.7.223/so/tool/live/20261205082325_00008.m3u8
 #EXTINF:-1 tvg-name="天津都市" group-title="地方台",天津都市
 http://38.75.136.137:98/gslb/dsdqpub/tjtv4.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="天津都市" group-title="地方台",天津都市
 http://8.138.7.223/so/tool/live/20261205082325_00011.m3u8
-#EXTINF:-1 tvg-name="宁波新闻综合" group-title="地方台",宁波新闻综合
-http://8.138.7.223/so/tool/live/20261205081440_00006.m3u8
+#EXTINF:-1 tvg-name="宁阳综合频道" group-title="地方台",宁阳综合频道
+https://iptv-search.com/live/fav/wncZ4SY83awFZusIA9uxYNbVEnyD7F3q/df5b3ad1
 #EXTINF:-1 tvg-name="宿迁新闻综合" group-title="地方台",宿迁新闻综合
-http://gslbmgsplive.miguvideo.com/wd_r2/jstv/sqxinwenzonghe/600/index.m3u8?msisdn=4a9f0db6b56f4bf307e1f070bd620f57&mdspid=&spid=699067&netType=0&sid=5500469357&pid=2028597139&timestamp=20261226165202&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=639731832&ParentNodeID=-99&assertID=5500469357&client_ip=8.142.213.0&SecurityKey=20261226165202&promotionId=&mvid=5102012616&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=9027db04a93ac29e39dbfe279ca105e9&ddCalcu=99e0v52a07k1daabc0947a29e3fabcd2993e&sv=10004&ct=android
+http://gslbmgsplive.miguvideo.com/wd_r2/jstv/sqxinwenzonghe/600/index.m3u8?msisdn=ca0b4dc0aa1cdcfff9f0a2b75a258ed0&mdspid=&spid=699067&netType=0&sid=5500469357&pid=2028597139&timestamp=20261226225207&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=639731832&ParentNodeID=-99&assertID=5500469357&client_ip=8.142.213.0&SecurityKey=20261226225207&promotionId=&mvid=5102012616&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=1941fc66e17d13173726ce183cca5168&ddCalcu=8169v14a51kafaccc6368e11e7cd61237137&sv=10004&ct=android
 #EXTINF:-1 tvg-name="山东体育" group-title="地方台",山东体育
 https://satellitepull.cnr.cn/live/wxsdtyxxgb/playlist.m3u8
-#EXTINF:-1 tvg-name="山东教育" group-title="地方台",山东教育
-http://gslbmgsplive.miguvideo.com/migu/kailu/sdjyws/51/20250915/index.m3u8?msisdn=1549a14cd382d28778f9b24937f7ec4c&mdspid=&spid=600697&netType=0&sid=5910022199&pid=2028597139&timestamp=20261226165312&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=609154353&ParentNodeID=-99&assertID=5910022199&client_ip=8.142.213.0&SecurityKey=20261226165312&promotionId=&mvid=2200208305&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=dda5c75b5e193336ed3572be2e7871ac&ddCalcu=cdadv1aa75b8ca77e52be5be21795333d3e6&sv=10004&ct=android
-#EXTINF:-1 tvg-name="山东新闻" group-title="地方台",山东新闻
-http://ls.qingting.fm/live/60180.m3u8
-#EXTINF:-1 tvg-name="山东生活" group-title="地方台",山东生活
-http://ls.qingting.fm/live/60260.m3u8
+#EXTINF:-1 tvg-name="山西经济与科技" group-title="地方台",山西经济与科技
+http://8.138.7.223/so/tool/live/20261205081408_00019.m3u8
+#EXTINF:-1 tvg-name="岭南戏曲" group-title="地方台",岭南戏曲
+http://8.138.7.223/so/tool/live/20261205081956_00027.m3u8
+#EXTINF:-1 tvg-name="平阴综合频道" group-title="地方台",平阴综合频道
+https://iptv-search.com/live/fav/wncZ4SY83awFZusIA9uxYNbVEnyD7F3q/6cab5d89
+#EXTINF:-1 tvg-name="广东民生" group-title="地方台",广东民生
+http://8.138.7.223/so/tool/live/20261205081956_00024.m3u8
 #EXTINF:-1 tvg-name="广东珠江频道" group-title="地方台",广东珠江频道
-http://gslbmgsplive.miguvideo.com/migu/kailu/szxwzh/51/20250604/index.m3u8?msisdn=dcc7ea209a414ffc0068f6e93a797c37&mdspid=&spid=600697&netType=0&sid=5910022410&pid=2028597139&timestamp=20261226165217&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=639731952&ParentNodeID=-99&assertID=5910022410&client_ip=8.142.213.0&SecurityKey=20261226165217&promotionId=&mvid=5102012610&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=ba3610da4a19f576840ebc699345a74f&ddCalcu=fb4av73aa6l51a403d9a946ac1b9ef054786&sv=10004&ct=android
-#EXTINF:-1 tvg-name="广东移动" group-title="地方台",广东移动
-http://8.138.7.223/so/tool/live/20261205081956_00028.m3u8
-#EXTINF:-1 tvg-name="广安公共" group-title="地方台",广安公共
-http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8
+http://gslbmgsplive.miguvideo.com/migu/kailu/szxwzh/51/20250604/index.m3u8?msisdn=c3e0c35c3e24e8a74c173ae9e02db1e9&mdspid=&spid=600697&netType=0&sid=5910022410&pid=2028597139&timestamp=20261226225213&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=639731952&ParentNodeID=-99&assertID=5910022410&client_ip=8.142.213.0&SecurityKey=20261226225213&promotionId=&mvid=5102012610&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=3da3ecbee483c05fc96d3c0656ed2d16&ddCalcu=631dvdaa23ldeaec6b5e6e04c833dc6095cf&sv=10004&ct=android
 #EXTINF:-1 tvg-name="广安公共" group-title="地方台",广安公共
 http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8?zsicd
-#EXTINF:-1 tvg-name="广安新闻综合" group-title="地方台",广安新闻综合
-https://iptv-search.com/live/fav/wncZ4SY83awFZusIA9uxYNbVEnyD7F3q/8c1b1ba3
+#EXTINF:-1 tvg-name="广安公共" group-title="地方台",广安公共
+http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8
 #EXTINF:-1 tvg-name="广德生活频道" group-title="地方台",广德生活频道
 http://8.138.7.223/so/tool/live/20261108081654_00002.m3u8
 #EXTINF:-1 tvg-name="广西影视" group-title="地方台",广西影视
 http://192.151.150.154/live/gxys.m3u8
-#EXTINF:-1 tvg-name="广西新闻" group-title="地方台",广西新闻
-http://173.208.212.130:8181/1080p/gxxw.m3u8
+#EXTINF:-1 tvg-name="广西影视" group-title="地方台",广西影视
+http://8.138.7.223/so/tool/live/20261205081917_00020.m3u8
 #EXTINF:-1 tvg-name="广西新闻" group-title="地方台",广西新闻
 http://38.75.136.137:98/gslb/dsdqpub/gxxw.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="广西新闻" group-title="地方台",广西新闻
-http://8.138.7.223/so/tool/live/20261205081917_00021.m3u8
+http://173.208.212.130:8181/1080p/gxxw.m3u8
 #EXTINF:-1 tvg-name="广西都市" group-title="地方台",广西都市
 http://192.151.150.154/live/gxds.m3u8
 #EXTINF:-1 tvg-name="广西都市" group-title="地方台",广西都市
 http://8.138.7.223/so/tool/live/20261205081917_00019.m3u8
 #EXTINF:-1 tvg-name="徐州新闻综合" group-title="地方台",徐州新闻综合
-http://gslbmgsplive.miguvideo.com/wd_r2/jstv/xzxinwenzonghe/600/index.m3u8?msisdn=5ad08ad1e372d20bbdfa338016e0ef44&mdspid=&spid=699067&netType=0&sid=5500469368&pid=2028597139&timestamp=20261226165159&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=639731747&ParentNodeID=-99&assertID=5500469368&client_ip=8.142.213.0&SecurityKey=20261226165159&promotionId=&mvid=5102012620&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=cbd92d7db94f7803487ede837e93c3e9&ddCalcu=9cebv3dac9x32a9de77d3b89e4dfe7788043&sv=10004&ct=android
+http://8.138.7.223/tv/dl/jstv.php?id=xz1
+#EXTINF:-1 tvg-name="徐州新闻综合" group-title="地方台",徐州新闻综合
+http://gslbmgsplive.miguvideo.com/wd_r2/jstv/xzxinwenzonghe/600/index.m3u8?msisdn=17189958298c507e4fc5a0cc03afbd9c&mdspid=&spid=699067&netType=0&sid=5500469368&pid=2028597139&timestamp=20261226225201&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=639731747&ParentNodeID=-99&assertID=5500469368&client_ip=8.142.213.0&SecurityKey=20261226225201&promotionId=&mvid=5102012620&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=f98634d46ce4545e641c541adde8892e&ddCalcu=ef29v98a86x83ae4ddd4a61c4e54c514456e&sv=10004&ct=android
 #EXTINF:-1 tvg-name="德阳新闻综合" group-title="地方台",德阳新闻综合
 http://8.138.7.223/so/tool/live/20261205081956_00010.m3u8
 #EXTINF:-1 tvg-name="攀枝花新闻综合" group-title="地方台",攀枝花新闻综合
 http://8.138.7.223/so/tool/live/20261205081956_00011.m3u8
 #EXTINF:-1 tvg-name="新闻综合频道" group-title="地方台",新闻综合频道
-https://iptv-search.com/live/fav/wncZ4SY83awFZusIA9uxYNbVEnyD7F3q/798bf2b5
-#EXTINF:-1 tvg-name="新闻综合频道" group-title="地方台",新闻综合频道
 https://iptv-search.com/live/fav/wncZ4SY83awFZusIA9uxYNbVEnyD7F3q/675f3632
+#EXTINF:-1 tvg-name="新闻综合频道" group-title="地方台",新闻综合频道
+https://iptv-search.com/live/fav/wncZ4SY83awFZusIA9uxYNbVEnyD7F3q/798bf2b5
 #EXTINF:-1 tvg-name="无锡娱乐" group-title="地方台",无锡娱乐
 http://8.138.7.223/so/tool/live/20261205081440_00017.m3u8
 #EXTINF:-1 tvg-name="无锡新闻综合" group-title="地方台",无锡新闻综合
 http://8.138.7.223/so/tool/live/20261205081440_00016.m3u8
+#EXTINF:-1 tvg-name="无锡新闻综合" group-title="地方台",无锡新闻综合
+http://8.138.7.223/tv/dl/jstv.php?id=wx1
 #EXTINF:-1 tvg-name="无锡生活" group-title="地方台",无锡生活
 http://8.138.7.223/so/tool/live/20261205081440_00019.m3u8
 #EXTINF:-1 tvg-name="无锡经济" group-title="地方台",无锡经济
 http://8.138.7.223/so/tool/live/20261205081440_00020.m3u8
-#EXTINF:-1 tvg-name="无锡都市资讯" group-title="地方台",无锡都市资讯
-http://8.138.7.223/so/tool/live/20261205081440_00018.m3u8
-#EXTINF:-1 tvg-name="来宾综合" group-title="地方台",来宾综合
-http://zb.gxlbamc.com:1935/live/lbzh.stream/playlist.m3u8
-#EXTINF:-1 tvg-name="杭州影视" group-title="地方台",杭州影视
-http://8.138.7.223/so/tool/live/20261205081440_00005.m3u8
+#EXTINF:-1 tvg-name="晋江电视台" group-title="地方台",晋江电视台
+http://8.138.7.223/so/tool/live/20261205081826_00008.m3u8
+#EXTINF:-1 tvg-name="晋江电视台" group-title="地方台",晋江电视台
+https://live.ijjnews.com/jjtv/sd/live.m3u8
+#EXTINF:-1 tvg-name="曲阜综合频道" group-title="地方台",曲阜综合频道
+https://iptv-search.com/live/fav/wncZ4SY83awFZusIA9uxYNbVEnyD7F3q/e6129f20
+#EXTINF:-1 tvg-name="朝阳新闻综合" group-title="地方台",朝阳新闻综合
+http://120.76.248.139/live/bfgd/4200000282.m3u8
 #EXTINF:-1 tvg-name="杭州生活" group-title="地方台",杭州生活
 http://8.138.7.223/so/tool/live/20261205081440_00004.m3u8
 #EXTINF:-1 tvg-name="杭州综合" group-title="地方台",杭州综合
 https://ali-xwl.cztv.com/live/hangzhouds.m3u8
 #EXTINF:-1 tvg-name="柳河综合" group-title="地方台",柳河综合
-http://stream5.jlntv.cn/lh/sd/live.m3u8
-#EXTINF:-1 tvg-name="柳河综合" group-title="地方台",柳河综合
 http://stream3.jlntv.cn:80/aac_lhgb/sd/live.m3u8
 #EXTINF:-1 tvg-name="柳河综合" group-title="地方台",柳河综合
 http://stream5.jlntv.cn/lh/sd/live.m3u8?_upt=db16d5e41702758050
+#EXTINF:-1 tvg-name="柳河综合" group-title="地方台",柳河综合
+http://stream5.jlntv.cn/lh/sd/live.m3u8
 #EXTINF:-1 tvg-name="桦甸综合" group-title="地方台",桦甸综合
 http://stream9.jlntv.cn:80/aac_huadiangb/playlist.m3u8
 #EXTINF:-1 tvg-name="梅州综合" group-title="地方台",梅州综合
 http://8.138.7.223/so/tool/live/20261106163400_00001.m3u8
-#EXTINF:-1 tvg-name="武汉新闻综合" group-title="地方台",武汉新闻综合
-http://livestream.hannews.com.cn/hannews/1511-hannews.m3u8?txSecret=d5f030dd267db26d2311752e7cfcea76&txTime=6B352A80
-#EXTINF:-1 tvg-name="汕尾新闻综合" group-title="地方台",汕尾新闻综合
-https://iswtv.swrtv.com/live/xwzhpd.m3u8
-#EXTINF:-1 tvg-name="江苏公共新闻" group-title="地方台",江苏公共新闻
-http://8.138.7.223/tv/migu666.php?id=jsggxw
-#EXTINF:-1 tvg-name="江苏城市频道" group-title="地方台",江苏城市频道
-http://gslbmgsplive.miguvideo.com/wd_r2/jstv/jschengshi/600/index.m3u8?msisdn=b3edd546ed27a117c47731758f55b95f&mdspid=&spid=699067&netType=0&sid=5500260508&pid=2028597139&timestamp=20261226165147&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=626064714&ParentNodeID=-99&assertID=5500260508&client_ip=8.142.213.0&SecurityKey=20261226165147&promotionId=&mvid=5100186409&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=7a144299f06b723d52cf1a6a9785ae30&ddCalcu=073ave1aa4x54a827999af60a61bf7c2235d&sv=10004&ct=android
-#EXTINF:-1 tvg-name="江苏影视频道" group-title="地方台",江苏影视频道
-http://gslbmgsplive.miguvideo.com/wd_r2/jstv/jsyingshi/600/index.m3u8?msisdn=044ed2fc691eeb63589df7e8f44218d4&mdspid=&spid=699067&netType=0&sid=5500260517&pid=2028597139&timestamp=20261226165156&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=626064697&ParentNodeID=-99&assertID=5500260517&client_ip=8.142.213.0&SecurityKey=20261226165156&promotionId=&mvid=5100186424&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=c5aba8f68575b54b12c76a470f55d00f&ddCalcu=fc05v0aadbw5aa58ff067845a7657bc5241b&sv=10004&ct=android
-#EXTINF:-1 tvg-name="江苏教育" group-title="地方台",江苏教育
-http://gslbmgsplive.miguvideo.com/wd_r2/jstv/jsjiaoyu/600/index.m3u8?msisdn=8545153992a52889facad0f48e5ef70c&mdspid=&spid=699067&netType=0&sid=5500287493&pid=2028597139&timestamp=20261226165154&Channel_ID=0116_2600034600-99000-201600010010028&ProgramID=628008321&ParentNodeID=-99&assertID=5500287493&client_ip=8.142.213.0&SecurityKey=20261226165154&promotionId=&mvid=5101012819&mcid=500020&playurlVersion=WX-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=462cd593a6a1ebbf304d46bfe143bee4&ddCalcu=44e6ve2abcb3da4519e3fab66a41de4b0b3f&sv=10004&ct=android
-#EXTINF:-1 tvg-name="江苏新闻" group-title="地方台",江苏新闻
-http://8.138.7.223/so/tool/live/20261205081440_00014.m3u8
