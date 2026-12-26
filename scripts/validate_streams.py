@@ -116,6 +116,28 @@ def layer3_play(cfg, url):
     return True, ""
 
 
+# 分组候选配额默认值（总和 = max_candidates 默认 3000）：
+# 央视/卫视/地方台/港澳台合计 2400（80%）优先多留，国际组上限 250。
+# 可在 config.ini [validate] group_candidate_quotas 覆盖，格式 "央视:500,卫视:500,..."。
+DEFAULT_GROUP_QUOTAS = {
+    "央视": 500, "卫视": 500, "地方台": 900, "港澳台": 500,
+    "体育": 150, "纪录": 100, "少儿": 100, "国际": 250, "其他": 0,
+}
+
+
+def _group_quotas(cfg):
+    quotas = dict(DEFAULT_GROUP_QUOTAS)
+    raw = cfg.get("validate", "group_candidate_quotas", "") or ""
+    for part in raw.split(","):
+        name, sep, num = part.partition(":")
+        if sep and name.strip():
+            try:
+                quotas[name.strip()] = max(0, int(num.strip()))
+            except ValueError:
+                pass
+    return quotas
+
+
 def validate_one(cfg, url):
     """三层串联验证，返回结果 dict。"""
     ok1, elapsed, status, err1 = layer1_http(cfg, url)
@@ -139,6 +161,56 @@ def validate_one(cfg, url):
             "geo_blocked": False}
 
 
+def select_candidates(channels, groups, quotas, max_candidates):
+    """按分组配额截取候选，返回 (picked, dist)。
+
+    组内逐轮取每频道第 1/2/… 条候选（频道少时自动多验备份源）；
+    第一轮各组配额内取，第二轮剩余名额按分组优先级再分配
+    （优先组先补备份，最后才轮到国际/其他）。
+    """
+    queues = {}
+    for group in groups:
+        members = sorted(
+            ((canon, ch) for canon, ch in channels.items()
+             if ch.get("group", "其他") == group),
+            key=lambda kv: kv[0])
+        queue, depth = [], 0
+        while True:
+            progressed = False
+            for canon, ch in members:
+                cands = ch.get("candidates", [])
+                if depth < len(cands):
+                    queue.append((canon, ch, cands[depth]))
+                    progressed = True
+            if not progressed:
+                break
+            depth += 1
+        queues[group] = queue
+    # 未在配置分组中的频道并入"其他"队列尾部，避免整批丢失
+    known = set(groups)
+    for canon, ch in sorted(channels.items(), key=lambda kv: kv[0]):
+        if ch.get("group", "其他") not in known:
+            queues.setdefault("其他", []).extend(
+                (canon, ch, c) for c in ch.get("candidates", []))
+    picked, taken = [], {g: 0 for g in queues}
+    for group in groups:  # 第一轮：各组配额内
+        take = min(quotas.get(group, 0), len(queues.get(group, [])),
+                   max_candidates - len(picked))
+        if take > 0:
+            picked.extend(queues[group][:take])
+            taken[group] = take
+    for group in groups:  # 第二轮：剩余名额按优先级再分配
+        if len(picked) >= max_candidates:
+            break
+        rest = queues.get(group, [])[taken.get(group, 0):]
+        take = min(len(rest), max_candidates - len(picked))
+        if take > 0:
+            picked.extend(rest[:take])
+            taken[group] = taken.get(group, 0) + take
+    dist = {g: taken[g] for g in groups if taken.get(g)}
+    return picked, dist
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="IPTV 流级验证（模块 D）")
     ap.add_argument("--workers", type=int, default=None, help="并发线程数（默认 config.ini）")
@@ -160,27 +232,16 @@ def main() -> int:
     for canon, ch in channels.items():
         for cand in ch.get("candidates", []):
             tasks.append((canon, ch, cand))
-    # 候选总量上限：按分组优先级排序频道，再逐轮取每频道第 1/2/… 条候选，
-    # 保证央视/卫视等优先分组全覆盖且单频道不独占名额；超限部分本批不验证
+    # 候选总量上限：按分组配额截取（央视/卫视/地方台/港澳台优先多留，
+    # 国际组设上限避免占满名额），组内逐轮取每频道第 1/2/… 条候选，
+    # 优先分组频道少时自动多验备份源；某组配额用不完时，剩余名额按
+    # 分组优先级顺序再分配给其余分组（优先组先补备份，最后才轮到国际/其他）
     max_candidates = cfg.getint("validate", "max_candidates", 3000)
     if max_candidates > 0 and len(tasks) > max_candidates:
-        group_rank = {g: i for i, g in enumerate(cfg.groups)}
-        ordered = sorted(channels.items(),
-                           key=lambda kv: (group_rank.get(kv[1].get("group", "其他"), 99), kv[0]))
-        picked, depth = [], 0
-        while len(picked) < max_candidates:
-            progressed = False
-            for canon, ch in ordered:
-                cands = ch.get("candidates", [])
-                if depth < len(cands):
-                    picked.append((canon, ch, cands[depth]))
-                    progressed = True
-                    if len(picked) >= max_candidates:
-                        break
-            if not progressed:
-                break
-            depth += 1
-        log.info("候选超上限 %d，本批按分组优先级截取 %d 条", max_candidates, len(picked))
+        picked, dist = select_candidates(
+            channels, cfg.groups, _group_quotas(cfg), max_candidates)
+        log.info("候选超上限 %d，本批按分组配额截取 %d 条，分布 %s",
+                 max_candidates, len(picked), dist)
         tasks = picked
     log.info("待验证候选 %d 条（%d 个频道）", len(tasks), len(channels))
 
