@@ -251,9 +251,13 @@ def parse_m3u(text: str):
     """解析 M3U 文本 -> [{name, url, attributes, group}]；跳过注释与未知指令。"""
     items = []
     cur = None
+    txt_group = ""  # DIYP/TVBox txt 格式的当前分组（分组名,#genre#）
     for raw in (text or "").splitlines():
         line = raw.strip()
         if not line:
+            continue
+        if line.endswith(",#genre#"):
+            txt_group = line[: -len(",#genre#")].strip()
             continue
         if line.startswith("#EXTINF"):
             attrs = dict(_ATTR_RE.findall(line))
@@ -271,9 +275,15 @@ def parse_m3u(text: str):
             items.append(cur)
             cur = None
         else:
+            # DIYP/TVBox txt 格式：频道名,流地址（地址本身可能含逗号，只切第一个逗号）
+            name, sep, url = line.partition(",")
+            url = url.strip()
+            if sep and url.startswith(("http://", "https://", "rtmp://", "rtsp://", "udp://", "rtp://")):
+                items.append({"name": name.strip(), "url": url, "attributes": {},
+                              "group": txt_group})
             # 无 #EXTINF 的裸 URL（txt 列表或省略头部文件）
-            if line.startswith(("http://", "https://", "rtmp://", "rtsp://", "udp://", "rtp://")):
-                items.append({"name": "", "url": line, "attributes": {}, "group": ""})
+            elif line.startswith(("http://", "https://", "rtmp://", "rtsp://", "udp://", "rtp://")):
+                items.append({"name": "", "url": line, "attributes": {}, "group": txt_group})
     return items
 
 

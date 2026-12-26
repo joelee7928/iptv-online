@@ -48,15 +48,16 @@ def _run(cmd, timeout):
         return 126, f"OSError: {e}"
 
 
-def _curl_status(curl, url, timeout, head=True):
+def _curl_status(curl, url, timeout, head=True, user_agent=""):
+    ua = ["-A", user_agent] if user_agent else []
     if head:
         cmd = [curl, "-sS", "-I", "-o", "/dev/null", "-w", "%{http_code} %{time_total}",
-               "--max-time", str(int(timeout)), "-L", url]
+               "--max-time", str(int(timeout)), "-L", *ua, url]
     else:
         # HEAD 被拒时的兜底：Range GET 少量字节
         cmd = [curl, "-sS", "-o", "/dev/null", "-r", "0-1023",
                "-w", "%{http_code} %{time_total}",
-               "--max-time", str(int(timeout)), "-L", url]
+               "--max-time", str(int(timeout)), "-L", *ua, url]
     code, out = _run(cmd, timeout + 5)
     parts = (out or "").strip().split()
     if code == 0 and len(parts) >= 2:
@@ -70,9 +71,12 @@ def layer1_http(cfg, url):
     """第一层：HTTP 状态码必须为 200/302。"""
     curl = cfg.get("validate", "curl_path", "curl")
     t = cfg.getfloat("validate", "http_timeout", 5)
-    status, elapsed = _curl_status(curl, url, t, head=True)
-    if status == "000":
-        status, elapsed = _curl_status(curl, url, t, head=False)
+    status, elapsed = _curl_status(curl, url, t, head=True, user_agent=cfg.user_agent)
+    if status not in ("200", "302"):
+        # 很多流服务器拒绝 HEAD（403/405）但 GET 正常，兜底再判
+        status2, elapsed2 = _curl_status(curl, url, t, head=False, user_agent=cfg.user_agent)
+        if status2 in ("200", "206", "302"):
+            status, elapsed = ("200" if status2 == "206" else status2), elapsed2
     if status in ("200", "302"):
         return True, elapsed, status, ""
     return False, elapsed, status, f"L1 未通过: HTTP {status}"
@@ -156,6 +160,28 @@ def main() -> int:
     for canon, ch in channels.items():
         for cand in ch.get("candidates", []):
             tasks.append((canon, ch, cand))
+    # 候选总量上限：按分组优先级排序频道，再逐轮取每频道第 1/2/… 条候选，
+    # 保证央视/卫视等优先分组全覆盖且单频道不独占名额；超限部分本批不验证
+    max_candidates = cfg.getint("validate", "max_candidates", 3000)
+    if max_candidates > 0 and len(tasks) > max_candidates:
+        group_rank = {g: i for i, g in enumerate(cfg.groups)}
+        ordered = sorted(channels.items(),
+                           key=lambda kv: (group_rank.get(kv[1].get("group", "其他"), 99), kv[0]))
+        picked, depth = [], 0
+        while len(picked) < max_candidates:
+            progressed = False
+            for canon, ch in ordered:
+                cands = ch.get("candidates", [])
+                if depth < len(cands):
+                    picked.append((canon, ch, cands[depth]))
+                    progressed = True
+                    if len(picked) >= max_candidates:
+                        break
+            if not progressed:
+                break
+            depth += 1
+        log.info("候选超上限 %d，本批按分组优先级截取 %d 条", max_candidates, len(picked))
+        tasks = picked
     log.info("待验证候选 %d 条（%d 个频道）", len(tasks), len(channels))
 
     results = {}
@@ -201,12 +227,12 @@ def main() -> int:
                     "source_playlist": cand.get("source_playlist", ""),
                 })
         passed += len(passed_list)
-        failed += len(ch.get("candidates", [])) - len(passed_list)
         passed_list.sort(key=lambda x: x.get("response_ms") or 9999.0)
         trimmed = passed_list[:keep]
         if trimmed:
             groups_out.setdefault(trimmed[0]["group"], []).extend(trimmed)
 
+    failed = len(results) - passed  # 只统计本批实际验证过的（截取未验证的不算失败）
     validated = {
         "generated_at": common.now_iso(cfg),
         "stats": {"validated": passed, "failed": failed,

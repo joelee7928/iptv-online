@@ -23,10 +23,12 @@ stages:
           - 'apt-get update -qq && apt-get install -y -qq ffmpeg curl || echo "[warn] ffmpeg/curl 安装失败，使用镜像自带版本"'
           - pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
           - python scripts/discover_sources.py
-          - python scripts/retire_sources.py
           - python scripts/fetch_sources.py
           - python scripts/deduplicate.py
           - python scripts/validate_streams.py
+          # 淘汰层必须在验证之后：CI 每次全新检出、tmp 不入库，
+          # 放验证前永远读不到健康度，淘汰/复活永不生效
+          - python scripts/retire_sources.py
           - python scripts/generate_m3u.py
           - chmod +x scripts/push_to_gitee.sh
           - ./scripts/push_to_gitee.sh

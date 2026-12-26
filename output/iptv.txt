@@ -1,0 +1,157 @@
+央视,#genre#
+CCTV5,http://gmxw.7766.org:808/hls/93/index.m3u8
+CCTV8,http://gmxw.7766.org:808/hls/96/index.m3u8
+CCTV16,http://gmxw.7766.org:808/hls/169/index.m3u8
+CGNT 新闻频道,https://english-livebkali.cgtn.com/live/encgtn_0.m3u8
+CGTN记录,https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8
+CCTV-Storm Football (1080p),http://38.75.136.137:98/gslb/dsdqpub/fyzq.m3u8?auth=testpub
+CCTV-世界地理,http://111.61.236.247:9081/hls/62/index.m3u8
+CCTV-4 Asia (720p),http://74.91.26.218:82/live/cctv4hd.m3u8
+CCTV-2 (720p),http://74.91.26.218:82/live/cctv2hd.m3u8
+CCTV-6 HD (1080p),http://69.30.245.50/live/cctv6.m3u8
+CCTV-7 (720p),http://74.91.26.218:82/live/cctv7hd.m3u8
+CCTV-8 (720p),http://74.91.26.218:82/live/cctv8hd.m3u8
+CCTV-10 (720p),http://74.91.26.218:82/live/cctv10hd.m3u8
+CCTV-11 (720p),http://74.91.26.218:82/live/cctv11hd.m3u8
+CCTV-12 (720p),http://74.91.26.218:82/live/cctv12hd.m3u8
+CCTV-Storm Music (1080p),http://38.75.136.137:98/gslb/dsdqpub/fyyy.m3u8?auth=testpub
+CCTV-Storm Theater (1080p),http://38.75.136.137:98/gslb/dsdqpub/fyjc.m3u8?auth=testpub
+CCTV-The First Theater (1080p),http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub
+CCTV-Weapon & Technology (1080p),http://38.75.136.137:98/gslb/dsdqpub/gfjs.m3u8?auth=testpub
+CCTV-Women's Fashion SD (1080p),http://38.75.136.137:98/gslb/dsdqpub/nxss.m3u8?auth=testpub
+CCTV-World Geography SD (1080p),http://38.75.136.137:98/gslb/dsdqpub/sjdl.m3u8?auth=testpub
+
+卫视,#genre#
+东方卫视,http://bp-resource-dfl.bestv.cn/155/3/video.m3u8
+东方卫视4K,http://bp-resource-dfl.bestv.cn/148/3/video.m3u8
+人间卫视,http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u
+内蒙古卫视,http://play1-qk.nmtv.cn/live/1769652018126032.m3u8
+安徽卫视,http://gmxw.7766.org:808/hls/40/index.m3u8
+河南卫视,http://113.96.132.26/tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=42bda4425b4034ed6679cdbdb24ef500&wsTime=1798268646&wsSession=b426b3b83725a1a2e94ac75a-179825424745229&wsIPSercert=f1ed5e80c31ab65580d88c6bbb451005&wsBindIP=2&wsserid=1168295647829026346
+浙江卫视,http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+湖南卫视,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+金鹰卡通,http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI4Mjg0NiZ1dWlkPTUxODNiZmVjOWQ5MDRkNGViOTNjZjQzYTdkYzgyNzBhJnM9ZDEwY2M1ZjkyMjg3YjkxNDMyOWE3MjIyNTI1NWIyZmUmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/JYKTMPP360.m3u8
+星空卫视,http://116.77.33.98:44330/tsfile/live/1012_1.m3u8?key=txiptv&playlive=0&authid=0
+
+国际,#genre#
+浙江国际,https://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8
+湖南国际频道,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MjgyODU0JnV1aWQ9MzYwM2VlNzc4NWJiNDZjZGJhNGQ1NDg5OGU5MDA2ZjYmcz01OTBlOTBmNGNmZmI0MTAwMTFjYTRkZDQwNTRkMmNkYSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNGJMPP360.m3u8
+凤凰中文,http://43.152.224.209/qctv.fengshows.cn/live/0701pcc72.flv
+凤凰资讯,http://43.152.224.209/qctv.fengshows.cn/live/0701pin72.flv
+凤凰香港,http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.flv
+环球电视,http://utv1.hqtvzb.com:9999/hls/world.m3u8
+BBC America,http://23.237.104.106:8080/USA_BBC_AMERICA/index.m3u8
+湖南国际,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MjY4NDUzJnV1aWQ9NzIyMjk4MTQ2NDBkNGIzYmJhNWNlZWE4NmJkY2VmZWEmcz02ODI2MjAxY2VkNTZhMTcyZjgxYmZlYTkxNzFlMWJlNyZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNGJMPP360.m3u8
+Arirang World,http://amdlive.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/chunklist_b2256000_sleng.m3u8
+BBC Earth Czechia,http://88.212.15.29/live/test_bbc_eartch_hevc/playlist.m3u8
+BBC News Latin America,http://138.121.15.230:9002/BBC-NEWS/index.m3u8
+CNN Türk,http://85.117.61.84/cnnturk/tracks-v1a1/mono.m3u8
+KBS World Dokdo,http://kbs-dokdo.gscdn.com/dokdo_300/dokdo_300.stream/playlist.m3u8
+BBC Earth Middle East (720p),http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_bbc_earth_hd/index.m3u8
+BBC First Turkiye,http://88.212.7.14/live/bbc_first/index.m3u8
+BBC News North America (1080p),http://23.237.104.106:8080/USA_BBC_NEWS/index.m3u8
+Cartoonito Asia HD (720p),http://cdn4.skygo.mn/live/disk1/Boomerang/HLSv3-FTA/Boomerang.m3u8
+CNN International MENA (1080p),http://edge02.cdn.omxx.net/live/ar/xx/xx/cnn/index.m3u8
+Star World Middle East (720p),http://85.237.89.159:3342/ar-s/STAR-World-HD/index.m3u8
+World Channel KOCE-TV,https://world.lls.pbs.org/index_720p.m3u8
+BBC Earth Hungary,http://88.212.7.14/live/bbce_hun/index.m3u8
+CNBC World (480p),http://edge02.cdn.omxx.net/live/en/us/unit/cnbc_world/index.m3u8
+CNN Prima News (1080p),http://88.212.15.50/live/test_cnn_pirma_news/playlist.m3u8
+CNN Turk (1080p),http://85.117.61.84/cnnturk/index.m3u8
+Duna World,http://88.212.7.14/live/duna_world_hun/index.m3u8
+Duna World HD (1080p),http://edge02.cdn.omxx.net/live/hu/hu/unit/duna_world/index.m3u8
+Prime Asia TV (1080p),http://primeasia.selfip.net/Samsung/index.m3u8
+
+体育,#genre#
+Band Sports,http://170.83.16.50/BAND_SPORTS/index.m3u8
+Xsports,http://186.219.52.187/zoomoo/index.m3u8
+ESPNU,http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8
+Fox Sports 1,http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8
+NBC Sports Philadelphia,http://85.237.89.160:9590/usa-s/NBC-HD/index.m3u8
+T Sports HD (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5),http://rgkkw.live:80/live/1Aoen7elp5/IgMJ60tmAa/130714.ts
+beIN Sports 1 Turk (1080p),http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8
+CT Sport (720p),http://88.212.15.50/live/test_ctsport_25p/playlist.m3u8
+Digi Sport 2 HD (1080i),http://edge02.cdn.omxx.net/live/ro/ro/unit/digi_sport_2_hd/index.m3u8
+Digi Sport 4 (1080i),http://edge02.cdn.omxx.net/live/ro/ro/unit/digi_sport_4/index.m3u8
+ESPN 2 (1080p),http://23.237.104.27:8080/USA_ESPN2/index.m3u8
+ESPN (United States) (1080p),http://23.237.104.27:8080/USA_ESPN1/index.m3u8
+ESPN (United States) HD (720p),http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8
+ESPNU (720p),http://edge02.cdn.omxx.net/live/en/us/unit/espnu/index.m3u8
+Eurosport 1 Czechia,http://88.212.7.14/live/test_esp1_hevc_tizen/playlist.m3u8
+Eurosport 2 Czechia,http://88.212.7.14/live/test_esp2_hevc_tizen/playlist.m3u8
+Eurosport 2 Hungary,http://88.212.7.14/live/esp2_hun/index.m3u8
+Fox Sports 2 (1080p),http://23.237.104.27:8080/USA_FS1/index.m3u8
+M4 Sport (1080p),http://88.212.7.14/live/uatlmvixrr/index.m3u8
+Premier Sports 1 (1080p),http://edge02.cdn.omxx.net/live/en/uk/unit/premier_sports/index.m3u8
+Premier Sports 2 (Ireland) (720p),http://edge02.cdn.omxx.net/live/en/uk/unit/premier_sports_2_hd/index.m3u8
+Prima Sport Czechia,http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/prima_sport/live_mq?offsetSeconds=0
+Rai Sport (1080p),http://edge02.cdn.omxx.net/live/it/it/unit/rai-sport/index.m3u8
+RMC Sport 1 (1080p),http://edge02.cdn.omxx.net/live/fr/fr/unit/rmc_sport_1/index.m3u8
+Setanta Sports+ Georgia (1080p),http://85.117.61.84/setanta2/index.m3u8
+Sky Sport Max (1080p),http://edge02.cdn.omxx.net/live/it/it/unit/sky-sport-max/index.m3u8
+Sport1 (Czech Republic),http://88.212.15.50/live/test_sport1_25p/playlist.m3u8
+Sport 1 (Hungary),http://88.212.7.14/live/sport1_hun/index.m3u8
+Sport2,http://88.212.15.50/live/test_sport_2/playlist.m3u8
+Sport 2 (Hungary),http://88.212.7.14/live/sport2_hun/index.m3u8
+Sport (Slovakia) (1080p),http://88.212.15.50/live/test_rtvs_sport_hevc/playlist.m3u8
+Sport TV (1080p),http://media1.skifnet.by/sporttv/index.m3u8
+Star Sports Khel (1080p),http://103.175.73.12:8080/live/151/151_0.m3u8
+TV4 Sport Live 1 (1080p),http://edge02.cdn.omxx.net/live/se/se/unit/tv4_sport_live_1/index.m3u8
+TV4 Sport Live 3 (720p),http://edge02.cdn.omxx.net/live/se/se/unit/c_more_live_3/index.m3u8
+V Sport Golf (540p),http://edge02.cdn.omxx.net/live/se/se/unit/v_sport_golf/index.m3u8
+Win Sports (1080p),http://138.121.15.230:9002/WIN-SPORT/index.m3u8
+CCTV-风云足球,http://111.61.236.247:9081/hls/58/index.m3u8
+
+纪录,#genre#
+之江纪录,http://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8
+Nat Geo Wild,http://23.237.104.106:8080/USA_NAT_GEO_WILD/index.m3u8
+Discovery Turbo,http://41.205.93.154/ESPNNEWS/index.m3u8
+Discovery Channel (India) (576p),http://45.251.32.131:8096/DISCOVERY_CHANNEL/index.m3u8
+Discovery Channel (India) HD (1080p),http://45.251.32.131:8096/DISCOVERY_HD/index.m3u8
+Discovery Channel (United States) (1080p),http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8
+Investigation Discovery (Hungary),http://88.212.7.14/live/id_hun/index.m3u8
+National Geographic Middle East (540p),http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_nat_geographic_hd/index.m3u8
+National Geographic Wild Middle East (720p),http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_nat_geo_wild_hd/index.m3u8
+Discovery Channel (Italy) HD (720p),http://102.129.186.182:81/discovery/index.m3u8
+National Geographic (Czech Republic),http://88.212.15.50/live/test_ngc/playlist.m3u8
+National Geographic Wild (Czech Republic),http://88.212.15.50/live/test_ngw/playlist.m3u8
+National Geographic Wild (Hungary),http://88.212.7.14/live/ngw_hun/index.m3u8
+
+少儿,#genre#
+浙江少儿,https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8?
+韩国EBS少儿,http://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8
+少儿科教,http://121.19.134.246:808/hls/23/index.m3u8
+黑龙江少儿,http://ls.qingting.fm/live/4972/64k.m3u8
+内蒙少儿,http://play1-qk.nmtv.cn/live/1769652083789030.m3u8
+Cartoon Network (United Kingdom) (1080p),http://85.237.89.70:9590/uk-s/Cartoon-Network/index.m3u8
+Cartoon Network (United States) (1080p),http://edge02.cdn.omxx.net/live/en/us/unit/cartoon_network/index.m3u8
+Cartoon Network CEE France (720p),http://edge02.cdn.omxx.net/live/no/no/cartoon_network/cartoon_network_hd/index.m3u8
+Cartoon Network MENA (720p),http://edge02.cdn.omxx.net/live/ar/ae/osn/cartoon_network/index.m3u8
+Cartoonito (United Kingdom) (576p),http://85.237.89.70:9590/uk-s/Cartoonito-HD/index.m3u8
+Cartoonito MENA (720p),http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_boomerang_hd/index.m3u8
+Moonbug Kids (1080p),http://edge02.cdn.omxx.net/live/ar/ae/osn/moonbug_kids/index.m3u8
+Sky Kids (720p),http://85.237.89.70:9590/uk-s/Sky-Kids-HD/index.m3u8
+Cartoon Network CEE Poland (720p),http://edge02.cdn.omxx.net/live/pl/pl/cartoon_network/cartoon_network_hd/index.m3u8
+Cartoon Network CEE Ukraine (576p),http://45.132.87.69:8080/cartoon_network/index.m3u8
+Cartoon Network Latin America South Atlantic (1080p),http://158.172.217.18:8000/play/a03a/index.m3u8
+Cartoon Network Western Europe Sweden (720p),http://edge02.cdn.omxx.net/live/se/se/cartoon_network/cartoon_network/index.m3u8
+Cartoonito CEE Czechia,http://88.212.7.14/live/test_boomerang_tizen/playlist.m3u8
+Cartoonito CEE Germany (576p),http://edge02.cdn.omxx.net/live/de/de/unit/cartoonito/index.m3u8
+TV2 Kids,http://88.212.7.14/live/tv2_kids/index.m3u8
+
+其他,#genre#
+ACC Network,http://23.237.104.106:8080/USA_ACCN/index.m3u8
+36 TV Huacho,http://live-evg10.tv360.bitel.com.pe/bitel/36tvSRT/playlist.m3u8
+5AAB TV,http://158.69.124.9:1935/5aabtv/5aabtv/playlist.m3u8
+51 Radio TV,http://wms.shared.streamshow.it/canale51/canale51/playlist.m3u8
+100% News,http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8
+1TV,http://tv.cdn.xsg.ge/gpb-1tv/index.m3u8
+24 Kanal,http://streamvideol1.luxnet.ua/news24/smil:news24.stream.smil/playlist.m3u8
+2M,http://185.9.2.18/chid_218/index.m3u8
+4E,http://eu2.tv4e.gr:554/live/smil:myStream.sdp.smil/playlist.m3u8
+5tv,http://www.coninfo.net:1935/tvcinco/live1/playlist.m3u8
+Хуго 2,http://fta.hugo.mk:1935/live/tvhugo/stream/2.m3u8
+2M MENA (576p),http://edge02.cdn.omxx.net/live/ar/ma/xx/2m/index.m3u8
+88 Stereo (720p) [Not 24/7],http://k3.usastreams.com/CableLatino/88stereo/playlist.m3u8
+:24 (1080p),http://88.212.15.50/live/test_trojka_25p/playlist.m3u8
+Action 24 (1080p) [Not 24/7],http://actionlive.siliconweb.com/actionabr/actiontv/playlist.m3u8

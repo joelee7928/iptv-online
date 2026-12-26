@@ -25,13 +25,13 @@ GitHub 镜像   TXT : https://raw.githubusercontent.com/joelee7928/iptv-online/m
        │                     渠道3 Awesome 元列表挖掘（seeds.json，深挖一层）
        │                     渠道4 DuckDuckGo 搜索引擎兜底（失败静默跳过）
        ▼
-淘汰层(retire_sources.py)     更新 last_verified/consecutive_failures，墓地回访复活
-       ▼
-抓取层(fetch_sources.py)      下载 registry 中所有未淘汰源的 m3u + sources/local/ 本地补充
+抓取层(fetch_sources.py)      并发下载 registry 中所有未淘汰源的 m3u + sources/local/ 本地补充
        ▼
 去重引擎(deduplicate.py)      URL 归一化 + 频道名归一化（别名映射）双重去重
        ▼
 验证层(validate_streams.py)   L1 curl 状态码 → L2 ffprobe 码流探测 → L3 ffmpeg 真实播放
+       ▼
+淘汰层(retire_sources.py)     按本轮验证健康度更新 last_verified/consecutive_failures，墓地回访复活
        ▼
 生成器(generate_m3u.py)       output/iptv.m3u + output/iptv.txt（UTF-8 无 BOM）
        ▼
@@ -70,6 +70,8 @@ GitHub 镜像   TXT : https://raw.githubusercontent.com/joelee7928/iptv-online/m
 
 ## 部署指引（Gitee Go 流水线）
 
+> 注：GitHub 仓库目前没有自动更新流水线（Actions workflow 文件尚未加入），每日自动更新靠下面的 Gitee Go；GitHub 侧订阅文件为最近一次运行结果。
+
 1. **确认代码已推送**到 `gitee.com/joelee7928/iptv-online` 的 `master` 分支（本目录全部文件）。
 2. **添加密钥变量**：Gitee 仓库 → 管理 → **流水线 → 设置 → 环境变量/密钥**，新增：
    - `GITEE_PUSH_TOKEN`：私人令牌，**勾选 `projects` 权限**（推送代码必需）；
@@ -97,7 +99,7 @@ python -c "import json;g=json.load(open('sources/graveyard.json'));[print(e['pla
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
-| 发现层新源为 0，日志提示"匿名配额余量 <100" | 未配置 `GITHUB_TOKEN`，撞上每小时 60 次匿名限额 | 配置 `GITHUB_TOKEN`；脚本已在余量 <100 时自动休眠等待重置 |
+| 发现层新源为 0，日志提示"配额耗尽" | 未配置 `GITHUB_TOKEN`，Search API 匿名配额仅 10 次/分钟 | 配置 `GITHUB_TOKEN`；配额耗尽时脚本等待重置或停止本渠道 |
 | 验证大量失败，`reason=L2 ffprobe rc=127` | 运行环境缺 ffmpeg | 流水线已内置 `apt-get install ffmpeg`；本机运行需先装 ffmpeg |
 | 推送失败，退出码 128/403 | 令牌无 `projects` 权限或写错仓库地址 | 重新签发令牌（勾选 projects），检查 `GITEE_REPO_SLUG` |
 | 推送提示 non-fast-forward | 远端有手动提交 | 脚本已自动 fetch+rebase 重试一次；仍失败则手动 `git pull --rebase` 后重跑 |

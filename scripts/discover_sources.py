@@ -68,6 +68,8 @@ class Discoverer:
         self.registry_urls = {e.get("playlist_url", "") for e in self.registry}
         self.registry_repos = {e.get("source_repo", "") for e in self.registry if e.get("source_repo")}
         self.visited_repos = set()
+        self.admitted_meta = {}   # 已准入仓库 meta 缓存（递归展开 README 时复用）
+        self.expanded_repos = set()  # README 已展开过的仓库（防重复/循环）
         self.new_entries = []
         self.new_repo_count = 0
         self.rate_limited = False
@@ -86,37 +88,43 @@ class Discoverer:
             h["Authorization"] = f"Bearer {self.token}"
         return h
 
-    def gh_get(self, path: str, params: dict | None = None):
+    def gh_get(self, path: str, params: dict | None = None, headers: dict | None = None):
         """GitHub API GET，返回 response 或 None。"""
         url = path if path.startswith("http") else GITHUB_API + path
         if params:
             from urllib.parse import urlencode
 
             url = f"{url}?{urlencode(params)}"
-        return http_get(self.cfg, self.session, url, headers=self._gh_headers())
+        merged = self._gh_headers()
+        if headers:
+            merged.update(headers)
+        return http_get(self.cfg, self.session, url, headers=merged)
 
     def _handle_rate_limit(self, resp) -> None:
-        """X-RateLimit-Remaining < 100 时按规范等待重置；匿名模式主动停止本渠道。"""
+        """配额耗尽（Remaining=0）才等待/停止。
+
+        注意 Search API 配额独立且很小（认证 30 次/分钟、匿名 10 次/分钟），
+        不能用核心 API 的 <100 阈值判断，否则每次搜索都会误触发休眠/停止。
+        """
         try:
-            remaining = int(resp.headers.get("X-RateLimit-Remaining", "100"))
+            remaining = int(resp.headers.get("X-RateLimit-Remaining", "1"))
         except (TypeError, ValueError):
             return
-        if remaining >= 100:
+        if remaining > 0:
             return
         try:
             reset = int(resp.headers.get("X-RateLimit-Reset", "0") or 0)
         except (TypeError, ValueError):
             reset = 0
         wait = max(0, reset - int(time.time()))
-        if self.token:
-            wait = min(wait, 900)  # 最长等 15 分钟，避免流水线卡死
-            self.log.warning("GitHub API 配额余量 %d（已认证），休眠 %ds 等待重置", remaining, wait)
+        if self.token and wait <= 120:
+            self.log.warning("GitHub API 配额耗尽（已认证），休眠 %ds 等待重置", wait)
             time.sleep(wait)
         else:
             self.rate_limited = True
             self.log.warning(
-                "GitHub API 匿名配额余量 %d（<100）。未认证模式主动停止 GitHub 搜索渠道；"
-                "配置 GITHUB_TOKEN 可获得 5000 次/小时", remaining)
+                "GitHub API 配额耗尽，停止 GitHub 搜索渠道（%ds 后重置）；"
+                "配置 GITHUB_TOKEN 可提高配额", wait)
 
     # ---------------------------------------------------------------- 准入
     @staticmethod
@@ -165,11 +173,33 @@ class Discoverer:
             if node.get("type") != "blob":
                 continue
             p = (node.get("path") or "").lower()
-            if p.endswith((".m3u", ".m3u8", ".txt")):
-                paths.append(node.get("path"))
+            if not p.endswith((".m3u", ".m3u8", ".txt")):
+                continue
+            # 排除明显不是播放列表的文件：测试数据、CI 目录、EPG/失败清单等
+            if (p.startswith(("tests/", "test/", ".github/", "docs/"))
+                    or "/tests/" in p or "/test/" in p
+                    or any(k in p.rsplit("/", 1)[-1]
+                           for k in ("epg", "failed", "readme", "license", "changelog"))):
+                continue
+            paths.append(node.get("path"))
         if not paths:
             self.log.debug("准入拒绝 %s：文件树中无播放列表", full)
             return None
+        # 优先聚合/根目录列表，单仓库限量：大仓库有数百个分片列表，
+        # 全部准入会让抓取/验证阶段数小时跑不完（实测 3 仓库准入 654 个）
+        def _rank(path: str):
+            p = path.lower()
+            base = p.rsplit("/", 1)[-1]
+            aggregate = 0 if any(k in base for k in
+                                 ("index", "all", "iptv", "live", "playlist", "tv")) else 1
+            ext_rank = 0 if p.endswith((".m3u", ".m3u8")) else 1
+            return (aggregate, p.count("/"), ext_rank, p)
+
+        paths.sort(key=_rank)
+        cap = self.cfg.getint("discovery", "max_playlists_per_repo", 10)
+        if cap > 0 and len(paths) > cap:
+            self.log.info("仓库 %s 播放列表 %d 个，按优先级截取前 %d 个", full, len(paths), cap)
+            paths = paths[:cap]
         return [f"https://raw.githubusercontent.com/{owner}/{repo}/{quote(branch)}/{quote(p, safe='/')}"
                 for p in paths]
 
@@ -180,8 +210,13 @@ class Discoverer:
         return resp.json()
 
     def fetch_readme(self, owner: str, repo: str) -> str:
-        """通过 API 以 raw 形式取 README（免猜文件名）。"""
-        resp = self.gh_get(f"/repos/{owner}/{repo}/readme")
+        """通过 API 以 raw 形式取 README（免猜文件名）。
+
+        必须带 raw Accept 头，否则 API 返回 JSON（正文 base64 编码），
+        从中提取不到任何互链/直链，递归与元列表渠道等于失效。
+        """
+        resp = self.gh_get(f"/repos/{owner}/{repo}/readme",
+                           headers={"Accept": "application/vnd.github.raw+json"})
         if resp is None or resp.status_code != 200:
             return ""
         return resp.text or ""
@@ -231,15 +266,21 @@ class Discoverer:
             self.new_repo_count += 1
             self.log.info("准入新仓库 [%s] %s（stars=%s，%d 个播放列表）",
                           via, full_name, meta.get("stargazers_count"), len(links))
+        self.admitted_meta[full_name] = meta
         return links, meta
 
     # ---------------------------------------------------------------- 渠道 1
     def github_search(self, query: str, max_pages: int):
         repos = []
+        # 查询串形如 "iptv+in:name&sort=updated&per_page=100"：& 后是独立
+        # API 参数，必须拆出来拼到 URL 上；整体编码进 q 会让 sort/per_page
+        # 失效（实测每页只回默认 30 条且排序不生效）
+        q_part, _, param_part = query.partition("&")
+        extra = f"&{param_part}" if param_part else ""
         for page in range(1, max_pages + 1):
             # 查询词中的 '+' 是空格分隔符，先还原为空格再整体编码，保证 GitHub 语义正确
-            q = quote(query.replace("+", " "), safe="")
-            url = f"{GITHUB_API}/search/repositories?q={q}&page={page}"
+            q = quote(q_part.replace("+", " "), safe="")
+            url = f"{GITHUB_API}/search/repositories?q={q}{extra}&page={page}"
             resp = http_get(self.cfg, self.session, url, headers=self._gh_headers())
             if resp is None or resp.status_code != 200:
                 self.log.warning("GitHub Search 失败 (HTTP %s)，查询词提前结束", getattr(resp, "status_code", "N/A"))
@@ -302,22 +343,33 @@ class Discoverer:
         return repos, m3us
 
     def recursive_discover(self, seeds, via: str, depth: int = 2) -> None:
-        """裂变式扩展：解析已准入仓库 README，提取互链继续下钻，深度限制 depth。"""
+        """裂变式扩展：解析已准入仓库 README，提取互链继续下钻，深度限制 depth。
+
+        种子通常已在渠道1准入（visited），仍须展开其 README 找互链——
+        旧逻辑对 visited 直接跳过，导致渠道2 永远空转。
+        """
         frontier = [(s, 0) for s in seeds]
         while frontier:
             full, level = frontier.pop(0)
-            if full in self.visited_repos or full in self.registry_repos:
+            if full in self.registry_repos or full in self.expanded_repos:
                 continue
-            if self._capped():
-                break
-            try:
-                result = self.admit_repo(full, via)
-            except Exception as e:
-                self.log.warning("递归发现处理 %s 异常: %s", full, e)
+            # 不在此因 _capped 中断：展开种子 README 找直链不新增仓库；
+            # 新仓库准入仍由 admit_repo 内的 _capped 把关
+            meta = self.admitted_meta.get(full)
+            if meta is None:
+                if full in self.visited_repos:
+                    continue  # 已访问但未准入，不展开
+                try:
+                    result = self.admit_repo(full, via)
+                except Exception as e:
+                    self.log.warning("递归发现处理 %s 异常: %s", full, e)
+                    continue
+                if not result:
+                    continue
+                _links, meta = result
+            if level >= depth:
                 continue
-            if not result or level + 1 >= depth:
-                continue
-            _links, meta = result
+            self.expanded_repos.add(full)
             owner, repo = full.split("/", 1)
             text = self.fetch_readme(owner, repo)
             if not text:
@@ -325,13 +377,11 @@ class Discoverer:
             repos, m3us = self.extract_links(text)
             pushed = (meta.get("pushed_at") or "")[:10]
             for u in m3us:
-                if self._capped():
-                    break
                 if self.add_entry(u, via, repo=full,
                                   stars=meta.get("stargazers_count"), last_push=pushed):
                     self.log.debug("递归发现 m3u 直链 [%s] %s", via, u)
             for r in repos:
-                if r not in self.visited_repos and r not in self.registry_repos:
+                if r != full and r not in self.expanded_repos and r not in self.registry_repos:
                     frontier.append((r, level + 1))
 
     def channel_recursive(self) -> None:
@@ -351,8 +401,7 @@ class Discoverer:
         self.log.info("渠道3 Awesome 元列表挖掘：%d 个 meta 仓库", len(meta_repos))
         depth1 = []
         for full in meta_repos:
-            if self._capped():
-                break
+            # 配额满也继续：元列表直链不新增仓库，新仓库准入由 admit_repo 把关
             if "/" not in full or full in self.visited_repos:
                 continue
             self.visited_repos.add(full)
@@ -366,8 +415,6 @@ class Discoverer:
             repos, m3us = self.extract_links(text)
             pushed = (meta.get("pushed_at") or "")[:10]
             for u in m3us:
-                if self._capped():
-                    break
                 if self.add_entry(u, "awesome", repo=full,
                                   stars=meta.get("stargazers_count"), last_push=pushed):
                     self.log.debug("元列表 m3u 直链 %s", u)

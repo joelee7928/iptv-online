@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -62,19 +63,39 @@ def main() -> int:
     streams = []
     fetch_status = {}
     ok = fail = 0
+    # 并发抓取（顺序抓取数百个源必然超时）；每线程独立 session 避免共享连接池竞争
+    workers = max(1, cfg.getint("fetch", "workers", 10))
+    fetched = {}
+    if sources:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(fetch_one_playlist, cfg, common.build_session(cfg), log,
+                            e["playlist_url"]): e
+                for e in sources
+            }
+            for fut in as_completed(futures):
+                entry = futures[fut]
+                try:
+                    fetched[entry["playlist_url"]] = fut.result()
+                except Exception as e:  # 单源异常不中断整体
+                    log.warning("抓取异常，跳过: %s -> %s", entry["playlist_url"], e)
+                    fetched[entry["playlist_url"]] = None
     for entry in sources:
         url = entry["playlist_url"]
-        items = fetch_one_playlist(cfg, session, log, url)
+        items = fetched.get(url)
         if items:
             ok += 1
             fetch_status[url] = {"ok": True, "fetched_at": now, "entries": len(items)}
             for it in items:
                 if not it.get("url"):
                     continue
+                attrs = dict(it.get("attributes", {}) or {})
+                if it.get("group") and not attrs.get("group-title"):
+                    attrs["group-title"] = it["group"]
                 streams.append({
                     "name": it.get("name", ""),
                     "url": it["url"],
-                    "attributes": it.get("attributes", {}),
+                    "attributes": attrs,
                     "group": it.get("group", ""),
                     "source_repo": entry.get("source_repo", ""),
                     "source_playlist": url,
