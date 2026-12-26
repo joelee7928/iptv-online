@@ -170,21 +170,34 @@ def select_candidates(channels, groups, quotas, max_candidates):
     """
     queues = {}
     for group in groups:
+        # 频道按候选源数量降序（源多的多为主流频道），避免名称变体/冷门频道
+        # 按字母序挤占配额；优先分组先锁定配额/3 个频道深验多源备份
+        # （每频道最多验 3 条与 keep_per_channel 对齐），其余频道排在队列尾部，
+        # 配额有剩余时第二轮再分配仍可覆盖。
         members = sorted(
             ((canon, ch) for canon, ch in channels.items()
              if ch.get("group", "其他") == group),
-            key=lambda kv: kv[0])
-        queue, depth = [], 0
-        while True:
-            progressed = False
-            for canon, ch in members:
-                cands = ch.get("candidates", [])
-                if depth < len(cands):
-                    queue.append((canon, ch, cands[depth]))
-                    progressed = True
-            if not progressed:
-                break
-            depth += 1
+            key=lambda kv: (-len(kv[1].get("candidates", [])),
+                            common.natural_key(kv[0])))
+        quota = quotas.get(group, 0)
+        if group in ("央视", "卫视", "地方台", "港澳台") and quota > 0:
+            breadth = max(1, -(-quota // 3))
+            primary, rest_members = members[:breadth], members[breadth:]
+        else:
+            primary, rest_members = members, []
+        queue = []
+        for pool in (primary, rest_members):
+            depth = 0
+            while True:
+                progressed = False
+                for canon, ch in pool:
+                    cands = ch.get("candidates", [])
+                    if depth < len(cands):
+                        queue.append((canon, ch, cands[depth]))
+                        progressed = True
+                if not progressed:
+                    break
+                depth += 1
         queues[group] = queue
     # 未在配置分组中的频道并入"其他"队列尾部，避免整批丢失
     known = set(groups)
