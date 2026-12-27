@@ -1,11 +1,9 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-27T15:12:49+08:00
-# 频道条目：787 条（673 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-28T06:21:41+08:00
+# 频道条目：777 条（673 个频道，每频道保留最快前 3 条）
 
-# ---- 广东台（3 条）----
+# ---- 广东台（2 条）----
 #EXTINF:-1 tvg-name="广东民生" group-title="广东台",广东民生
 http://198.204.228.26/live/gdgg.m3u8
-#EXTINF:-1 tvg-name="广东民生" group-title="广东台",广东民生
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdgga
 #EXTINF:-1 tvg-name="深圳财经生活" group-title="广东台",深圳财经生活
 http://116.77.33.98:44330/tsfile/live/1003_1.m3u8?key=txiptv&playlive=0&authid=0

@@ -1,11 +1,11 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-27T15:12:49+08:00
-# 频道条目：787 条（673 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-28T06:21:41+08:00
+# 频道条目：777 条（673 个频道，每频道保留最快前 3 条）
 
 # ---- 湖北台（3 条）----
 #EXTINF:-1 tvg-name="江夏新闻综合" group-title="湖北台",江夏新闻综合
 http://59.175.226.142:280/gb28181/xwzh.m3u8?zhubd
-#EXTINF:-1 tvg-name="荆门新闻综合" group-title="湖北台",荆门新闻综合
-https://jingmen-live21.cjyun.org/10101/s10101-jmnews.m3u8?auth_key=1798732799-ced13be0a8ae11efa7dfa7dfd677b8f3-0-9bbdf1e961c3ba64dcd8d00f6d5dfff0
+#EXTINF:-1 tvg-name="湖北综合" group-title="湖北台",湖北综合
+http://107.150.60.122/live/hbzh.m3u8
 #EXTINF:-1 tvg-name="麻城综合" group-title="湖北台",麻城综合
 https://video.yscxy.cn:8888/mctv1.m3u8

@@ -1,24 +1,18 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-27T15:12:49+08:00
-# 频道条目：787 条（673 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-28T06:21:41+08:00
+# 频道条目：777 条（673 个频道，每频道保留最快前 3 条）
 
-# ---- 纪录（17 条）----
-#EXTINF:-1 tvg-id="11ef001111ef0011discoverychannel" tvg-name="11ef001111ef0011discoverychannel" group-title="纪录",1.1.E.F(00).1.1 1.1.E.F00.1.1 Discovery Channel HD
-https://stream8.cinerama.uz/1039/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="11ef001111ef0011natgeowild" tvg-name="11ef001111ef0011natgeowild" group-title="纪录",1.1.E.F(00).1.1 1.1.E.F00.1.1 Nat Geo Wild HD
-http://starcius-cinema.com/11583/index.m3u8?token=010101010101
-#EXTINF:-1 tvg-id="bddiscoverychannelbengali" tvg-name="bddiscoverychannelbengali" group-title="纪录",BD: Discovery Channel Bengali
-http://tv.cloudcdn.me:80/live.ts?channelId=44153&uid=5005&deviceMac=00:1A:79:8C:0C:E9
-#EXTINF:-1 tvg-id="bd" tvg-name="bd金鹰纪实" group-title="纪录",[BD]金鹰纪实
-https://epg.pw/stream/77c41a196d48b4bfa1ffa38e86fe2f8facd6968d4d6404d81209c4a38077646c.m3u8
+# ---- 纪录（37 条）----
 #EXTINF:-1 tvg-id="discovery" tvg-name="discovery" group-title="纪录",Discovery
 http://ott.watch/stream/E9LDH2ZCN7/146.m3u8
+#EXTINF:-1 tvg-id="discoverychannel" tvg-name="discoverychannel" group-title="纪录",Discovery Channel
+http://212.5.144.156:8080/discovery/index.m3u8
 #EXTINF:-1 tvg-id="discoveryfamilychannel" tvg-name="discoveryfamilychannel" group-title="纪录",Discovery Family Channel
 https://tvsen5.aynaott.com/discoveryfamilyASfra/index.m3u8
-#EXTINF:-1 tvg-id="discoveryscience" tvg-name="discoveryscience" group-title="纪录",Discovery Science
-http://23.237.104.106:8080/USA_SCIENCE/index.m3u8
 #EXTINF:-1 tvg-id="discoveryturbotv" tvg-name="discoveryturbotv" group-title="纪录",Discovery Turbo TV
-https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv/v2/stitch/hls/channel/6400f731d200410008f9b339/master.m3u8?advertisingId=&appName=androidtv&appVersion=9.22.0-ba99318afe50de3c8a02021f4c92fd52f2c47a00&app_name=androidtv&clientDeviceType=1&clientID=5fb01303-efd1-4fb2-9e72-722af98862df&clientModelNumber=1.0.0&country=US&deviceDNT=false&deviceId=6a0a150d-b38f-4575-88ff-3d0d95adefaf&deviceLat=47.3000&deviceLon=-122.3700&deviceMake=googletv&deviceModel=smarttv&deviceType=androidtv&deviceVersion=143.0.0&marketingRegion=US&serverSideAds=true&sessionID=e30d8c7e-adf0-4439-9ab7-f76d82e00d85&sid=e30d8c7e-adf0-4439-9ab7-f76d82e00d85&userId=&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6IjJkYTQyZmUwLTQ4ZmEtNGMyMy04YmI2LTZjMzczMWFlNzljOSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI3YTQzMTk1OC0wMWIyLTExZjItOGJjZS05MjcxNDM4ZDgxMDEiLCJjbGllbnRJUCI6IjUyLjE0OC4xODUuOCIsImNpdHkiOiJNb3NlcyBMYWtlIiwicG9zdGFsQ29kZSI6Ijk4ODM3IiwiY291bnRyeSI6IlVTIiwiZG1hIjo4ODEsImFjdGl2ZVJlZ2lvbiI6IlVTIiwiZGV2aWNlTGF0Ijo0Ny4xMzAwMDEwNjgxMTUyMzQsImRldmljZUxvbiI6LTExOS4zMDAwMDMwNTE3NTc4MSwicHJlZmVycmVkTGFuZ3VhZ2UiOiJlbiIsImRldmljZVR5cGUiOiJhbmRyb2lkdHYiLCJkZXZpY2VWZXJzaW9uIjoiMTQzLjAuMCIsImRldmljZU1ha2UiOiJnb29nbGV0diIsImRldmljZU1vZGVsIjoic21hcnR0diIsImFwcE5hbWUiOiJhbmRyb2lkdHYiLCJhcHBWZXJzaW9uIjoiOS4yMi4wLWJhOTkzMThhZmU1MGRlM2M4YTAyMDIxZjRjOTJmZDUyZjJjNDdhMDAiLCJjbGllbnRJRCI6IjVmYjAxMzAzLWVmZDEtNGZiMi05ZTcyLTcyMmFmOTg4NjJkZiIsImNtQXVkaWVuY2VJRCI6IiIsImlzQ2xpZW50RE5UIjpmYWxzZSwidXNlcklEIjoiIiwibG9nTGV2ZWwiOiJERUZBVUxUIiwidGltZVpvbmUiOiJBbWVyaWNhL0xvc19BbmdlbGVzIiwic2VydmVyU2lkZUFkcyI6dHJ1ZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7ImFkTG9hZCI6eyJjb2hvcnQiOiIifSwiZW5hYmxlMTA4MHAiOnRydWUsIm11bHRpQXVkaW8iOnsiZW5hYmxlZCI6dHJ1ZX0sIm11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzZWFyY2hBUEkiOnsicXVlcnlWZXJzaW9uIjoiaHlicmlkIn0sInN0aXRjaGVyRGFzaE5nIjp7ImppdFBhY2siOiJyZXBhY2tKaXQsZGVjcnlwdCJ9LCJzdGl0Y2hlckhsc05nIjp7ImRlbXV4ZWRBdWRpbyI6ImppdCJ9LCJzdGl0Y2hlckhsc05nVmxsIjp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckhsc05nVm9kIjp7ImVuYWJsZWQiOnRydWV9fSwiZm1zUGFyYW1zIjp7ImZ3VmNJRDIiOiI1ZmIwMTMwMy1lZmQxLTRmYjItOWU3Mi03MjJhZjk4ODYyZGYiLCJmd1ZjSUQyQ29wcGEiOiI1ZmIwMTMwMy1lZmQxLTRmYjItOWU3Mi03MjJhZjk4ODYyZGYiLCJjdXN0b21QYXJhbXMiOnsiZm1zX2xpdmVyYW1wX2lkbCI6IiIsImZtc19lbWFpbGhhc2giOiIiLCJmbXNfc3Vic2NyaWJlcmlkIjoiIiwiZm1zX2lmYSI6IiIsImZtc19pZGZ2IjoiIiwiZm1zX3VzZXJpZCI6IjVmYjAxMzAzLWVmZDEtNGZiMi05ZTcyLTcyMmFmOTg4NjJkZiIsImZtc192Y2lkMnR5cGUiOiJ1c2VyaWQiLCJmbXNfcmFtcF9pZCI6IiIsImZtc19oaF9yYW1wX2lkIjoiIiwiZm1zX2JpZGlkdHlwZSI6IiIsIl9md18zUF9VSUQiOiIiLCJmbXNfcnVsZWlkIjoiMTAwMDAsMTAwMDkifX0sInNlc3Npb25TdGFydFRpbWUiOjE3OTgzNDc2NDY4OTMsImlzcyI6ImJvb3QucGx1dG8udHYiLCJzdWIiOiJwcmk6djE6cGx1dG86ZGV2aWNlczpVUzpOV1ppTURFek1ETXRaV1prTVMwMFptSXlMVGxsTnpJdE56SXlZV1k1T0RnMk1tUm0iLCJhdWQiOiIqLnBsdXRvLnR2IiwiZXhwIjoxNzk4NDM0MDQ3LCJpYXQiOjE3OTgzNDc2NDcsImp0aSI6IjcxMTExYzAyLTc0NmYtNGVlZS1hNjEzLTA5MWYyNDg3YmE2MCJ9.nLF47THzZOIQyEUMkPU4naw8LaHa-opl6ughWOXOtVo&masterJWTPassthrough=true&includeExtendedEvents=true
+https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv/v2/stitch/hls/channel/6400f731d200410008f9b339/master.m3u8?advertisingId=&appName=androidtv&appVersion=9.22.0-ba99318afe50de3c8a02021f4c92fd52f2c47a00&app_name=androidtv&clientDeviceType=1&clientID=e3af993b-4b0c-482e-af81-e2609f14e7fe&clientModelNumber=1.0.0&country=US&deviceDNT=false&deviceId=14146fb1-114d-4077-bde9-fe55fe100047&deviceLat=47.3000&deviceLon=-122.3700&deviceMake=googletv&deviceModel=smarttv&deviceType=androidtv&deviceVersion=143.0.0&marketingRegion=US&serverSideAds=true&sessionID=027bf8d7-ad8f-4d51-94e4-c7f8ff093b30&sid=027bf8d7-ad8f-4d51-94e4-c7f8ff093b30&userId=&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6ImZhMGM2ZTMxLTUwYTItNGFlZS1iOGJkLThiZjYxNjM3NWU0OSIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiIzMTk5ZTBkZS0wMjMwLTExZjItOTAzZS1hZThjMWIwZmViZDIiLCJjbGllbnRJUCI6IjIwLjE2OS4xMjMuNTAiLCJjaXR5IjoiUGhvZW5peCIsInBvc3RhbENvZGUiOiI4NTAzMiIsImNvdW50cnkiOiJVUyIsImRtYSI6NzUzLCJhY3RpdmVSZWdpb24iOiJVUyIsImRldmljZUxhdCI6MzMuNjE5OTk4OTMxODg0NzY2LCJkZXZpY2VMb24iOi0xMTIsInByZWZlcnJlZExhbmd1YWdlIjoiZW4iLCJkZXZpY2VUeXBlIjoiYW5kcm9pZHR2IiwiZGV2aWNlVmVyc2lvbiI6IjE0My4wLjAiLCJkZXZpY2VNYWtlIjoiZ29vZ2xldHYiLCJkZXZpY2VNb2RlbCI6InNtYXJ0dHYiLCJhcHBOYW1lIjoiYW5kcm9pZHR2IiwiYXBwVmVyc2lvbiI6IjkuMjIuMC1iYTk5MzE4YWZlNTBkZTNjOGEwMjAyMWY0YzkyZmQ1MmYyYzQ3YTAwIiwiY2xpZW50SUQiOiJlM2FmOTkzYi00YjBjLTQ4MmUtYWY4MS1lMjYwOWYxNGU3ZmUiLCJjbUF1ZGllbmNlSUQiOiIiLCJpc0NsaWVudEROVCI6ZmFsc2UsInVzZXJJRCI6IiIsImxvZ0xldmVsIjoiREVGQVVMVCIsInRpbWVab25lIjoiQW1lcmljYS9QaG9lbml4Iiwic2VydmVyU2lkZUFkcyI6dHJ1ZSwiZTJlQmVhY29ucyI6ZmFsc2UsImZlYXR1cmVzIjp7ImFkTG9hZCI6eyJjb2hvcnQiOiIifSwiZW5hYmxlMTA4MHAiOnRydWUsIm11bHRpQXVkaW8iOnsiZW5hYmxlZCI6dHJ1ZX0sIm11bHRpUG9kQWRzIjp7ImNvaG9ydCI6IiIsImVuYWJsZWQiOnRydWV9LCJzZWFyY2hBUEkiOnsicXVlcnlWZXJzaW9uIjoiaHlicmlkIn0sInN0aXRjaGVyRGFzaE5nIjp7ImppdFBhY2siOiJyZXBhY2tKaXQsZGVjcnlwdCJ9LCJzdGl0Y2hlckhsc05nIjp7ImRlbXV4ZWRBdWRpbyI6ImppdCJ9LCJzdGl0Y2hlckhsc05nVmxsIjp7ImVuYWJsZWQiOnRydWV9LCJzdGl0Y2hlckhsc05nVm9kIjp7ImVuYWJsZWQiOnRydWV9fSwiZm1zUGFyYW1zIjp7ImZ3VmNJRDIiOiJlM2FmOTkzYi00YjBjLTQ4MmUtYWY4MS1lMjYwOWYxNGU3ZmUiLCJmd1ZjSUQyQ29wcGEiOiJlM2FmOTkzYi00YjBjLTQ4MmUtYWY4MS1lMjYwOWYxNGU3ZmUiLCJjdXN0b21QYXJhbXMiOnsiZm1zX2xpdmVyYW1wX2lkbCI6IiIsImZtc19lbWFpbGhhc2giOiIiLCJmbXNfc3Vic2NyaWJlcmlkIjoiIiwiZm1zX2lmYSI6IiIsImZtc19pZGZ2IjoiIiwiZm1zX3VzZXJpZCI6ImUzYWY5OTNiLTRiMGMtNDgyZS1hZjgxLWUyNjA5ZjE0ZTdmZSIsImZtc192Y2lkMnR5cGUiOiJ1c2VyaWQiLCJmbXNfcmFtcF9pZCI6IiIsImZtc19oaF9yYW1wX2lkIjoiIiwiZm1zX2JpZGlkdHlwZSI6IiIsIl9md18zUF9VSUQiOiIiLCJmbXNfcnVsZWlkIjoiMTAwMDksMTAwMDAifX0sInNlc3Npb25TdGFydFRpbWUiOjE3OTg0MDE2NDE1NzYsImlzcyI6ImJvb3QucGx1dG8udHYiLCJzdWIiOiJwcmk6djE6cGx1dG86ZGV2aWNlczpVUzpaVE5oWmprNU0ySXROR0l3WXkwME9ESmxMV0ZtT0RFdFpUSTJNRGxtTVRSbE4yWmwiLCJhdWQiOiIqLnBsdXRvLnR2IiwiZXhwIjoxNzk4NDg4MDQxLCJpYXQiOjE3OTg0MDE2NDEsImp0aSI6IjQ5ZjI0N2Y2LWVhN2UtNDBmNS05OTUxLTRkMzJiNzU2NWI5NiJ9.wNmCxcy-zVGnmsUgY8h3R8XqMeuDmaNffBvZEPN3lw8&masterJWTPassthrough=true&includeExtendedEvents=true
+#EXTINF:-1 tvg-id="investigationdiscovery" tvg-name="investigationdiscovery" group-title="纪录",Investigation Discovery
+http://212.5.144.156:8080/id/index.m3u8
 #EXTINF:-1 tvg-id="natgeo" tvg-name="natgeo" group-title="纪录",Nat Geo
 http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8
 #EXTINF:-1 tvg-id="natgeotv" tvg-name="natgeotv" group-title="纪录",Nat Geo TV
@@ -27,13 +21,59 @@ https://tvsen6.aynaott.com/natgeo/index.m3u8?e=1784102611&u=ee5437a7-c16b-4700-b
 http://23.237.104.106:8080/USA_NAT_GEO_WILD/index.m3u8
 #EXTINF:-1 tvg-id="startrekdiscovery" tvg-name="startrekdiscovery" group-title="纪录",Star Trek: Discovery
 https://jmp2.uk/plu-6a43d781500fdfdb6975e97c.m3u8
-#EXTINF:-1 tvg-name="南京文旅纪录" group-title="纪录",南京文旅纪录
-http://8.138.7.223/so/tool/live/20261205081440_00025.m3u8
-#EXTINF:-1 tvg-name="文旅纪录" group-title="纪录",文旅纪录
-https://nklive.nbs.cn/hls/9b2005c4-046c-422f-ba45-e6adc4f4de07/index.m3u8
+#EXTINF:-1 tvg-name="之江纪录" group-title="纪录",之江纪录
+https://ali-m-l.cztv.com/channels/lantian/channel12/720p.m3u8
+#EXTINF:-1 tvg-name="动物冠军竞技场" group-title="纪录",动物冠军竞技场
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/9f1dc957013c4765a96b86c1890e4ae2/1200.m3u8
+#EXTINF:-1 tvg-name="动物宝宝闯天涯" group-title="纪录",动物宝宝闯天涯
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/e1f91fe01a9b4b24834a0a6e4b309bb2/1200.m3u8
+#EXTINF:-1 tvg-name="动物父母有梦想" group-title="纪录",动物父母有梦想
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/f069e600b3584765840f34e9d641919a/1200.m3u8
+#EXTINF:-1 tvg-name="勇挑重担的矮獴" group-title="纪录",勇挑重担的矮獴
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/d9ffce5e83824939ab9bb66502778bd9/1200.m3u8
+#EXTINF:-1 tvg-name="北极熊的冒险之旅" group-title="纪录",北极熊的冒险之旅
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/9ab29267ff5b4b2b99fdb74d1b9fec55/1200.m3u8
+#EXTINF:-1 tvg-name="古老的活化石恒河鳄" group-title="纪录",古老的活化石恒河鳄
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/f8c9f1b5ac454c9a9ec5fda21c62b926/1200.m3u8
+#EXTINF:-1 tvg-name="大水獭桑丘的故事" group-title="纪录",大水獭桑丘的故事
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/9934a6c232264addaf109ac76f21e7da/1200.m3u8
+#EXTINF:-1 tvg-name="大象与羊的神奇友情" group-title="纪录",大象与羊的神奇友情
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/7689d02607d34fdb8ce22cc479e42e91/1200.m3u8
+#EXTINF:-1 tvg-name="天生野长生命延续" group-title="纪录",天生野长生命延续
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/87be5f0e1fb14d139fe696081a787914/1200.m3u8
+#EXTINF:-1 tvg-name="奇特动物的奇特遭遇" group-title="纪录",奇特动物的奇特遭遇
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/0ebab68eda084509b18c27982ecfb660/1200.m3u8
+#EXTINF:-1 tvg-name="如履薄冰的北极熊" group-title="纪录",如履薄冰的北极熊
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/b6576aa2cd4e43a9a5ddc4af16695a28/1200.m3u8
+#EXTINF:-1 tvg-name="捕食者追猎现场" group-title="纪录",捕食者追猎现场
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/6016b09920a7447eb798f3f891f52bad/1200.m3u8
+#EXTINF:-1 tvg-name="探秘冰上的北极熊" group-title="纪录",探秘冰上的北极熊
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/6a74d01391d849849c7391b2466f3752/1200.m3u8
+#EXTINF:-1 tvg-name="探秘雨林利爪族" group-title="纪录",探秘雨林利爪族
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/dc83b3fe7f874e33959bdbf034e6451c/1200.m3u8
+#EXTINF:-1 tvg-name="来到这个美丽的世界" group-title="纪录",来到这个美丽的世界
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/9323ea96cf6a47afaf798fca6d9411e6/1200.m3u8
+#EXTINF:-1 tvg-name="棕熊把守的水上要塞" group-title="纪录",棕熊把守的水上要塞
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/50590d053a2245428391323902e07d0e/1200.m3u8
 #EXTINF:-1 tvg-name="植物王国漫游记" group-title="纪录",植物王国漫游记
 http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/fa3ad43978014ff4b64b4bff8914116c/1200.m3u8
 #EXTINF:-1 tvg-name="海洋里的神奇家族" group-title="纪录",海洋里的神奇家族
 http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/a68ae907dc7e4783af8d9547a1926435/1200.m3u8
+#EXTINF:-1 tvg-name="猎豹妈妈育儿记" group-title="纪录",猎豹妈妈育儿记
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/fca702ad83284ff0a3b883a735913060/1200.m3u8
+#EXTINF:-1 tvg-name="猫科动物谁为王者" group-title="纪录",猫科动物谁为王者
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/17c3860b26c14110a740dfa49785a1bd/1200.m3u8
+#EXTINF:-1 tvg-name="白狮的荒野故事" group-title="纪录",白狮的荒野故事
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/1eee9eda1dec4c8da256c6b2ef70114a/1200.m3u8
+#EXTINF:-1 tvg-name="草原狮子的戏剧舞台" group-title="纪录",草原狮子的戏剧舞台
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/c5b600bcb2c44c44b56e9afdb5243a07/1200.m3u8
+#EXTINF:-1 tvg-name="被母狮拯救的小角马" group-title="纪录",被母狮拯救的小角马
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/ba95e1a983584925887c11306f83ccf8/1200.m3u8
+#EXTINF:-1 tvg-name="超级狮子群的故事" group-title="纪录",超级狮子群的故事
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/8986640e9a3f43be9ffe66f0feb41f72/1200.m3u8
 #EXTINF:-1 tvg-id="3" tvg-name="野性美洲3" group-title="纪录",野性美洲3
 http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/1156d95bcf554d0e9df1688e8a6fd55d/1200.m3u8
+#EXTINF:-1 tvg-name="险境求生的小河马" group-title="纪录",险境求生的小河马
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/4b24374adc24487db8c9d5ac5d037079/1200.m3u8
+#EXTINF:-1 tvg-name="非洲水牛战狮群" group-title="纪录",非洲水牛战狮群
+http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/945ab75be37f46c984dade1efb742b00/1200.m3u8
