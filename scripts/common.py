@@ -107,7 +107,7 @@ class Config:
         return [x.strip() for x in raw.split(",") if x.strip()]
 
     def group_file(self, group):
-        return (self.get("group_files", group, "") or "").strip() or f"{group}.m3u"
+        return (self.get("group_files", group, "") or "").strip() or f"{group_slug(group)}.m3u"
 
     @property
     def max_channels_per_group(self):
@@ -128,8 +128,105 @@ GROUP_SLUGS = {
 }
 
 
+# 自动新分组 slug 词表（省市/常见内容分组 -> 英文文件名，避免中文路径）
+_EXTRA_GROUP_SLUGS = {
+    "北京": "beijing", "天津": "tianjin", "河北": "hebei", "山西": "shanxi",
+    "内蒙古": "neimenggu", "辽宁": "liaoning", "吉林": "jilin",
+    "黑龙江": "heilongjiang", "上海": "shanghai", "江苏": "jiangsu",
+    "浙江": "zhejiang", "安徽": "anhui", "福建": "fujian", "江西": "jiangxi",
+    "山东": "shandong", "河南": "henan", "湖北": "hubei", "湖南": "hunan",
+    "广东": "guangdong", "广西": "guangxi", "海南": "hainan",
+    "重庆": "chongqing", "四川": "sichuan", "贵州": "guizhou",
+    "云南": "yunnan", "西藏": "xizang", "陕西": "shaanxi", "甘肃": "gansu",
+    "青海": "qinghai", "宁夏": "ningxia", "新疆": "xinjiang",
+    "深圳": "shenzhen", "广州": "guangzhou", "成都": "chengdu",
+    "杭州": "hangzhou", "南京": "nanjing", "武汉": "wuhan", "西安": "xian",
+    "长沙": "changsha", "电视剧": "tv-drama", "电影": "movie",
+    "电影点播": "movie", "英语": "english", "音乐": "music",
+    "新闻": "news", "财经": "finance", "军事": "military",
+    "戏曲": "opera", "综艺": "variety", "动漫": "anime",
+    "游戏": "game", "旅游": "travel", "美食": "food",
+    "健康": "health", "教育": "education", "汽车": "auto",
+    "时尚": "fashion", "购物": "shopping", "农业": "agriculture",
+}
+
+
 def group_slug(group):
-    return GROUP_SLUGS.get(group, re.sub(r"[^a-z0-9]+", "-", (group or "").lower()).strip("-") or "group")
+    """分组 slug：已知分组用固定 slug，自动新分组查词表（去「台/频道」后缀），
+    英文名直接 slug 化，未知中文名用稳定 hash，避免中文文件名。"""
+    group = (group or "").strip()
+    if group in GROUP_SLUGS:
+        return GROUP_SLUGS[group]
+    base = re.sub(r"(频道|台)$", "", group)
+    if base in _EXTRA_GROUP_SLUGS:
+        return _EXTRA_GROUP_SLUGS[base]
+    if group in _EXTRA_GROUP_SLUGS:
+        return _EXTRA_GROUP_SLUGS[group]
+    ascii_slug = re.sub(r"[^a-z0-9]+", "-", group.lower()).strip("-")
+    if ascii_slug and not re.search(r"[\u4e00-\u9fff]", group):
+        return ascii_slug
+    return "group-" + hashlib.sha1(group.encode("utf-8")).hexdigest()[:8]
+
+
+def group_files_map(cfg, groups):
+    """分组 -> 输出文件名；slug 冲突时按顺序加 -2/-3 后缀，保证稳定不覆盖。"""
+    out, used = {}, {}
+    for group in groups:
+        name = cfg.group_file(group)
+        stem = name[:-4] if name.lower().endswith(".m3u") else name
+        candidate, n = f"{stem}.m3u", 2
+        while candidate in used and used[candidate] != group:
+            candidate = f"{stem}-{n}.m3u"
+            n += 1
+        used[candidate] = group
+        out[group] = candidate
+    return out
+
+
+def ordered_groups(cfg, present=None):
+    """分组输出顺序：配置分组顺序，自动新分组插入地方台之后、其余分组之前。"""
+    base = list(cfg.groups)
+    extra = sorted(g for g in (present or []) if g and g not in base)
+    if not extra:
+        return base
+    idx = base.index("地方台") + 1 if "地方台" in base else len(base)
+    return base[:idx] + extra + base[idx:]
+
+
+# 非频道分组的标签（更新时间/源质量标记等），不自动建组
+_IGNORED_SOURCE_GROUPS = ("更新时间", "专享源", "优质个源", "优质源", "定制台", "未知", "默认", "全部")
+
+
+def normalize_source_group(raw):
+    """固定源 group-title 归一：同义分组归入现有组，其余返回清理后的新分组名。
+
+    例：央视台->央视、卫视台/专享卫视->卫视、湖南频道->湖南台；
+    更新时间/专享源/4K 等非分组标签返回 None。
+    """
+    s = to_simplified(str(raw or "")).strip()
+    s = re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]+", "", s)
+    if not s or len(s) > 20:
+        return None
+    if any(k in s for k in _IGNORED_SOURCE_GROUPS) or re.match(r"(?i)4k", s):
+        return None
+    low = s.lower()
+    for keys, group in (
+        (("央视", "中央"), "央视"),
+        (("港澳台", "台湾台", "香港台", "澳门台"), "港澳台"),
+        (("卫视",), "卫视"),
+        (("体育", "咪咕", "sports"), "体育"),
+        (("儿童", "少儿", "卡通"), "少儿"),
+        (("纪录", "纪实"), "纪录"),
+        (("国际",), "国际"),
+        (("地方台", "地方频道"), "地方台"),
+    ):
+        if any(k in low for k in keys):
+            return group
+    if s in ("其他", "其他台", "其它", "其它台"):
+        return "其他"
+    if s.endswith("频道"):
+        s = s[:-2] + "台"
+    return s
 
 
 def group_from_slug(cfg, slug):

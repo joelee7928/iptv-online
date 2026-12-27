@@ -29,7 +29,7 @@ def _aggregated_groups(cfg, validated):
     groups = validated.get("groups", {})
     seen = set()
     out = {}
-    for group in cfg.groups:
+    for group in common.ordered_groups(cfg, groups.keys()):
         entries = common.aggregate_entries(groups.get(group) or [], keep, seen)
         entries = common.limit_group_channels(entries, cfg.max_channels_per_group)
         if entries:
@@ -40,7 +40,7 @@ def _aggregated_groups(cfg, validated):
 def build_m3u(cfg, validated, only_group=None) -> str:
     epg_url = cfg.get("output", "epg_url", "")
     logo_base = cfg.get("output", "logo_base_url", "").strip()
-    groups_cfg = [only_group] if only_group else cfg.groups
+    groups_cfg = [only_group] if only_group else common.ordered_groups(cfg, (validated.get("groups") or {}).keys())
     gen_at = validated.get("generated_at", "")
     stats = validated.get("stats", {})
     groups = _aggregated_groups(cfg, validated)
@@ -81,7 +81,7 @@ def build_m3u(cfg, validated, only_group=None) -> str:
 
 
 def build_txt(cfg, validated) -> str:
-    groups_cfg = cfg.groups
+    groups_cfg = common.ordered_groups(cfg, (validated.get("groups") or {}).keys())
     groups = _aggregated_groups(cfg, validated)
     lines = []
     for group in groups_cfg:
@@ -144,8 +144,9 @@ def main() -> int:
                build_m3u(cfg, validated), log)
         _write(common.OUTPUT_DIR / cfg.get("output", "txt_filename", "iptv.txt"),
                build_txt(cfg, validated), log)
-        for g in cfg.groups:
-            _write(common.OUTPUT_DIR / cfg.group_file(g),
+        files = common.group_files_map(cfg, groups.keys())
+        for g, fname in files.items():
+            _write(common.OUTPUT_DIR / fname,
                    build_m3u(cfg, validated, only_group=g), log)
     common.append_update_log(cfg, f"[generate] entries={total} groups={group_dist}")
 
