@@ -1,0 +1,19 @@
+#EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
+# 更新时间：2026-12-27T15:12:49+08:00
+# 频道条目：787 条（673 个频道，每频道保留最快前 3 条）
+
+# ---- 电视剧（7 条）----
+#EXTINF:-1 tvg-name="上海滩" group-title="电视剧",上海滩
+https://txmov2.a.kwimgs.com/upic/2021/02/22/22/BMjAyMTAyMjIyMjU2NDFfMTI0MzE0NjMyOF80NDg1MDgzMTY5NF8yXzM=_b_B35aa4e9376173041991a9a379ff4ac56.mp4
+#EXTINF:-1 tvg-name="士兵突击" group-title="电视剧",士兵突击
+https://live.ottiptv.cc/yy/1382768483
+#EXTINF:-1 tvg-name="康熙王朝" group-title="电视剧",康熙王朝
+http://173.208.234.146/live/lbkangxiwc.m3u8
+#EXTINF:-1 tvg-name="水浒传" group-title="电视剧",水浒传
+http://live.ottiptv.cc/huya/26355860
+#EXTINF:-1 tvg-name="知否知否应是绿肥红瘦" group-title="电视剧",知否知否应是绿肥红瘦
+https://live.ottiptv.cc/yy/21881901
+#EXTINF:-1 tvg-name="西游记" group-title="电视剧",西游记
+https://txmov2.a.kwimgs.com/bs3/video-hls/5239093806671579134_hlsb.m3u8
+#EXTINF:-1 tvg-name="雪中悍刀行" group-title="电视剧",雪中悍刀行
+https://live.ottiptv.cc/yy/1462996362

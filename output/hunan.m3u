@@ -1,0 +1,27 @@
+#EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
+# 更新时间：2026-12-27T15:12:49+08:00
+# 频道条目：787 条（673 个频道，每频道保留最快前 3 条）
+
+# ---- 湖南台（11 条）----
+#EXTINF:-1 tvg-id="湖南国际频道" tvg-name="湖南国际频道" group-title="湖南台",湖南国际频道
+http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MzgzMzUzJnV1aWQ9NmU3ZjY0NGQ2ZjU1NDJhZDhmNDI5NDk0ZjQ3ZTkzMTQmcz01ZGNiNGJmNzAyMGZkNmRiMTc3Njg5OTE0N2FjNTc4YyZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNGJMPP360.m3u8
+#EXTINF:-1 tvg-name="湖南娱乐" group-title="湖南台",湖南娱乐
+http://192.151.150.154/live/hnyla.m3u8
+#EXTINF:-1 tvg-id="湖南娱乐频道" tvg-name="湖南娱乐频道" group-title="湖南台",湖南娱乐频道
+http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MzgzMzIwJnV1aWQ9YWU1ZjJiNGVmNmQ2NDY5OThkOTAyYWVhNGUwNGJlOTYmcz0yZWNmODNhNTA0ZjZlM2ViMzE2Nzc4MzNiMjU4OWQyZCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNYLMPP360.m3u8
+#EXTINF:-1 tvg-name="湖南教育" group-title="湖南台",湖南教育
+http://198.204.228.26/live/hnjy.m3u8
+#EXTINF:-1 tvg-name="湖南教育" group-title="湖南台",湖南教育
+http://173.208.212.130:8181/720p/hnjy.m3u8
+#EXTINF:-1 tvg-name="湖南爱晚" group-title="湖南台",湖南爱晚
+http://192.151.150.154/live/hngga.m3u8
+#EXTINF:-1 tvg-name="湖南经视" group-title="湖南台",湖南经视
+http://38.75.136.137:98/gslb/dsdqpub/hnjs.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="金鹰卡通" tvg-name="金鹰卡通" group-title="湖南台",金鹰卡通
+http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODM4MzM0NCZ1dWlkPWVjNjUzZTlmNjRjMjQwYjY5MGM4MDY5NzdlZjliYTQ5JnM9MjgwMTI0YjcyZmFiODNkYzU2MjUyOWNmNDM0ZTdhNTQmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/JYKTMPP360.m3u8
+#EXTINF:-1 tvg-id="金鹰纪实频道" tvg-name="金鹰纪实频道" group-title="湖南台",金鹰纪实频道
+https://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODM4MzMzNiZ1dWlkPTRkMTI1MjQ4YzE0MjQzZGJiZTIzM2NhZWZhNzVlNTk1JnM9ZWExODkwYzlhOGM0MjJkNWY3ODliOGMzMTE4OGIxYzMmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/JYJSMPP360.m3u8
+#EXTINF:-1 tvg-name="长沙新闻综合" group-title="湖南台",长沙新闻综合
+http://ls.qingting.fm/live/4877.m3u8
+#EXTINF:-1 tvg-id="长沙新闻频道" tvg-name="长沙新闻频道" group-title="湖南台",长沙新闻频道
+http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MzgzMzcwJnV1aWQ9ZjIyZTYyMTgwNWQ4NDExMjg1ZGMzYzQ4NTVlN2U5OWEmcz0xNGE0MGFkNjdjMGQ2NTM3ZmU1ZmYxNTg4YzYzMzFlYiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/CSXWMPP360.m3u8

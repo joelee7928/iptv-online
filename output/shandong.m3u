@@ -1,0 +1,21 @@
+#EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
+# 更新时间：2026-12-27T15:12:49+08:00
+# 频道条目：787 条（673 个频道，每频道保留最快前 3 条）
+
+# ---- 山东台（8 条）----
+#EXTINF:-1 tvg-name="山东教育" group-title="山东台",山东教育
+http://139.155.176.95:1905/609154353
+#EXTINF:-1 tvg-name="山东生活" group-title="山东台",山东生活
+http://live.xmcdn.com/live/802/64.m3u8
+#EXTINF:-1 tvg-name="潍坊新闻综合" group-title="山东台",潍坊新闻综合
+http://1.94.31.214/php/qilu.php?id=wfxwzh
+#EXTINF:-1 tvg-name="菏泽新闻综合" group-title="山东台",菏泽新闻综合
+http://live.hznet.tv:1935/live/live1/500k/tzwj_video.m3u8
+#EXTINF:-1 tvg-name="菏泽新闻综合" group-title="山东台",菏泽新闻综合
+http://live.hznet.tv:1935/live/live1/500K/tzwj_video.m3u8?shandd
+#EXTINF:-1 tvg-name="菏泽经济生活" group-title="山东台",菏泽经济生活
+http://live.hznet.tv:1935/live/live2/500K/tzwj_video.m3u8?shandd
+#EXTINF:-1 tvg-name="菏泽经济生活" group-title="山东台",菏泽经济生活
+http://live.hznet.tv:1935/live/live2/500k/tzwj_video.m3u8
+#EXTINF:-1 tvg-name="青州综合" group-title="山东台",青州综合
+http://1.94.31.214/php/qilu.php?id=wfqzzh

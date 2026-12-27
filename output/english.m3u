@@ -1,0 +1,27 @@
+#EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
+# 更新时间：2026-12-27T15:12:49+08:00
+# 频道条目：787 条（673 个频道，每频道保留最快前 3 条）
+
+# ---- 英语台（11 条）----
+#EXTINF:-1 tvg-id="abcnewsaustralia720p" tvg-name="abcnewsaustralia720p" group-title="英语台",ABC News Australia (720p)
+https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index_5.m3u8
+#EXTINF:-1 tvg-id="aljazeeraenglish1080p" tvg-name="aljazeeraenglish1080p" group-title="英语台",Al Jazeera English (1080p)
+https://live-hls-web-aje-fa.getaj.net/AJE/01.m3u8
+#EXTINF:-1 tvg-id="cnn" tvg-name="cnn" group-title="英语台",CNN
+https://jmp2.uk/stvp-ESBD190000137
+#EXTINF:-1 tvg-id="cnninternational720p" tvg-name="cnninternational720p" group-title="英语台",CNN International (720p)
+https://ds2c506obo7m8.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7zjq3tdqasbg8/51afc09f-23c7-44d8-b866-8c4669d00460/1.m3u8
+#EXTINF:-1 tvg-id="cnninternational1080p" tvg-name="cnninternational1080p" group-title="英语台",CNN International (1080p)
+https://ds2c506obo7m8.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7zjq3tdqasbg8/51afc09f-23c7-44d8-b866-8c4669d00460/0.m3u8
+#EXTINF:-1 tvg-id="nbcnewsnow1080p" tvg-name="nbcnewsnow1080p" group-title="英语台",NBC News NOW (1080p)
+https://plex-xumoent-nbcnn-x17gi.fast.nbcuni.com/live/master_5.m3u8
+#EXTINF:-1 tvg-id="newsmax" tvg-name="newsmax" group-title="英语台",NewsMax
+https://nmxlive.akamaized.net/hls/live/529965/Live_1/index.m3u8
+#EXTINF:-1 tvg-id="skynews1080p" tvg-name="skynews1080p" group-title="英语台",Sky News (1080p)
+https://d25w9q07b2mtmw.cloudfront.net/live/master_5.m3u8
+#EXTINF:-1 tvg-id="voa" tvg-name="voa美国之音" group-title="英语台",VOA美国之音
+https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlist.m3u8
+#EXTINF:-1 tvg-name="半新闻" group-title="英语台",半·新闻
+http://live-hls-web-aja.getaj.net/AJA/02.m3u8
+#EXTINF:-1 tvg-name="新加坡国际" group-title="英语台",新加坡国际
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_4.m3u8
