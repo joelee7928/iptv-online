@@ -1,14 +1,12 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-29T09:58:48+08:00
-# 频道条目：786 条（685 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-30T07:40:47+08:00
+# 频道条目：1026 条（736 个频道，每频道保留最快前 3 条）
 
-# ---- 英语台（11 条）----
+# ---- 英语台（10 条）----
 #EXTINF:-1 tvg-id="abcnewsaustralia720p" tvg-name="abcnewsaustralia720p" group-title="英语台",ABC News Australia (720p)
 https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index_5.m3u8
 #EXTINF:-1 tvg-id="aljazeeraenglish1080p" tvg-name="aljazeeraenglish1080p" group-title="英语台",Al Jazeera English (1080p)
 https://live-hls-web-aje-fa.getaj.net/AJE/01.m3u8
-#EXTINF:-1 tvg-id="cnn" tvg-name="cnn" group-title="英语台",CNN
-https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_0_3564000.m3u8
 #EXTINF:-1 tvg-id="cnninternational720p" tvg-name="cnninternational720p" group-title="英语台",CNN International (720p)
 https://ds2c506obo7m8.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7zjq3tdqasbg8/51afc09f-23c7-44d8-b866-8c4669d00460/1.m3u8
 #EXTINF:-1 tvg-id="cnninternational1080p" tvg-name="cnninternational1080p" group-title="英语台",CNN International (1080p)
