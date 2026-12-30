@@ -1,15 +1,13 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-30T07:40:47+08:00
-# 频道条目：1026 条（736 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-31T07:48:25+08:00
+# 频道条目：969 条（695 个频道，每频道保留最快前 3 条）
 
-# ---- 上海台（5 条）----
+# ---- 上海台（4 条）----
+#EXTINF:-1 tvg-name="上海教育" group-title="上海台",上海教育
+http://107.150.60.122/live/shjy.m3u8
 #EXTINF:-1 tvg-name="上海教育" group-title="上海台",上海教育
 http://173.208.212.130:8181/720p/shjy.m3u8
-#EXTINF:-1 tvg-name="上海教育" group-title="上海台",上海教育
-http://tencent-live.setv.sh.cn/live/programme_setvweb.m3u8?txSecret=fd19aacaed289e44e3f6d8baa5485a41&txTime=82DF98A7
 #EXTINF:-1 tvg-name="上海点掌财经" group-title="上海台",上海点掌财经
 https://volcanopull.aniu.tv/live/aniu2/index.m3u8
 #EXTINF:-1 tvg-name="东方影视" group-title="上海台",东方影视
-http://110.40.170.5:8890/diai/live_iptv.php?id=55&token=sfjfd78tfk
-#EXTINF:-1 tvg-name="新闻综合" group-title="上海台",新闻综合
-http://110.40.170.5:8890/diai/live_iptv.php?id=53&token=sfjfd78tfk
+http://38.75.136.137:98/gslb/dsdqpub/shdsjhd.m3u8?auth=testpub

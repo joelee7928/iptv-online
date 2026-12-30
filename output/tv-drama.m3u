@@ -1,20 +1,12 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-30T07:40:47+08:00
-# 频道条目：1026 条（736 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-31T07:48:25+08:00
+# 频道条目：969 条（695 个频道，每频道保留最快前 3 条）
 
-# ---- 电视剧（13 条）----
+# ---- 电视剧（9 条）----
 #EXTINF:-1 tvg-name="上海滩" group-title="电视剧",上海滩
 https://txmov2.a.kwimgs.com/upic/2021/02/22/22/BMjAyMTAyMjIyMjU2NDFfMTI0MzE0NjMyOF80NDg1MDgzMTY5NF8yXzM=_b_B35aa4e9376173041991a9a379ff4ac56.mp4
-#EXTINF:-1 tvg-name="如懿传" group-title="电视剧",如懿传
-http://222.186.39.21:35466/huya/29465868
-#EXTINF:-1 tvg-name="家有儿女" group-title="电视剧",家有儿女
-http://222.186.39.21:35466/huya/11352872
 #EXTINF:-1 tvg-name="康熙王朝" group-title="电视剧",康熙王朝
 http://173.208.234.146/live/lbkangxiwc.m3u8
-#EXTINF:-1 tvg-name="延禧攻略" group-title="电视剧",延禧攻略
-http://222.186.39.21:35466/huya/26355864
-#EXTINF:-1 tvg-name="我和僵尸有个约会" group-title="电视剧",我和僵尸有个约会
-http://222.186.39.21:35466/huya/21059571
 #EXTINF:-1 tvg-name="水浒传" group-title="电视剧",水浒传
 http://live.ottiptv.cc/huya/26355860
 #EXTINF:-1 tvg-name="爆笑小品大合集" group-title="电视剧",爆笑小品大合集

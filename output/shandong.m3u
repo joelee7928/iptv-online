@@ -1,8 +1,10 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-30T07:40:47+08:00
-# 频道条目：1026 条（736 个频道，每频道保留最快前 3 条）
+# 更新时间：2026-12-31T07:48:25+08:00
+# 频道条目：969 条（695 个频道，每频道保留最快前 3 条）
 
-# ---- 山东台（6 条）----
+# ---- 山东台（7 条）----
+#EXTINF:-1 tvg-name="山东生活" group-title="山东台",山东生活
+http://ls.qingting.fm/live/60260.m3u8
 #EXTINF:-1 tvg-name="潍坊新闻综合" group-title="山东台",潍坊新闻综合
 http://1.94.31.214/php/qilu.php?id=wfxwzh
 #EXTINF:-1 tvg-name="菏泽新闻综合" group-title="山东台",菏泽新闻综合
