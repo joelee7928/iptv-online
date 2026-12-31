@@ -1,50 +1,34 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2026-12-31T07:48:25+08:00
-# 频道条目：969 条（695 个频道，每频道保留最快前 3 条）
+# 更新时间：2027-01-01T07:43:11+08:00
+# 频道条目：957 条（704 个频道，每频道保留最快前 3 条）
 
-# ---- 央视（95 条）----
-#EXTINF:-1 tvg-id="cctv1" tvg-name="cctv1综合央视频" group-title="央视",CCTV1综合【央视频】
-http://129.154.223.193:2096/relay/ysp-cctv1.m3u8
-#EXTINF:-1 tvg-id="cctv1" tvg-name="cctv1综合央视频" group-title="央视",CCTV1综合【央视频】
-http://116.230.255.241:4010/relay/ysp-cctv1.m3u8
-#EXTINF:-1 tvg-id="cctv1" tvg-name="cctv1综合央视频" group-title="央视",CCTV1综合【央视频】
-http://ytwwtp.vicp.net:1905/relay/ysp-cctv1.m3u8
+# ---- 央视（88 条）----
 #EXTINF:-1 tvg-id="cctv02" tvg-name="cctv02咪咕" group-title="央视",CCTV-02咪咕
 http://173.208.212.130:8181/720p/cctv2.m3u8$IPV4•线路1
-#EXTINF:-1 tvg-id="cctv2" tvg-name="cctv2财经央视频" group-title="央视",CCTV2财经【央视频】
-http://180.130.116.166:8110/relay/ysp-cctv2.m3u8
-#EXTINF:-1 tvg-id="cctv2" tvg-name="cctv2财经央视频" group-title="央视",CCTV2财经【央视频】
-http://116.230.255.241:4010/relay/ysp-cctv2.m3u8
 #EXTINF:-1 tvg-id="cctv03" tvg-name="cctv03咪咕" group-title="央视",CCTV-03咪咕
 http://173.208.212.130:8181/720p/cctv3.m3u8$IPV4•线路1
-#EXTINF:-1 tvg-id="cctv3" tvg-name="cctv3综艺央视频" group-title="央视",CCTV3综艺【央视频】
-http://129.154.223.193:2096/relay/ysp-cctv3.m3u8
-#EXTINF:-1 tvg-id="cctv3" tvg-name="cctv3综艺央视频" group-title="央视",CCTV3综艺【央视频】
-http://140.238.203.92:1900/relay/ysp-cctv3.m3u8
 #EXTINF:-1 tvg-id="cctv5plus" tvg-name="cctv5plus咪咕" group-title="央视",CCTV-5+咪咕
-http://173.208.212.130:8181/1080p/cctv5p.m3u8$IPV4•线路1
-#EXTINF:-1 tvg-id="cctv6" tvg-name="cctv6电影央视频" group-title="央视",CCTV6电影【央视频】
-http://a.shushan.win:1905/relay/ysp-cctv6.m3u8
+http://116.228.170.214:9003/hls/6/index.m3u8
+#EXTINF:-1 tvg-id="cctv05" tvg-name="cctv05咪咕" group-title="央视",CCTV-05咪咕
+http://112.92.129.96:9898/hls/23/index.m3u8
+#EXTINF:-1 tvg-id="cctv06" tvg-name="cctv06咪咕" group-title="央视",CCTV-06咪咕
+http://173.208.212.130:8181/720p/cctv6.m3u8$IPV4•线路1
 #EXTINF:-1 tvg-id="cctv07" tvg-name="cctv07咪咕" group-title="央视",CCTV-07咪咕
-http://173.208.212.130:8181/720p/cctv7.m3u8$IPV4•线路2
+http://173.208.212.130:8181/720p/cctv7.m3u8$IPV4•线路1
 #EXTINF:-1 tvg-id="cctv08" tvg-name="cctv08咪咕" group-title="央视",CCTV-08咪咕
 http://173.208.212.130:8181/720p/cctv8.m3u8$IPV4•线路1
-#EXTINF:-1 tvg-id="cctv09" tvg-name="cctv09咪咕" group-title="央视",CCTV-09咪咕
-http://173.208.212.130:8181/720p/cctv9.m3u8$IPV4•线路1
 #EXTINF:-1 tvg-id="cctv10" tvg-name="cctv10咪咕" group-title="央视",CCTV-10咪咕
-http://173.208.212.130:8181/720p/cctv10.m3u8$IPV4•线路1
-#EXTINF:-1 tvg-id="cctv10" tvg-name="cctv10科教央视频" group-title="央视",CCTV10科教【央视频】
-http://116.230.255.241:4010/relay/ysp-cctv10.m3u8
-#EXTINF:-1 tvg-id="cctv10" tvg-name="cctv10科教央视频" group-title="央视",CCTV10科教【央视频】
-http://106.54.17.86:1905/relay/ysp-cctv10.m3u8
+http://112.92.129.96:9898/hls/28/index.m3u8
 #EXTINF:-1 tvg-id="cctv11" tvg-name="cctv11咪咕" group-title="央视",CCTV-11咪咕
 http://60.16.0.36:5757/hls/12/index.m3u8
 #EXTINF:-1 tvg-id="cctv12" tvg-name="cctv12咪咕" group-title="央视",CCTV-12咪咕
-http://173.208.212.130:8181/720p/cctv12.m3u8$IPV4•线路1
+http://60.16.0.36:5757/hls/13/index.m3u8
+#EXTINF:-1 tvg-id="cctv12" tvg-name="cctv12咪咕" group-title="央视",CCTV-12咪咕
+http://112.92.129.96:9898/hls/30/index.m3u8
 #EXTINF:-1 tvg-id="cctv13" tvg-name="cctv13咪咕" group-title="央视",CCTV-13咪咕
-http://101.66.198.154:9901/tsfile/live/0013_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 tvg-id="cctv13" tvg-name="cctv13咪咕" group-title="央视",CCTV-13咪咕
-http://173.208.212.130:8181/720p/cctv13.m3u8$IPV4•线路1
+http://60.16.0.36:5757/hls/14/index.m3u8
+#EXTINF:-1 tvg-id="cctv14" tvg-name="cctv14咪咕" group-title="央视",CCTV-14咪咕
+http://60.16.0.36:5757/hls/15/index.m3u8
 #EXTINF:-1 tvg-id="cctv14" tvg-name="cctv14咪咕" group-title="央视",CCTV-14咪咕
 http://173.208.212.130:8181/720p/cctv14.m3u8$IPV4•线路1
 #EXTINF:-1 tvg-id="cctv15" tvg-name="cctv15咪咕" group-title="央视",CCTV-15咪咕
@@ -53,10 +37,6 @@ http://173.208.212.130:8181/720p/cctv15.m3u8$IPV4•线路1
 http://69.197.146.138:82/live/cctv16.m3u8?jsbt=1760967373&jsbk=66c5c68a5342c6e3855ee213be777df7
 #EXTINF:-1 tvg-id="cctv16" tvg-name="cctv16咪咕" group-title="央视",CCTV-16咪咕
 http://173.208.212.130:8181/720p/cctv16.m3u8$IPV4•线路1
-#EXTINF:-1 tvg-id="cctv16" tvg-name="cctv16央视频" group-title="央视",CCTV16 【央视频】
-http://43.155.30.104:31524/relay/ysp-cctv164k.m3u8
-#EXTINF:-1 tvg-id="cctv16" tvg-name="cctv16央视频" group-title="央视",CCTV16 【央视频】
-http://106.54.17.86:1905/relay/ysp-cctv164k.m3u8
 #EXTINF:-1 tvg-id="cctv17" tvg-name="cctv17咪咕" group-title="央视",CCTV-17咪咕
 http://173.208.212.130:8181/720p/cctv17.m3u8$IPV4•线路1
 #EXTINF:-1 tvg-id="cctv164k" tvg-name="cctv164k" group-title="央视",CCTV-16 4K
@@ -71,52 +51,44 @@ http://38.75.136.137:98/gslb/dsdqbv/cctv3hd.m3u8?auth=test20251009
 http://38.75.136.137:98/gslb/dsdqbv/cctv4hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv4k" tvg-name="CCTV-4K" group-title="央视",CCTV4K
 http://107.150.60.122/live/cctv4k.m3u8
+#EXTINF:-1 tvg-id="cctv4k" tvg-name="CCTV-4K" group-title="央视",CCTV-4K
+http://38.75.136.137:98/gslb/dsdqbv/cctv4k.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5 体育" group-title="央视",CCTV5
 http://38.75.136.137:98/gslb/dsdqbv/cctv5hd.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5+" group-title="央视",CCTV5+
-http://38.75.136.137:98/gslb/dsdqbv/cctv5p.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5+" group-title="央视",CCTV-5+
 http://121.57.88.206:898/hls/18/index.m3u8
+#EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5+" group-title="央视",CCTV5+
+http://38.75.136.137:98/gslb/dsdqbv/cctv5p.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6 电影" group-title="央视",CCTV6
 http://38.75.136.137:98/gslb/dsdqbv/cctv6hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7 国防军事" group-title="央视",CCTV7
 http://38.75.136.137:98/gslb/dsdqbv/cctv7hd.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7 国防军事" group-title="央视",CCTV-7
-http://101.66.199.59:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8 电视剧" group-title="央视",CCTV8
 http://38.75.136.137:98/gslb/dsdqbv/cctv8hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv8k" tvg-name="CCTV-8K" group-title="央视",CCTV8K
 http://8.134.101.151/cctv8k
 #EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9 纪录" group-title="央视",CCTV9
 http://38.75.136.137:98/gslb/dsdqbv/cctv9hd.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9 纪录" group-title="央视",CCTV-9
-http://101.66.198.104:9901/tsfile/live/0009_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10 科教" group-title="央视",CCTV10
 http://38.75.136.137:98/gslb/dsdqbv/cctv10hd.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10 科教" group-title="央视",CCTV-10
-http://101.66.194.149:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11 戏曲" group-title="央视",CCTV-11
 http://121.57.88.206:898/hls/11/index.m3u8
 #EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11 戏曲" group-title="央视",CCTV11
 http://38.75.136.137:98/gslb/dsdqbv/cctv11hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv12" tvg-name="CCTV-12 社会与法" group-title="央视",CCTV12
 http://38.75.136.137:98/gslb/dsdqbv/cctv12hd.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13 新闻" group-title="央视",CCTV13
-http://38.75.136.137:98/gslb/dsdqbv/cctv13hd.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14 少儿" group-title="央视",CCTV-14
-http://101.66.194.149:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14 少儿" group-title="央视",CCTV14
 http://38.75.136.137:98/gslb/dsdqbv/cctv14hd.m3u8?auth=test20251009
+#EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14 少儿" group-title="央视",CCTV-14
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8
 #EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15 音乐" group-title="央视",CCTV15
 http://38.75.136.137:98/gslb/dsdqbv/cctv15hd.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16 奥林匹克" group-title="央视",CCTV-16
-http://36.110.54.118:866/hls/17/index.m3u8
 #EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16 奥林匹克" group-title="央视",CCTV16
 http://38.75.136.137:98/gslb/dsdqbv/cctv16hd.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17 农业农村" group-title="央视",CCTV-17
-http://113.195.172.192:1808/hls/42/index.m3u8
 #EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17 农业农村" group-title="央视",CCTV17
 http://38.75.136.137:98/gslb/dsdqbv/cctv17hd.m3u8?auth=test20251009
+#EXTINF:-1 tvg-id="cctv" tvg-name="cctv世界地理" group-title="央视",CCTV-世界地理
+http://120.76.248.139/live/bfgd/4200000177.m3u8
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv中学生" group-title="央视",CCTV中学生
 http://8.138.7.223/tv/migu666.php?id=zxs
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv卫生健康" group-title="央视",CCTV-卫生健康
@@ -128,13 +100,15 @@ http://192.151.150.154/live/ysjp.m3u8
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv怀旧剧场" group-title="央视",CCTV怀旧剧场
 https://mursor.ottiptv.cc/mcp/hjjc.m3u8?userid=625559087&sign=6761fadc478aaad97adebcc9bc57c85358c8c7f74ac3719a1ee493c7d9cbafe7f8cbe5988e7ec26598f880754c32d3e37a37fb52d15c8b7c32f18873e763c14bbc8fe448840560fe1ce062&auth_token=b53cabde7cf057c80eee65d5c77f0978
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv梨园" group-title="央视",CCTV-梨园
-https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=de646dbfd2cde25dea1095c8b1e4318d&wsTime=1797167052
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=975c2c42fbaf3474e5b5da406653f22d&wsTime=1772510349
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv电视指南" group-title="央视",CCTV电视指南
 http://38.75.136.137:98/gslb/dsdqpub/dszn.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv第一剧场" group-title="央视",CCTV第一剧场
 https://mursor.ottiptv.cc/mcp/dyjc.m3u8?userid=625559087&sign=b907aef75d37a3980a357a521c002ef38367d743788c3764872b57640249dc4c3ffabba9ff4a428b664bcaf7899d82e742aad9a906cbc630b8892505c49e8001ef905beac76b85cb0869c9&auth_token=b53cabde7cf057c80eee65d5c77f0978
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv老故事" group-title="央视",CCTV老故事
 http://204.12.221.218:8181/3m1080p/lgs.m3u8
+#EXTINF:-1 tvg-id="cctv" tvg-name="cctv阿拉伯语" group-title="央视",CCTV阿拉伯语
+http://8.138.7.223/tv/migu666.php?id=cgtna
 #EXTINF:-1 tvg-id="cctv" tvg-name="cctv风云剧场" group-title="央视",CCTV风云剧场
 https://mursor.ottiptv.cc/mcp/fyjc.m3u8?userid=625559087&sign=ec1c89ce5601a4dab9f65f7310d93a07e5cb2693357dfc281c031653ed0cc15abe1f5350616f89ba902aabcb515fdab09a8dd327c60243218e3dc0e97d08e1b1c8f22313b6b890bd44147f&auth_token=b53cabde7cf057c80eee65d5c77f0978
 #EXTINF:-1 tvg-id="cetv1" tvg-name="cetv1" group-title="央视",CETV1
@@ -148,31 +122,45 @@ https://op-flashcon-digdayahd-1.dens.tv/h/h04/index.m3u8?app_type=web&userid=lit
 #EXTINF:-1 tvg-id="cgtndocumentary" tvg-name="cgtndocumentary" group-title="央视",CGTN Documentary
 https://op-flashcon-digdayahd-1.dens.tv/h/h04/index.m3u8
 #EXTINF:-1 tvg-id="cgtndocumentarymirror2" tvg-name="cgtndocumentarymirror2" group-title="央视",CGTN Documentary [Mirror 2]
-https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8?ads_amagi_channel_id=853&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=documentary&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=45.40.121.12&ads_market=be&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=9&ads_rtv_channel_name=cgtn-documentary_be&ads_rtv_content_id=4973&ads_rtv_content_language=en&ads_rtvid=271863&ads_streaming_id=4d540eee-8801-4f0e-9042-61dc6c58feb3&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
+https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8?ads_amagi_channel_id=853&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=documentary&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=57.128.101.182&ads_market=fr&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=0&ads_rtv_channel_name=cgtn-documentary_fr&ads_rtv_content_id=5001&ads_rtv_content_language=en&ads_rtvid=271860&ads_streaming_id=cb1d9398-3c2a-4f69-b24b-c7104cc4e508&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
 #EXTINF:-1 tvg-id="cgtndocumentarymirror2" tvg-name="cgtndocumentarymirror2" group-title="央视",CGTN Documentary [Mirror 2]
-https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8?ads_amagi_channel_id=853&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=documentary&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=194.71.107.144&ads_market=bg&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=7&ads_rtv_channel_name=cgtn-documentary_bg&ads_rtv_content_id=4976&ads_rtv_content_language=en&ads_rtvid=267071&ads_streaming_id=5289dd84-c4be-423d-aae1-fe090991f478&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
+https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8?ads_amagi_channel_id=853&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=documentary&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=46.28.67.55&ads_market=ro&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=0&ads_rtv_channel_name=cgtn-documentary_ro&ads_rtv_content_id=4974&ads_rtv_content_language=en&ads_rtvid=267071&ads_streaming_id=df440154-91b5-4f5c-8eac-a9721c348451&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
 #EXTINF:-1 tvg-id="cgtndocumentarymirror2" tvg-name="cgtndocumentarymirror2" group-title="央视",CGTN Documentary [Mirror 2]
 https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8?ads_amagi_channel_id=853&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=documentary&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=104.22.28.144&ads_market=al&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=0&ads_rtv_channel_name=cgtn-documentary_al&ads_rtv_content_id=4977&ads_rtv_content_language=en&ads_rtvid=267071&ads_streaming_id=6b3e5c3b-b0c8-4ec7-85a4-229bcdfcc13c&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
 #EXTINF:-1 tvg-id="cgtndocumentarymirror3" tvg-name="cgtndocumentarymirror3" group-title="央视",CGTN Documentary [Mirror 3]
-https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8?ads_amagi_channel_id=853&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=documentary&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=109.206.241.94&ads_market=ee&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=6&ads_rtv_channel_name=cgtn-documentary_ee&ads_rtv_content_id=4995&ads_rtv_content_language=en&ads_rtvid=267071&ads_streaming_id=ef8467a9-9efa-42f8-8ce9-6a0aae89239b&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
-#EXTINF:-1 tvg-id="cgtndocumentarymirror3" tvg-name="cgtndocumentarymirror3" group-title="央视",CGTN Documentary [Mirror 3]
-https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8?ads_amagi_channel_id=853&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=documentary&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=93.115.26.99&ads_market=lt&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=7&ads_rtv_channel_name=cgtn-documentary_lt&ads_rtv_content_id=4997&ads_rtv_content_language=en&ads_rtvid=267071&ads_streaming_id=900176e5-b901-424b-a32c-afdcf901ff8f&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
-#EXTINF:-1 tvg-id="cgtndocumentarymirror3" tvg-name="cgtndocumentarymirror3" group-title="央视",CGTN Documentary [Mirror 3]
 https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8?ads_amagi_channel_id=853&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=documentary&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=5.172.194.122&ads_market=gr&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=0&ads_rtv_channel_name=cgtn-documentary_gr&ads_rtv_content_id=4988&ads_rtv_content_language=en&ads_rtvid=267071&ads_streaming_id=dc5c213d-e34f-4293-8ae0-9df8e2501333&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
+#EXTINF:-1 tvg-id="cgtndocumentarymirror3" tvg-name="cgtndocumentarymirror3" group-title="央视",CGTN Documentary [Mirror 3]
+https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8?ads_amagi_channel_id=853&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=documentary&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=46.28.71.247&ads_market=es&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=7&ads_rtv_channel_name=cgtn-documentary_es&ads_rtv_content_id=5002&ads_rtv_content_language=en&ads_rtvid=271859&ads_streaming_id=2676691b-3bbe-4a1a-ac18-5aca7ee572b7&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
+#EXTINF:-1 tvg-id="cgtndocumentarymirror3" tvg-name="cgtndocumentarymirror3" group-title="央视",CGTN Documentary [Mirror 3]
+https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8?ads_amagi_channel_id=853&ads_amznbrmid&ads_amznregion&ads_amznslots&ads_app_bundle=&ads_app_store_url=rakuten.tv&ads_app_version&ads_brand_name&ads_content_categories=IAB1&ads_content_genre=documentary&ads_content_livestream=0&ads_device_lmt=1&ads_device_make&ads_device_model&ads_device_type=web&ads_device_year&ads_env=prod&ads_extra_eids&ads_gam_correlator&ads_gdpr_consent&ads_google_ad_manager_nonce&ads_ifa_type&ads_inv_partner_domain=rakuten.tv&ads_ip=109.206.241.94&ads_market=ee&ads_network_name=RakutenTV&ads_os_language&ads_placement=1&ads_player_height&ads_player_width&ads_pod_type=playerpage_midroll&ads_ppid&ads_prodq=1&ads_rating=6&ads_rtv_channel_name=cgtn-documentary_ee&ads_rtv_content_id=4995&ads_rtv_content_language=en&ads_rtvid=267071&ads_streaming_id=ef8467a9-9efa-42f8-8ce9-6a0aae89239b&ads_tivo_devcountry&ads_tivo_devmakedate&ads_tivo_mvpd&ads_tivo_platform&ads_tivo_usid&ads_tivo_uxloc&ads_user_type=visitor
 #EXTINF:-1 tvg-id="cgtnespaol" tvg-name="cgtnespaol" group-title="央视",CGTN Español
 https://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd/playlist.m3u8
-#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn法语" group-title="央视",CGTN法语
-http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
+#EXTINF:-1 tvg-id="cgtnorig" tvg-name="cgtnorig" group-title="央视",CGTN orig
+http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/R3A7B6MZZFDCUL/9217/index.m3u8
+#EXTINF:-1 tvg-id="cgtnorig" tvg-name="cgtnorig" group-title="央视",CGTN orig
+http://2477fd5f.cbilant.com/iptv/WCSZMUM84X4689VHGC7UDAQQ/9217/index.m3u8
+#EXTINF:-1 tvg-id="cgtnorig" tvg-name="cgtnorig" group-title="央视",CGTNorig
+http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/5CM5SY98BF24PL/9217/index.m3u8
+#EXTINF:-1 tvg-id="cgtnspanish" tvg-name="cgtnspanish" group-title="央视",CGTN Spanish [HD]
+https://h5cul1yar48um3t.wcetv.com/hls/cgtne.m3u8
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn纪录" group-title="央视",CGTN纪录
 https://0472.org/hls/cgtnd.m3u8
+#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn西班牙语" group-title="央视",CGTN西班牙语
+http://120.76.248.139/live/bfgd/4200000306.m3u8
+#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn西语" group-title="央视",CGTN西语
+http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn西语" group-title="央视",CGTN西语
 https://0472.org/hls/cgtnx.m3u8
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn记录" group-title="央视",CGTN记录
-https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8
-#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn记录" group-title="央视",CGTN记录
 http://8.138.7.223/so/tool/live/20261104221027_00002.m3u8
+#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn记录" group-title="央视",CGTN记录
+https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8
+#EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn阿拉伯语" group-title="央视",CGTN阿拉伯语
+http://120.76.248.139/live/bfgd/4200000308.m3u8
 #EXTINF:-1 tvg-id="cgtn" tvg-name="cgtn阿语" group-title="央视",CGTN阿语
 https://0472.org/hls/cgtna.m3u8
+#EXTINF:-1 tvg-id="1" tvg-name="中国教育1" group-title="央视",中国教育1
+http://120.76.248.139/live/bfgd/4200000135.m3u8
 #EXTINF:-1 tvg-name="中国教育台一套" group-title="央视",中国教育台·一套
 http://47.100.80.251:50001/923287154
 #EXTINF:-1 tvg-name="中国教育台二套" group-title="央视",中国教育台·二套
@@ -185,8 +173,6 @@ http://192.151.150.154/live/lgs.m3u8
 http://8.138.7.223/tv/migu3.php?id=fxzl
 #EXTINF:-1 tvg-id="1" tvg-name="太原1" group-title="央视",太原1
 http://8.138.7.223/so/tool/live/20261205081408_00023.m3u8
-#EXTINF:-1 tvg-name="央视台球" group-title="央视",央视台球
-http://192.151.150.154/live/ystq.m3u8
 #EXTINF:-1 tvg-name="央视文化精品" group-title="央视",央视文化精品
 http://173.208.212.130:8181/720p/ysjp.m3u8
 #EXTINF:-1 tvg-name="女性时尚" group-title="央视",女性时尚
