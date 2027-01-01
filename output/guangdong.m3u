@@ -1,17 +1,13 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2027-01-01T07:43:11+08:00
-# 频道条目：957 条（704 个频道，每频道保留最快前 3 条）
+# 更新时间：2027-01-02T07:46:57+08:00
+# 频道条目：920 条（680 个频道，每频道保留最快前 3 条）
 
-# ---- 广东台（6 条）----
+# ---- 广东台（4 条）----
 #EXTINF:-1 tvg-name="广东珠江" group-title="广东台",广东珠江
-http://newtvsuper.com/play/sl3_vuhzClmRELuxF4twhgilb5daEuiuLkf_B5TbO94
-#EXTINF:-1 tvg-name="广东珠江" group-title="广东台",广东珠江
-https://live.ximalaya.com/radio-first-page-app/live/252/64.m3u8?transcode=ts
-#EXTINF:-1 tvg-name="汕尾文化生活" group-title="广东台",汕尾文化生活
-http://xhyx.gz.cn:1698/hls/61/index.m3u8
-#EXTINF:-1 tvg-name="深圳少儿" group-title="广东台",深圳少儿
-http://8.138.7.223/so/tool/live/20261205082215_00006.m3u8
-#EXTINF:-1 tvg-name="深圳少儿" group-title="广东台",深圳少儿
-http://116.77.33.98:44330/tsfile/live/1001_1.m3u8?key=txiptv&playlive=0&authid=0
+http://38.75.136.137:98/gslb/dsdqpub/gdzj.m3u8?auth=testpub
+#EXTINF:-1 tvg-name="汕尾新闻综合" group-title="广东台",汕尾新闻综合
+https://iswtv.swrtv.com/live/xwzhpd.m3u8
+#EXTINF:-1 tvg-name="深圳移动电视" group-title="广东台",深圳移动电视
+http://8.138.7.223/so/tool/live/20261205081917_00008.m3u8
 #EXTINF:-1 tvg-name="深圳财经生活" group-title="广东台",深圳财经生活
 http://116.77.33.98:44330/tsfile/live/1003_1.m3u8?key=txiptv&playlive=0&authid=0

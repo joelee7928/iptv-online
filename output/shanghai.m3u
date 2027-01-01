@@ -1,17 +1,15 @@
 #EXTM3U x-tvg-url="https://epg.pw/api/epg.xml" url-tvg="https://epg.pw/api/epg.xml"
-# 更新时间：2027-01-01T07:43:11+08:00
-# 频道条目：957 条（704 个频道，每频道保留最快前 3 条）
+# 更新时间：2027-01-02T07:46:57+08:00
+# 频道条目：920 条（680 个频道，每频道保留最快前 3 条）
 
-# ---- 上海台（6 条）----
+# ---- 上海台（5 条）----
+#EXTINF:-1 tvg-name="上海教育" group-title="上海台",上海教育
+http://107.150.60.122/live/shjy.m3u8
 #EXTINF:-1 tvg-name="上海教育" group-title="上海台",上海教育
 http://173.208.212.130:8181/720p/shjy.m3u8
-#EXTINF:-1 tvg-name="上海教育" group-title="上海台",上海教育
-http://tencent-live.setv.sh.cn/live/programme_setvweb.m3u8?txSecret=fd19aacaed289e44e3f6d8baa5485a41&txTime=82DF98A7
 #EXTINF:-1 tvg-name="上海点掌财经" group-title="上海台",上海点掌财经
 https://volcanopull.aniu.tv/live/aniu2/index.m3u8
-#EXTINF:-1 tvg-name="上海都市" group-title="上海台",上海都市
-http://38.75.136.137:98/gslb/dsdqpub/shylhd.m3u8?auth=testpub
-#EXTINF:-1 tvg-name="上海都市" group-title="上海台",上海都市
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=shylhd
+#EXTINF:-1 tvg-name="新闻综合" group-title="上海台",新闻综合
+http://110.40.170.5:8890/diai/live_iptv.php?id=53&token=sfjfd78tfk
 #EXTINF:-1 tvg-name="第一财经" group-title="上海台",第一财经
-http://a1live.livecdn.yicai.com/live/radio_tv.m3u8
+http://www.ikerobot.com:1234/608780988
