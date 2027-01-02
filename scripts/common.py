@@ -193,8 +193,10 @@ def ordered_groups(cfg, present=None):
     return base[:idx] + extra + base[idx:]
 
 
-# 非频道分组的标签（更新时间/源质量标记等），不自动建组
-_IGNORED_SOURCE_GROUPS = ("更新时间", "专享源", "优质个源", "优质源", "定制台", "未知", "默认", "全部")
+# 非频道分组的标签（更新时间/源质量标记等），不自动建组；
+# gslb/三网为线路标记类分组名，频道按频道名分类，不单独建组
+_IGNORED_SOURCE_GROUPS = ("更新时间", "专享源", "优质个源", "优质源", "定制台", "未知", "默认", "全部",
+                          "gslb", "三网")
 
 
 def normalize_source_group(raw):
@@ -207,9 +209,9 @@ def normalize_source_group(raw):
     s = re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]+", "", s)
     if not s or len(s) > 20:
         return None
-    if any(k in s for k in _IGNORED_SOURCE_GROUPS) or re.match(r"(?i)4k", s):
-        return None
     low = s.lower()
+    if any(k in low for k in _IGNORED_SOURCE_GROUPS) or re.match(r"(?i)4k", s):
+        return None
     for keys, group in (
         (("央视", "中央"), "央视"),
         (("港澳台", "台湾台", "香港台", "澳门台"), "港澳台"),
@@ -704,6 +706,9 @@ def classify_group(canonical: str, attrs=None) -> str:
     """
     attrs = attrs or {}
     src_group = to_simplified(attrs.get("group-title", "") or "")
+    # 线路标记类分组名（如含 gslb/三网）不参与分类，频道按频道名归类
+    if any(k in src_group.lower() for k in ("gslb", "三网")):
+        src_group = ""
     name = to_simplified((canonical or "").lower())
     if re.search(r"cctv|央视|中央电视|中央\d|cgtn|中国教育电视|教育电视台", name):
         return "央视"
